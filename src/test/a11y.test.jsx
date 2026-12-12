@@ -37,7 +37,7 @@ const ROUTES = [
   '/impact-stories',
   '/stories/sallys-story-lighting-futures',
   '/news',
-  '/news/communique-update-tanzania-programs',
+  '/news/listening-first-acting-next',
   '/publications',
   '/accountability',
   '/regions/glance',

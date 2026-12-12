@@ -46,11 +46,11 @@ describe('App', () => {
 
   it('renders a news article at /news/:slug', async () => {
     render(
-      <HelmetProvider><MemoryRouter initialEntries={['/news/communique-update-tanzania-programs']}>
+      <HelmetProvider><MemoryRouter initialEntries={['/news/listening-first-acting-next']}>
         <AppRoutes />
       </MemoryRouter></HelmetProvider>
     );
-    expect(await screen.findByText('Communiqué: Update on Tanzania Programs', {}, { timeout: 15000 })).toBeInTheDocument();
+    expect(await screen.findByText('Listening First, Acting Next', {}, { timeout: 15000 })).toBeInTheDocument();
   });
 
   it('renders an impact story at /stories/:slug', async () => {
