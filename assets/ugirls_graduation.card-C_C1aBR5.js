@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/clean_water.card-DN8etWml.webp`,t=`/ChildernforLife.com/assets/ugirls_graduation.card-_1fEs58c.webp`;export{e as n,t};
