@@ -32,3 +32,22 @@ export const executiveDirector = {
   bioLong:
     'Anselme is a strategic leader in child-focused development and humanitarian programmes. He brings strong expertise in programme management, partnerships, and results-based approaches, ensuring that Children for Life\'s work aligns with national priorities and international standards while responding to the needs of vulnerable children and communities.',
 };
+
+// Staff structure as published on the old site (childrenforlife.com).
+export const seniorManagement = [
+  'Executive Director',
+  'Adviser (Volunteer - Operational Services)',
+  'Adviser (Volunteer - Programme Services)',
+];
+
+export const officeStaff = [
+  'Deputy Executive Director',
+  'Accountant',
+  'Communication and Media Marketing Specialist (Volunteer)',
+  'Project Officer, Health and Nutrition',
+  'Project Officer, Water, Sanitation, and Hygiene',
+  'Project Officer, Education',
+  'Monitoring and Evaluation Officer',
+  'Office Assistant',
+  'Driver',
+];

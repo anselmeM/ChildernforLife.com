@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import monthlyGiving from '../../assets/monthly_giving.jpg';
 import PageSEO from '../../components/PageSEO';
-import { leadershipStructure, executiveDirector } from '../../data/team';
+import { leadershipStructure, executiveDirector, seniorManagement, officeStaff } from '../../data/team';
 
 // Single page for both "Our Team" and "Our Leadership" — they previously
 // rendered identical content under two routes. /about/leadership still
@@ -56,6 +56,31 @@ export default function Team() {
                   <p className="text-gray-600 font-bold text-xs leading-relaxed">{executiveDirector.bioShort}</p>
                 </div>
                 <p className="text-gray-600 font-bold text-xs leading-relaxed">{executiveDirector.bioLong}</p>
+              </div>
+            </div>
+          </div>
+          <div className="space-y-8">
+            <h2 className="text-2xl font-black text-gray-900 border-b border-gray-100 pb-4">Our Staff</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 className="font-extrabold text-[#005c7a] uppercase tracking-wider text-xs mb-4">Senior Management</h3>
+                <ul className="space-y-2.5">
+                  {seniorManagement.map((role) => (
+                    <li key={role} className="flex items-start text-sm font-bold text-gray-700">
+                      <span className="text-[#f37021] mr-2">•</span>{role}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 className="font-extrabold text-[#005c7a] uppercase tracking-wider text-xs mb-4">Office Staff</h3>
+                <ul className="space-y-2.5">
+                  {officeStaff.map((role) => (
+                    <li key={role} className="flex items-start text-sm font-bold text-gray-700">
+                      <span className="text-[#f37021] mr-2">•</span>{role}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
