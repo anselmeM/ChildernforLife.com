@@ -125,6 +125,18 @@ describe('POST /api/create-checkout-session', () => {
     expect(response.statusCode).toBe(200);
     expect(lineItem().product_data.name).toBe('clean-water-schools · Child Sponsorship');
     expect(createdSession().metadata.designation).toBe('child-sponsorship');
+    // Stripe does not copy session metadata to the Subscription; it must be set there too.
+    expect(createdSession().subscription_data.metadata.designation).toBe('child-sponsorship');
+  });
+
+  it('records the designation on one-time gifts as well', async () => {
+    const response = res();
+    await handler(req({ body: { ...validBody, designation: 'class-sponsorship' } }), response);
+
+    expect(response.statusCode).toBe(200);
+    expect(lineItem().product_data.name).toBe('clean-water-schools · Class Sponsorship (30 students)');
+    expect(createdSession().metadata.designation).toBe('class-sponsorship');
+    expect(createdSession().subscription_data).toBeUndefined();
   });
 
   it('ignores an unknown designation instead of forwarding it', async () => {

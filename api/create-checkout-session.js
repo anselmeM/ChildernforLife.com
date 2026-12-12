@@ -106,6 +106,16 @@ export default async function handler(req, res) {
       ...(cleanTribute('recipientEmail') ? { tributeRecipientEmail: cleanTribute('recipientEmail') } : {}),
     };
 
+    // Shared by the checkout session and, for subscriptions, the Subscription
+    // object itself: Stripe does not copy session metadata onto the created
+    // subscription, and future invoices are attributed from the subscription.
+    const sessionMetadata = {
+      source: 'childrenforlife.com',
+      ...(campaignSlug ? { campaign: campaignSlug } : {}),
+      ...(designation ? { designation } : {}),
+      ...tributeMeta,
+    };
+
     const origin = resolveOrigin(req);
     const successUrl = `${origin}/donate/success?session_id={CHECKOUT_SESSION_ID}`;
     const cancelUrl = `${origin}/donate?cancelled=true`;
@@ -129,12 +139,8 @@ export default async function handler(req, res) {
         ],
         success_url: successUrl,
         cancel_url: cancelUrl,
-        metadata: {
-          source: 'childrenforlife.com',
-          ...(campaignSlug ? { campaign: campaignSlug } : {}),
-          ...(designation ? { designation } : {}),
-          ...tributeMeta,
-        },
+        metadata: sessionMetadata,
+        subscription_data: { metadata: sessionMetadata },
       });
       return res.status(200).json({ url: session.url });
     }
@@ -158,11 +164,7 @@ export default async function handler(req, res) {
       cancel_url: cancelUrl,
       // Always create a customer record so donors can manage gifts via the billing portal.
       customer_creation: 'always',
-      metadata: {
-        source: 'childrenforlife.com',
-        ...(campaignSlug ? { campaign: campaignSlug } : {}),
-        ...tributeMeta,
-      },
+      metadata: sessionMetadata,
     });
 
     return res.status(200).json({ url: session.url });
