@@ -62,7 +62,7 @@ describe('Contentful CMS integration', () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText('Communiqué: Update on Tanzania Programs')).toBeInTheDocument();
+    expect(await screen.findByText('World Cancer Day 2026')).toBeInTheDocument();
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
@@ -77,6 +77,6 @@ describe('Contentful CMS integration', () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText('Communiqué: Update on Tanzania Programs')).toBeInTheDocument();
+    expect(await screen.findByText('World Cancer Day 2026')).toBeInTheDocument();
   });
 });
