@@ -24,6 +24,28 @@ export default function DonateMonthly() {
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-8">
           <p className="text-gray-600 text-lg font-medium leading-relaxed">Monthly giving provides Children for Life with stable, predictable funding to planning infrastructure developments like water systems, school expansions, and clinics.</p>
+          <div className="text-left space-y-3">
+            <h2 className="text-[11px] font-black text-[#005c7a] uppercase tracking-widest text-center">Direct Assistance Sponsorship</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { amt: 20, designation: 'child-sponsorship', title: 'Sponsor a child', text: 'Nutritious food, education supplies and school fees for one child, with quarterly progress reports.' },
+                { amt: 600, designation: 'class-sponsorship', title: 'Sponsor a class', text: 'The same support for a class of 30 scholars/students.' },
+              ].map((s) => (
+                <button
+                  key={s.amt}
+                  type="button"
+                  onClick={() => navigate('/donate', { state: { amountUsd: s.amt, frequency: 'monthly', designation: s.designation } })}
+                  className="text-left border-2 border-[#005c7a]/20 rounded-2xl p-6 bg-[#f0f9fc] flex flex-col justify-between hover:border-[#005c7a] transition-all"
+                >
+                  <div>
+                    <div className="text-2xl font-black text-[#005c7a] mb-1">${s.amt}<span className="text-xs font-bold text-gray-400">/month</span></div>
+                    <div className="font-black text-sm text-gray-900 mb-1">{s.title}</div>
+                  </div>
+                  <div className="text-gray-500 font-bold text-xs leading-relaxed">{s.text}</div>
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               { amt: 15, text: "Supplies school books for one child monthly" },

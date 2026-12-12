@@ -23,10 +23,16 @@ const CUSTOM_AMOUNT_ERROR_ID = 'custom-tzs-amount-error';
 // Photos migrated from the old site live in public/old-site-photos.
 const oldSitePhoto = (name) => `${import.meta.env.BASE_URL}old-site-photos/${name}`;
 
+// Display labels for the sponsorship designations the checkout API accepts.
+const SPONSORSHIP_LABELS = {
+  'child-sponsorship': 'Child Sponsorship',
+  'class-sponsorship': 'Class Sponsorship (30 students)',
+};
+
 const Donate = () => {
   const { t } = useI18n();
   const location = useLocation();
-  const { tribute, amountUsd } = location.state || {};
+  const { tribute, amountUsd, designation } = location.state || {};
   const [selectedTier, setSelectedTier] = useState('core');
   const [customAmount, setCustomAmount] = useState(() =>
     typeof amountUsd === 'number' && amountUsd > 0 ? String(Math.round(amountUsd * TZS_PER_USD)) : '',
@@ -79,6 +85,7 @@ const Donate = () => {
           frequency,
           campaign: campaign ? campaign.slug : '',
           tribute,
+          designation: designation || '',
           tierName,
           tierDesc,
         }),
@@ -119,6 +126,18 @@ const Donate = () => {
                 <p className="font-black text-gray-900 text-sm">In honor of {tribute.honoree}</p>
                 {tribute.recipientName && <p className="text-gray-500 font-semibold text-xs mt-0.5">Notification card to {tribute.recipientName}</p>}
               </div>
+            </div>
+          </div>
+        )}
+
+        {designation && (
+          <div className="bg-[#f0f9fc] border border-[#005c7a]/20 rounded-2xl p-5 flex items-start gap-3">
+            <span className="w-9 h-9 bg-[#005c7a]/10 text-[#005c7a] rounded-full flex items-center justify-center shrink-0">
+              <Heart className="w-4 h-4" />
+            </span>
+            <div>
+              <p className="text-[10px] font-black text-[#005c7a] uppercase tracking-widest">Direct assistance</p>
+              <p className="font-black text-gray-900 text-sm">{SPONSORSHIP_LABELS[designation] || designation}</p>
             </div>
           </div>
         )}

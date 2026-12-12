@@ -183,6 +183,33 @@ describe('Donation Flow', () => {
     });
   });
 
+  it('carries a sponsorship designation from the monthly page into checkout', async () => {
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({ url: 'https://checkout.stripe.com/test' }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/donate', state: { amountUsd: 20, frequency: 'monthly', designation: 'child-sponsorship' } }]}>
+        <Donate />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Child Sponsorship')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Confirm Gift/i }));
+
+    await waitFor(() => {
+      expect(global.fetch).toHaveBeenCalledWith(
+        '/api/create-checkout-session',
+        expect.objectContaining({
+          method: 'POST',
+          body: expect.stringContaining('"designation":"child-sponsorship"'),
+        }),
+      );
+    });
+  });
+
   it('shows a tribute banner and sends tribute details with the gift', async () => {
     global.fetch.mockResolvedValueOnce({
       ok: true,
