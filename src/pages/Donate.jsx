@@ -20,6 +20,9 @@ import {
 const CUSTOM_AMOUNT_ID = 'custom-tzs-amount';
 const CUSTOM_AMOUNT_ERROR_ID = 'custom-tzs-amount-error';
 
+// Photos migrated from the old site live in public/old-site-photos.
+const oldSitePhoto = (name) => `${import.meta.env.BASE_URL}old-site-photos/${name}`;
+
 const Donate = () => {
   const { t } = useI18n();
   const location = useLocation();
@@ -382,6 +385,7 @@ const Donate = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <img src={oldSitePhoto('cards/direct-assistance-banner.webp')} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-2xl" />
               <h3 className="font-black text-sm text-gray-900">Direct Assistance</h3>
               <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">US$20/month per child · US$600/month per class of 30</p>
               <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
@@ -390,6 +394,7 @@ const Donate = () => {
               <Link to="/donate/monthly" className="inline-block text-[11px] font-black uppercase tracking-wider text-[#005c7a] hover:underline">Give monthly →</Link>
             </div>
             <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <img src={oldSitePhoto('cards/indirect-assistance-banner.webp')} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-2xl" />
               <h3 className="font-black text-sm text-gray-900">Indirect Assistance</h3>
               <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">US$500 per household</p>
               <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
@@ -397,6 +402,7 @@ const Donate = () => {
               </p>
             </div>
             <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <img src={oldSitePhoto('cards/emergency-relief-banner.webp')} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-2xl" />
               <h3 className="font-black text-sm text-gray-900">Emergency Relief</h3>
               <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">Life-saving aid in crises</p>
               <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
