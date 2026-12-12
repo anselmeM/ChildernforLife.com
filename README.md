@@ -113,5 +113,5 @@ src/
   extension matching the actual encoding; do not enable the `webp` option in
   `vite-plugin-imagemin` (it writes WebP bytes into the original asset names).
 - `stats.html` is a Vite bundle-analysis report generated locally by
-  `npm run build:bundle` (it opens automatically); it is gitignored and not part of
-  the site.
+  `npm run build:bundle`; open it when you want the report. It is gitignored and
+  not part of the site.

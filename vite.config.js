@@ -34,7 +34,7 @@ export default defineConfig({
   plugins: [
     react(),
     heroPreloadPlugin(),
-    visualizer({ open: true, gzipSize: true, brotliSize: true }),
+    visualizer({ open: false, gzipSize: true, brotliSize: true }),
     imagemin({
       gifsicle: false,
       optipng: false,
