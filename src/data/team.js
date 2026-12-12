@@ -1,4 +1,6 @@
 // Governance & team content for the "Our Team & Leadership" page.
+import edPortrait from '../assets/ed_anselme_motcho.png';
+
 export const leadershipStructure = [
   {
     role: 'Executive Director',
@@ -24,6 +26,7 @@ export const leadershipStructure = [
 
 export const executiveDirector = {
   initials: 'ACM',
+  photo: edPortrait,
   yearsExp: '35 Yrs Exp',
   name: 'Anselme Cobna Motcho',
   title: 'Executive Director — Children for Life',
@@ -32,3 +35,22 @@ export const executiveDirector = {
   bioLong:
     'Anselme is a strategic leader in child-focused development and humanitarian programmes. He brings strong expertise in programme management, partnerships, and results-based approaches, ensuring that Children for Life\'s work aligns with national priorities and international standards while responding to the needs of vulnerable children and communities.',
 };
+
+// Staff structure as published on the old site (childrenforlife.com).
+export const seniorManagement = [
+  'Executive Director',
+  'Adviser (Volunteer - Operational Services)',
+  'Adviser (Volunteer - Programme Services)',
+];
+
+export const officeStaff = [
+  'Deputy Executive Director',
+  'Accountant',
+  'Communication and Media Marketing Specialist (Volunteer)',
+  'Project Officer, Health and Nutrition',
+  'Project Officer, Water, Sanitation, and Hygiene',
+  'Project Officer, Education',
+  'Monitoring and Evaluation Officer',
+  'Office Assistant',
+  'Driver',
+];

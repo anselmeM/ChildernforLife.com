@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import monthlyGiving from '../../assets/monthly_giving.jpg';
 import PageSEO from '../../components/PageSEO';
-import { leadershipStructure, executiveDirector } from '../../data/team';
+import { leadershipStructure, executiveDirector, seniorManagement, officeStaff } from '../../data/team';
 
 // Single page for both "Our Team" and "Our Leadership" — they previously
 // rendered identical content under two routes. /about/leadership still
@@ -42,9 +42,11 @@ export default function Team() {
           <div className="space-y-8">
             <h2 className="text-2xl font-black text-gray-900 border-b border-gray-100 pb-4">Meet Our Executive Director</h2>
             <div className="bg-[#f0f9fc] rounded-[36px] p-8 md:p-12 border border-gray-100 flex flex-col lg:flex-row items-center lg:items-start gap-10">
-              <div className="w-40 h-40 bg-[#005c7a] text-white rounded-full flex flex-col items-center justify-center shadow-lg flex-shrink-0 text-center border-4 border-white select-none">
-                <span className="text-2xl sm:text-4xl font-black tracking-widest">{executiveDirector.initials}</span>
-                <span className="text-[10px] uppercase font-black tracking-widest text-[#ffc72c] mt-1.5">{executiveDirector.yearsExp}</span>
+              <div className="relative w-40 h-40 flex-shrink-0">
+                <div className="w-40 h-40 rounded-full overflow-hidden shadow-lg border-4 border-white bg-[#005c7a]">
+                  <img src={executiveDirector.photo} alt={executiveDirector.name} className="w-full h-full object-cover" />
+                </div>
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 bg-[#005c7a] text-[#ffc72c] text-[9px] uppercase font-black tracking-widest px-3 py-1 rounded-full border border-white whitespace-nowrap">{executiveDirector.yearsExp}</span>
               </div>
               <div className="space-y-6">
                 <div>
@@ -56,6 +58,31 @@ export default function Team() {
                   <p className="text-gray-600 font-bold text-xs leading-relaxed">{executiveDirector.bioShort}</p>
                 </div>
                 <p className="text-gray-600 font-bold text-xs leading-relaxed">{executiveDirector.bioLong}</p>
+              </div>
+            </div>
+          </div>
+          <div className="space-y-8">
+            <h2 className="text-2xl font-black text-gray-900 border-b border-gray-100 pb-4">Our Staff</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 className="font-extrabold text-[#005c7a] uppercase tracking-wider text-xs mb-4">Senior Management</h3>
+                <ul className="space-y-2.5">
+                  {seniorManagement.map((role) => (
+                    <li key={role} className="flex items-start text-sm font-bold text-gray-700">
+                      <span className="text-[#f37021] mr-2">•</span>{role}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 className="font-extrabold text-[#005c7a] uppercase tracking-wider text-xs mb-4">Office Staff</h3>
+                <ul className="space-y-2.5">
+                  {officeStaff.map((role) => (
+                    <li key={role} className="flex items-start text-sm font-bold text-gray-700">
+                      <span className="text-[#f37021] mr-2">•</span>{role}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

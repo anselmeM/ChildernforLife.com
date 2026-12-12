@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Heart, X } from 'lucide-react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import PageSEO from '../components/PageSEO';
 import MatchingGiftForm from '../components/MatchingGiftForm';
 import GiftAidForm from '../components/GiftAidForm';
@@ -373,6 +373,68 @@ const Donate = () => {
           </div>
 
         </div>
+
+        {/* Other donation programmes (migrated from the old site) */}
+        <section className="mt-16 space-y-6">
+          <div className="flex flex-wrap items-center gap-3 px-2">
+            <h2 className="text-lg font-black text-gray-900">More Ways to Give</h2>
+            <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Beyond Support a Home</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <h3 className="font-black text-sm text-gray-900">Direct Assistance</h3>
+              <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">US$20/month per child · US$600/month per class of 30</p>
+              <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
+                Nutritious food, essential education supplies and school fees for a sponsored child, with quarterly progress reports. Class sponsorship supports 30 scholars at once.
+              </p>
+              <Link to="/donate/monthly" className="inline-block text-[11px] font-black uppercase tracking-wider text-[#005c7a] hover:underline">Give monthly →</Link>
+            </div>
+            <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <h3 className="font-black text-sm text-gray-900">Indirect Assistance</h3>
+              <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">US$500 per household</p>
+              <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
+                Conditional and unconditional cash transfers to vulnerable households (three children, mother and father), tied to school attendance, health visits, nutrition and safe hygiene.
+              </p>
+            </div>
+            <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <h3 className="font-black text-sm text-gray-900">Emergency Relief</h3>
+              <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">Life-saving aid in crises</p>
+              <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
+                Medical aid, shelter, food and water for children affected by armed conflict, floods, famine, earthquakes and disease outbreaks.
+              </p>
+            </div>
+            <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-3">
+              <h3 className="font-black text-sm text-gray-900">Voluntary & Tangible Gifts</h3>
+              <p className="text-[#f37021] font-extrabold text-[11px] uppercase tracking-wider">Any amount · Goods welcome</p>
+              <p className="text-gray-500 font-medium text-[11.5px] leading-relaxed">
+                Any amount is welcome via the custom gift field above. Computers, school supplies and medical equipment are also welcome.
+              </p>
+              <Link to="/contact" className="inline-block text-[11px] font-black uppercase tracking-wider text-[#005c7a] hover:underline">Contact us →</Link>
+            </div>
+          </div>
+          <details className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm">
+            <summary className="cursor-pointer font-black text-sm text-[#005c7a]">Emergency relief: what a donation provides</summary>
+            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-[11.5px] font-semibold text-gray-600">
+              {[
+                'Tent, blanket, sleeping mat, tarp and rope for a family of 5 — US$45',
+                'Hygiene kit (wash, wipes, oral care, purification tablets) per person — US$20',
+                'Nine weeks of peanut paste per child — US$5',
+                'Shelter and chairs for 30 children — US$500',
+                'Baby kit (soap, blanket, cap, sweater) — US$50',
+                'Antibiotics, oral rehydration salt and zinc per child — US$50',
+                'Sports and games equipment per child or group — US$40',
+                'School kit (backpack, pens, books, ruler) per child — US$60',
+                'De-worming treatment and micronutrients per child — US$40',
+                'Volunteer time to serve Children for Life',
+              ].map((item) => (
+                <li key={item} className="flex items-start">
+                  <span className="text-[#f37021] mr-1.5">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
 
       </div>
     </div>
