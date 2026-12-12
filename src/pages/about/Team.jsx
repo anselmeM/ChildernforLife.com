@@ -42,9 +42,11 @@ export default function Team() {
           <div className="space-y-8">
             <h2 className="text-2xl font-black text-gray-900 border-b border-gray-100 pb-4">Meet Our Executive Director</h2>
             <div className="bg-[#f0f9fc] rounded-[36px] p-8 md:p-12 border border-gray-100 flex flex-col lg:flex-row items-center lg:items-start gap-10">
-              <div className="w-40 h-40 bg-[#005c7a] text-white rounded-full flex flex-col items-center justify-center shadow-lg flex-shrink-0 text-center border-4 border-white select-none">
-                <span className="text-2xl sm:text-4xl font-black tracking-widest">{executiveDirector.initials}</span>
-                <span className="text-[10px] uppercase font-black tracking-widest text-[#ffc72c] mt-1.5">{executiveDirector.yearsExp}</span>
+              <div className="relative w-40 h-40 flex-shrink-0">
+                <div className="w-40 h-40 rounded-full overflow-hidden shadow-lg border-4 border-white bg-[#005c7a]">
+                  <img src={executiveDirector.photo} alt={executiveDirector.name} className="w-full h-full object-cover" />
+                </div>
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 bg-[#005c7a] text-[#ffc72c] text-[9px] uppercase font-black tracking-widest px-3 py-1 rounded-full border border-white whitespace-nowrap">{executiveDirector.yearsExp}</span>
               </div>
               <div className="space-y-6">
                 <div>

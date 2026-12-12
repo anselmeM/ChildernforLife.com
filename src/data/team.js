@@ -1,4 +1,6 @@
 // Governance & team content for the "Our Team & Leadership" page.
+import edPortrait from '../assets/ed_anselme_motcho.png';
+
 export const leadershipStructure = [
   {
     role: 'Executive Director',
@@ -24,6 +26,7 @@ export const leadershipStructure = [
 
 export const executiveDirector = {
   initials: 'ACM',
+  photo: edPortrait,
   yearsExp: '35 Yrs Exp',
   name: 'Anselme Cobna Motcho',
   title: 'Executive Director — Children for Life',
