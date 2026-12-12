@@ -14,7 +14,7 @@ Website for **Children for Life**, a nonprofit that protects, educates, and empo
 
 ```bash
 npm install
-npm run dev        # start Vite dev server (http://localhost:5173)
+npm run dev        # start Vite dev server (http://localhost:3008)
 npm test           # run tests
 npm run lint       # oxlint
 npm run build      # production build into dist/
@@ -112,5 +112,6 @@ src/
   the homepage serves these instead of the JPGs. Photographic assets are **JPEG** (`.jpg`) — keep the
   extension matching the actual encoding; do not enable the `webp` option in
   `vite-plugin-imagemin` (it writes WebP bytes into the original asset names).
-- `stats.html` at the repo root is a Vite bundle-analysis report (generated with
-  `vite build -- --open`); it is not part of the site.
+- `stats.html` is a Vite bundle-analysis report generated locally by
+  `npm run build:bundle` (it opens automatically); it is gitignored and not part of
+  the site.
