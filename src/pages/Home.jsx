@@ -316,6 +316,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* From the Field photo gallery */}
+      <section className="py-16 sm:py-20 bg-white px-4">
+        <div className="max-w-7xl mx-auto scroll-animate">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-widest text-[#f37021]">Gallery</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-black text-[#005c7a] tracking-tight">From the Field</h2>
+            </div>
+            <button
+              onClick={() => navigate('/impact-stories')}
+              className="text-[11px] font-black uppercase tracking-wider text-[#005c7a] hover:underline"
+            >
+              More stories →
+            </button>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {['gallery-wa0015.webp', 'gallery-wa0099.webp', 'gallery-wa0100.webp', 'home-gallery-photo-1.webp'].map((file) => (
+              <img
+                key={file}
+                src={`${import.meta.env.BASE_URL}old-site-photos/cards/${file}`}
+                alt="Children for Life community photo"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-44 sm:h-56 object-cover rounded-2xl shadow-sm"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Protect Their Start. Power Their Future. CTA Banner */}
       <section className="py-12 bg-white px-4">
         <div className="max-w-5xl mx-auto bg-gradient-to-br from-[#005c7a] to-[#082e3c] rounded-[36px] p-10 md:p-14 text-white text-center shadow-xl relative overflow-hidden border border-[#005c7a]/20 scroll-animate">
