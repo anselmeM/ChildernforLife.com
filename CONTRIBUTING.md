@@ -9,7 +9,7 @@ directly.
 ```bash
 npm install
 git config core.hooksPath .githooks   # enable the pre-push hook (blocks direct pushes to master)
-npm run dev                           # http://localhost:5173
+npm run dev                           # http://localhost:3008
 npm test                              # Vitest
 npm run lint                          # oxlint
 npm run build                         # production build
@@ -77,4 +77,5 @@ Vercel's dashboard; `VITE_`-prefixed vars are inlined at build time.
   `node scripts/generate-sitemap.mjs`.
 - New news/stories/campaigns: edit `src/data/*.js` (each entry needs a unique `slug`).
 - Photographic assets stay JPEG (`.jpg`); don't enable `webp` in `vite-plugin-imagemin`.
-- i18n: add translations to `src/i18n/translations.js` (English + French).
+- i18n: add translations to `src/i18n/translations.js` (English + French;
+  Kiswahili is a draft pending native-speaker review).

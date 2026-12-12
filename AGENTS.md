@@ -63,7 +63,7 @@ Rollback of a bad merge: `git revert <hash>` on a branch → PR.
 ```bash
 npm install
 git config core.hooksPath .githooks   # enables the pre-push hook
-npm run dev                           # http://localhost:5173
+npm run dev                           # http://localhost:3008
 ```
 
 The `api/` functions run as Vercel serverless functions — use `vercel dev`
@@ -77,4 +77,5 @@ The `api/` functions run as Vercel serverless functions — use `vercel dev`
   entry needs a unique `slug`.
 - Keep photographic assets JPEG (`.jpg`); do not enable `webp` in
   `vite-plugin-imagemin`.
-- Follow existing i18n pattern (`src/i18n/translations.js`) — English + French.
+- Follow existing i18n pattern (`src/i18n/translations.js`) — English + French
+  (Kiswahili is a draft pending native-speaker review).
