@@ -94,6 +94,31 @@ export default function Contact() {
           </form>
         )}
       </section>
+
+      <section className="pb-12 sm:pb-20 lg:pb-24 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="bg-gray-50 border border-gray-200 rounded-3xl p-8">
+            <h2 className="text-xs font-black text-[#005c7a] uppercase tracking-widest mb-3">Africa (Head office)</h2>
+            <p className="text-sm font-semibold text-gray-700 leading-relaxed">
+              9 Dagoni Street, Mbweni JKT<br />
+              Kinondoni District<br />
+              Dar es Salaam, Tanzania
+            </p>
+            <p className="text-sm font-semibold text-gray-700 mt-4">
+              +255-763-205-703<br />
+              +255-752-699-815
+            </p>
+          </div>
+          <div className="bg-gray-50 border border-gray-200 rounded-3xl p-8">
+            <h2 className="text-xs font-black text-[#005c7a] uppercase tracking-widest mb-3">North America</h2>
+            <p className="text-sm font-semibold text-gray-700 leading-relaxed">
+              1803 County Road 101 North, Apt 216<br />
+              Plymouth, MN 55447
+            </p>
+            <p className="text-sm font-semibold text-gray-700 mt-4">info@childrenforlife.com</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
