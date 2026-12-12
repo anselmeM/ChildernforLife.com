@@ -43,6 +43,13 @@ const ALLOWED_CAMPAIGNS = new Set([
   'girls-stem-scholarships',
 ]);
 
+// Sponsorship designations the donate page can send. The label becomes the
+// Stripe product name, so arbitrary client text never reaches the checkout page.
+const ALLOWED_DESIGNATIONS = new Map([
+  ['child-sponsorship', 'Child Sponsorship'],
+  ['class-sponsorship', 'Class Sponsorship (30 students)'],
+]);
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -51,7 +58,7 @@ export default async function handler(req, res) {
   if (rejectIfRateLimited(req, res)) return;
 
   try {
-    const { amount, currency, frequency, tierName, tierDesc, campaign, tribute } = req.body || {};
+    const { amount, currency, frequency, tierName, tierDesc, campaign, tribute, designation: rawDesignation } = req.body || {};
     const amountInCents = Math.round(Number(amount));
 
     if (!Number.isFinite(amountInCents) || amountInCents < MIN_AMOUNT_CENTS || amountInCents > MAX_AMOUNT_CENTS) {
@@ -70,7 +77,12 @@ export default async function handler(req, res) {
     }
 
     // Never fall back to client text: the server picks its own default.
-    const productName = requestedName || (isSubscription ? 'Monthly Donation' : 'One-Time Donation');
+    const designation =
+      typeof rawDesignation === 'string' && ALLOWED_DESIGNATIONS.has(rawDesignation) ? rawDesignation : '';
+    const productName =
+      (designation && ALLOWED_DESIGNATIONS.get(designation)) ||
+      requestedName ||
+      (isSubscription ? 'Monthly Donation' : 'One-Time Donation');
     const productDescription =
       typeof tierDesc === 'string' ? tierDesc.trim().slice(0, MAX_TIER_DESC_LENGTH) : '';
 
@@ -120,6 +132,7 @@ export default async function handler(req, res) {
         metadata: {
           source: 'childrenforlife.com',
           ...(campaignSlug ? { campaign: campaignSlug } : {}),
+          ...(designation ? { designation } : {}),
           ...tributeMeta,
         },
       });
