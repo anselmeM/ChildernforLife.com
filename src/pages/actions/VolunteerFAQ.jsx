@@ -3,15 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import cleanEnergy from '../../assets/clean_energy.jpg';
 import PageSEO from '../../components/PageSEO';
+import { useI18n } from '../../i18n/useI18n';
 
 export default function VolunteerFAQ() {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   const faqs = [
-    { q: "What qualifications do I need to volunteer?", a: "Most of our placements require a university degree or equivalent professional trade certification, alongside 2+ years of relevant working experience in your field of expertise." },
-    { q: "Are placements paid?", a: "Our volunteer placements are fully funded. Children for Life covers round-trip airfare, housing, medical insurance, visas, and provides a monthly living stipend adapted to local costs." },
-    { q: "How long are the placements?", a: "Placements range from short-term (3 to 6 months) to long-term (12 to 24 months). Long-term placements are highly recommended for sustainable skills-sharing impact." },
-    { q: "Is it safe to volunteer abroad?", a: "We prioritize safety. We perform comprehensive security audits in all communities we serve, provide pre-departure briefing, and have dedicated local support staff in every country." }
+    { q: t('volunteerFaq.q1'), a: t('volunteerFaq.a1') },
+    { q: t('volunteerFaq.q2'), a: t('volunteerFaq.a2') },
+    { q: t('volunteerFaq.q3'), a: t('volunteerFaq.a3') },
+    { q: t('volunteerFaq.q4'), a: t('volunteerFaq.a4') }
   ];
 
   return (
@@ -34,11 +36,11 @@ export default function VolunteerFAQ() {
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
           <button onClick={() => navigate('/')} className="inline-flex items-center text-[#ffc72c] hover:text-[#eebb22] font-black text-xs uppercase tracking-widest mb-6 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> Back to Home
+            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> {t('common.backToHome')}
           </button>
-          <span className="text-[13px] font-black text-[#ffc72c] uppercase tracking-widest mb-3 block">Take Action</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">Volunteer FAQ</h1>
-          <p className="text-base md:text-lg text-gray-200 font-bold max-w-2xl leading-relaxed">Frequently asked questions about placements</p>
+          <span className="text-[13px] font-black text-[#ffc72c] uppercase tracking-widest mb-3 block">{t('nav.takeAction')}</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">{t('volunteerFaq.title')}</h1>
+          <p className="text-base md:text-lg text-gray-200 font-bold max-w-2xl leading-relaxed">{t('volunteerFaq.subtitle')}</p>
         </div>
       </div>
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
