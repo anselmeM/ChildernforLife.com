@@ -110,8 +110,8 @@ const Donate = () => {
       <div className="max-w-7xl mx-auto space-y-12">
 
         {wasCancelled && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 text-center">
-            <p className="text-yellow-800 font-bold">{t('checkout.cancelled')}</p>
+          <div className="bg-warning-50 border border-warning-200 rounded-2xl p-6 text-center">
+            <p className="text-warning-800 font-bold">{t('checkout.cancelled')}</p>
           </div>
         )}
 
@@ -143,8 +143,8 @@ const Donate = () => {
         )}
 
         {errorMessage && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
-            <p className="text-red-800 font-bold">{errorMessage}</p>
+          <div className="bg-danger-50 border border-danger-200 rounded-2xl p-6 text-center">
+            <p className="text-danger-800 font-bold">{errorMessage}</p>
           </div>
         )}
 
@@ -161,7 +161,7 @@ const Donate = () => {
                   {campaign.goal - campaign.raised > 0 ? (
                     <span className="font-semibold text-stone-600"> — ${(campaign.goal - campaign.raised).toLocaleString()} {t('checkout.toGo')}</span>
                   ) : (
-                    <span className="font-semibold text-green-600"> — {t('checkout.goalReached')}</span>
+                    <span className="font-semibold text-success-600"> — {t('checkout.goalReached')}</span>
                   )}
                 </p>
               </div>
@@ -214,7 +214,7 @@ const Donate = () => {
                   aria-pressed={isTierSelected(tier.id)}
                   className={`text-left bg-white border rounded-3xl p-6 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between min-h-[210px] h-auto ${
                     isTierSelected(tier.id)
-                      ? 'border-2 border-sun-500 ring-4 ring-sun-500/10 bg-orange-50/5'
+                      ? 'border-2 border-sun-500 ring-4 ring-sun-500/10 bg-sun-500/5'
                       : 'border-sand-200 hover:border-ocean-700'
                   }`}
                 >
@@ -315,12 +315,12 @@ const Donate = () => {
                       aria-invalid={customError ? true : undefined}
                       aria-describedby={customError ? CUSTOM_AMOUNT_ERROR_ID : undefined}
                       className={`w-full border rounded-xl pl-11 pr-2 py-3 text-xs font-bold focus:outline-none ${
-                        customError ? 'border-red-300 focus:border-red-500' : 'border-sand-200 focus:border-ocean-700'
+                        customError ? 'border-danger-300 focus:border-danger-500' : 'border-sand-200 focus:border-ocean-700'
                       }`}
                     />
                   </div>
                   {customError && (
-                    <p id={CUSTOM_AMOUNT_ERROR_ID} role="alert" className="mt-1.5 text-[11px] font-bold text-red-600">
+                    <p id={CUSTOM_AMOUNT_ERROR_ID} role="alert" className="mt-1.5 text-[11px] font-bold text-danger-600">
                       {customError}
                     </p>
                   )}

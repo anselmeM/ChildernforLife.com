@@ -61,7 +61,7 @@ export default function GiftAidForm() {
   return (
     <div className="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm space-y-4">
       <div className="flex items-start gap-2.5">
-        <span className="w-8 h-8 bg-green-100 text-green-700 rounded-full flex items-center justify-center shrink-0">
+        <span className="w-8 h-8 bg-success-100 text-success-700 rounded-full flex items-center justify-center shrink-0">
           <Receipt className="w-4 h-4" />
         </span>
         <div>
@@ -102,11 +102,11 @@ export default function GiftAidForm() {
 
         <p role="status" aria-live="polite" className="text-[11px] font-bold min-h-4">
           {status === 'success' && (
-            <span className="inline-flex items-center gap-1 text-green-600">
+            <span className="inline-flex items-center gap-1 text-success-600">
               <CheckCircle2 className="w-3.5 h-3.5" /> Thank you — your declaration has been received.
             </span>
           )}
-          {status === 'error' && <span className="text-red-600">{errorMessage}</span>}
+          {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}
         </p>
       </form>
     </div>

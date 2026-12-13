@@ -100,8 +100,8 @@ export default function DonateSuccess() {
       <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
         <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
         <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
-          <div className="w-20 h-20 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-yellow-100">
-            <ShieldCheck className="text-yellow-600 w-10 h-10" />
+          <div className="w-20 h-20 bg-warning-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-warning-100">
+            <ShieldCheck className="text-warning-600 w-10 h-10" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
           <p className="text-stone-600 mb-8 leading-relaxed font-bold">{t('success.noSessionBody')}</p>
@@ -121,9 +121,9 @@ export default function DonateSuccess() {
       <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
       <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border ${
-          isConfirmed ? 'bg-green-50 border-green-100' : 'bg-yellow-50 border-yellow-100'
+          isConfirmed ? 'bg-success-50 border-success-100' : 'bg-warning-50 border-warning-100'
         }`}>
-          <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-green-600' : 'text-yellow-600'}`} />
+          <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-success-600' : 'text-warning-600'}`} />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
         <p className="text-stone-600 mb-8 leading-relaxed font-bold" role="status" aria-live="polite">
@@ -140,7 +140,7 @@ export default function DonateSuccess() {
           </button>
         )}
         {portal.state === 'error' && (
-          <p className="text-xs text-red-600 mb-3" role="alert">{t('success.portalError')}</p>
+          <p className="text-xs text-danger-600 mb-3" role="alert">{t('success.portalError')}</p>
         )}
         <div className="flex flex-col space-y-3">
           <button onClick={() => navigate('/')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">

@@ -42,7 +42,7 @@ export default function CryptoGiving() {
               aria-label="Copy wallet address"
               className="shrink-0 w-8 h-8 flex items-center justify-center text-ocean-700 hover:bg-ocean-700 hover:text-white rounded-lg transition-colors"
             >
-              {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-success-600" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>
           <p className="text-[11px] text-stone-400 font-semibold">{copied ? 'Address copied!' : `Network: ${cryptoGiving.network}`}</p>

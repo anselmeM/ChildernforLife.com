@@ -71,11 +71,11 @@ export default function NewsletterForm() {
 
       <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold min-h-5">
         {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-green-300">
+          <span className="inline-flex items-center gap-1.5 text-success-300">
             <CheckCircle2 className="w-4 h-4" /> {t('footer.thanks')}
           </span>
         )}
-        {status === 'error' && <span className="text-red-300">{errorMessage}</span>}
+        {status === 'error' && <span className="text-danger-300">{errorMessage}</span>}
       </p>
     </div>
   );

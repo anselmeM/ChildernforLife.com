@@ -11,6 +11,7 @@
     "predeploy": "cross-env GITHUB_PAGES=true vite build",
     "deploy": "gh-pages -d dist",
     "lint": "oxlint",
+    "check:design": "node scripts/check-design-tokens.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
