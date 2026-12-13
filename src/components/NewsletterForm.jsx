@@ -38,7 +38,7 @@ export default function NewsletterForm() {
   return (
     <div className="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-10 mb-20 text-center">
       <h3 className="text-2xl font-extrabold text-white mb-2">{t('footer.newsletterTitle')}</h3>
-      <p className="text-blue-100/80 text-sm font-semibold mb-6 max-w-md mx-auto">
+      <p className="text-sand-100 text-sm font-semibold mb-6 max-w-md mx-auto">
         {t('footer.newsletterSub')}
       </p>
 
@@ -57,12 +57,12 @@ export default function NewsletterForm() {
           }}
           disabled={status === 'submitting'}
           aria-invalid={isInvalid}
-          className="flex-1 min-w-0 px-5 py-3.5 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-blue-100/60 focus:outline-none focus:ring-2 focus:ring-[#ffc72c] focus:border-transparent disabled:opacity-60"
+          className="flex-1 min-w-0 px-5 py-3.5 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-sand-100/80 focus:outline-none focus:ring-2 focus:ring-maize-400 focus:border-transparent disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={status === 'submitting' || !email.trim()}
-          className="inline-flex items-center justify-center gap-2 bg-[#ffc72c] text-black font-extrabold px-8 py-3.5 rounded-full hover:bg-[#eebb22] text-[13px] uppercase tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-md disabled:opacity-60 disabled:hover:translate-y-0"
+          className="inline-flex items-center justify-center gap-2 bg-maize-400 text-black font-extrabold px-8 py-3.5 rounded-full hover:bg-maize-500 text-[13px] uppercase tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-md disabled:opacity-60 disabled:hover:translate-y-0"
         >
           {status === 'submitting' ? <Mail className="w-4 h-4 animate-pulse" /> : <Send className="w-4 h-4" />}
           {status === 'submitting' ? t('footer.subscribing') : t('footer.subscribe')}

@@ -20,29 +20,29 @@ export default function Placements() {
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${heroStudents})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-[#ffc72c] hover:text-[#eebb22] font-black text-xs uppercase tracking-widest mb-6 transition-colors">
+          <button onClick={() => navigate('/')} className="inline-flex items-center text-maize-400 hover:text-maize-500 font-black text-xs uppercase tracking-widest mb-6 transition-colors">
             <ChevronLeft size={16} className="mr-1 stroke-[3]" /> Back to Home
           </button>
-          <span className="text-[13px] font-black text-[#ffc72c] uppercase tracking-widest mb-3 block">Take Action</span>
+          <span className="text-[13px] font-black text-maize-400 uppercase tracking-widest mb-3 block">Take Action</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">Current Placements</h1>
-          <p className="text-base md:text-lg text-gray-200 font-bold max-w-2xl leading-relaxed">Apply your skills where they are needed most</p>
+          <p className="text-base md:text-lg text-sand-100 font-bold max-w-2xl leading-relaxed">Apply your skills where they are needed most</p>
         </div>
       </div>
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-12">
-          <p className="text-gray-600 text-lg font-medium leading-relaxed">Children for Life places skilled professionals in communities around the world to support local health, education, and livelihood projects. Browse our current open placements below and begin your journey.</p>
+          <p className="text-stone-600 text-lg font-medium leading-relaxed">Children for Life places skilled professionals in communities around the world to support local health, education, and livelihood projects. Browse our current open placements below and begin your journey.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {placements.map((p, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-200 rounded-2xl p-8 hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div key={i} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 hover:shadow-md transition-shadow flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start mb-4">
-                    <h2 className="text-xl font-black text-gray-900">{p.title}</h2>
-                    <span className="bg-[#e1f3f8] text-[#005a74] text-[11px] font-black px-2.5 py-1 rounded uppercase tracking-wider">{p.dur}</span>
+                    <h2 className="text-xl font-black text-ocean-900">{p.title}</h2>
+                    <span className="bg-sand-100 text-ocean-700 text-[11px] font-black px-2.5 py-1 rounded uppercase tracking-wider">{p.dur}</span>
                   </div>
-                  <p className="text-[#005c7a] font-bold text-sm mb-4">{p.loc}</p>
-                  <p className="text-gray-500 font-semibold text-sm leading-relaxed mb-6">{p.desc}</p>
+                  <p className="text-ocean-700 font-bold text-sm mb-4">{p.loc}</p>
+                  <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{p.desc}</p>
                 </div>
-                <button onClick={() => navigate('/volunteer')} className="bg-[#008cb3] hover:bg-[#005c7a] text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider w-max">Apply for Placement</button>
+                <button onClick={() => navigate('/volunteer')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider w-max">Apply for Placement</button>
               </div>
             ))}
           </div>

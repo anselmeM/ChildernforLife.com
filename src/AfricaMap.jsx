@@ -5,10 +5,15 @@ import React from 'react';
  * The `activeCountry` prop (one of: benin, cameroon, congo, ethiopia, nigeria, tanzania) highlights that country in orange.
  */
 const AfricaMap = ({ activeCountry = 'benin' }) => {
-  const activeColor = '#f37021';
-  const defaultColor = '#b8d8e8';
+  // The map is a tinted backdrop, so every fill is a palette token at low
+  // opacity rather than a literal hex. They live in `style` objects because
+  // `var()` is not substituted inside SVG presentation attributes.
+  const activeColor = 'rgb(var(--sun-500))';
+  const defaultColor = 'rgb(var(--ocean-700) / 0.10)';
+  const operationalColor = 'rgb(var(--ocean-500) / 0.32)';
   const borderColor = '#ffffff';
-  const bgColor = '#d8eef6';
+  const bgColor = 'rgb(var(--ocean-500) / 0.10)';
+  const gridColor = 'rgb(var(--ocean-700) / 0.12)';
 
   const operationalIds = ['benin', 'cameroon', 'congo', 'ethiopia', 'nigeria', 'tanzania'];
 
@@ -267,7 +272,7 @@ const AfricaMap = ({ activeCountry = 'benin' }) => {
 
   const getCountryFill = (id) => {
     if (id === activeCountry) return activeColor;
-    if (operationalIds.includes(id)) return '#3aa8c9';
+    if (operationalIds.includes(id)) return operationalColor;
     return defaultColor;
   };
 
@@ -310,14 +315,14 @@ const AfricaMap = ({ activeCountry = 'benin' }) => {
       className="w-full h-full drop-shadow-xl"
     >
       {/* Ocean background */}
-      <rect x="100" y="0" width="850" height="1000" fill={bgColor} rx="12" />
+      <rect x="100" y="0" width="850" height="1000" rx="12" style={{ fill: bgColor }} />
 
       {/* Subtle grid lines */}
       {[200, 400, 600, 800].map(y => (
-        <line key={`h-${y}`} x1="100" y1={y} x2="950" y2={y} stroke="#c5dfe9" strokeWidth="0.5" strokeDasharray="4,4" />
+        <line key={`h-${y}`} x1="100" y1={y} x2="950" y2={y} style={{ stroke: gridColor }} strokeWidth="0.5" strokeDasharray="4,4" />
       ))}
       {[250, 450, 650, 850].map(x => (
-        <line key={`v-${x}`} x1={x} y1="0" x2={x} y2="1000" stroke="#c5dfe9" strokeWidth="0.5" strokeDasharray="4,4" />
+        <line key={`v-${x}`} x1={x} y1="0" x2={x} y2="1000" style={{ stroke: gridColor }} strokeWidth="0.5" strokeDasharray="4,4" />
       ))}
 
       {/* All country paths */}
@@ -325,11 +330,11 @@ const AfricaMap = ({ activeCountry = 'benin' }) => {
         <path
           key={country.id}
           d={country.d}
-          fill={getCountryFill(country.id)}
           stroke={borderColor}
           strokeWidth={getCountryStrokeWidth(country.id)}
           strokeLinejoin="round"
           style={{
+            fill: getCountryFill(country.id),
             transition: 'fill 0.3s ease, stroke-width 0.3s ease',
             cursor: operationalIds.includes(country.id) ? 'pointer' : 'default',
           }}
@@ -343,7 +348,7 @@ const AfricaMap = ({ activeCountry = 'benin' }) => {
         return (
           <g>
             {/* Pulse ring */}
-            <circle cx={pt.x} cy={pt.y} r="24" fill={activeColor} opacity="0.15">
+            <circle cx={pt.x} cy={pt.y} r="24" style={{ fill: activeColor }} opacity="0.15">
               <animate attributeName="r" from="18" to="36" dur="2s" repeatCount="indefinite" />
               <animate attributeName="opacity" from="0.25" to="0" dur="2s" repeatCount="indefinite" />
             </circle>
@@ -352,9 +357,9 @@ const AfricaMap = ({ activeCountry = 'benin' }) => {
             {/* Pin body */}
             <path
               d={`M${pt.x},${pt.y - 30} C${pt.x - 15},${pt.y - 30} ${pt.x - 15},${pt.y - 8} ${pt.x},${pt.y} C${pt.x + 15},${pt.y - 8} ${pt.x + 15},${pt.y - 30} ${pt.x},${pt.y - 30} Z`}
-              fill={activeColor}
               stroke="#fff"
               strokeWidth="2"
+              style={{ fill: activeColor }}
             />
             {/* Pin inner dot */}
             <circle cx={pt.x} cy={pt.y - 18} r="5" fill="#fff" />

@@ -22,12 +22,16 @@
    - maize-400 on ocean-700 4.79:1                 -> text on the teal bands only */
 :root {
   --ocean-900: 4 37 45;
+  --ocean-800: 0 74 99;
   --ocean-700: 0 92 122;
+  --ocean-600: 14 112 144;
   --ocean-500: 0 140 179;
   --sun-500: 243 112 33;
+  --ember-700: 156 61 8;
   --ember-600: 184 73 10;
   --maize-400: 255 199 44;
   --maize-500: 238 187 34;
+  --leaf-500: 139 180 61;
   --sand-50: 250 246 239;
   --sand-100: 243 236 224;
   --sand-200: 230 220 203;
@@ -39,8 +43,8 @@
 body {
   margin: 0;
   font-family: 'Cause', ui-sans-serif, system-ui, sans-serif;
-  background-color: #f9fafb;
-  color: #111827;
+  background-color: rgb(var(--sand-50));
+  color: rgb(var(--ocean-900));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -62,7 +66,7 @@ h1, h2, h3 {
 
 /* Visible keyboard focus for all interactive elements */
 :focus-visible {
-  outline: 3px solid #f37021;
+  outline: 3px solid rgb(var(--sun-500));
   outline-offset: 2px;
   border-radius: 4px;
 }

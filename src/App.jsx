@@ -45,7 +45,7 @@ const CountryPage = lazy(() => import('./pages/regions/CountryPage'));
 function PageLoader() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-8 h-8 border-4 border-[#005c7a] border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-ocean-700 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
@@ -56,7 +56,7 @@ function LazyPage({ children }) {
 
 function SkipLink() {
   return (
-    <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#005c7a] focus:text-white focus:px-6 focus:py-3 focus:rounded-lg focus:font-bold focus:outline-none focus:ring-2 focus:ring-[#ffc72c]">
+    <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-ocean-700 focus:text-white focus:px-6 focus:py-3 focus:rounded-lg focus:font-bold focus:outline-none focus:ring-2 focus:ring-maize-400">
       Skip to main content
     </a>
   );

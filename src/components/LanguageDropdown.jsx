@@ -26,15 +26,15 @@ export default function LanguageDropdown() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Language"
-        className="hover:text-[#008cb3] transition-colors flex items-center cursor-pointer whitespace-nowrap"
+        className="hover:text-ocean-500 transition-colors flex items-center cursor-pointer whitespace-nowrap"
       >
         <span className="mr-1">🌐</span> {current.label}
-        <ChevronDown size={13} className={`ml-0.5 text-[#005a74] stroke-[2.5] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={13} className={`ml-0.5 text-ocean-700 stroke-[2.5] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       <div
         role="menu"
-        className={`absolute left-0 mt-2 w-[150px] bg-white border border-[#005c7a] rounded-xl shadow-xl p-2 flex-col space-y-1 z-50 text-left text-[16.94px] text-[#005c7a] font-bold ${open ? 'flex' : 'hidden'}`}
+        className={`absolute left-0 mt-2 w-[150px] bg-white border border-ocean-700 rounded-xl shadow-xl p-2 flex-col space-y-1 z-50 text-left text-[16.94px] text-ocean-700 font-bold ${open ? 'flex' : 'hidden'}`}
       >
         {LANGUAGES.map((lang) => (
           <button
@@ -45,7 +45,7 @@ export default function LanguageDropdown() {
               setOpen(false);
             }}
             className={`text-left px-2 py-1 rounded transition-colors ${
-              lang.code === language ? 'bg-[#e1f3f8] hover:underline' : 'hover:underline'
+              lang.code === language ? 'bg-sand-100 hover:underline' : 'hover:underline'
             }`}
           >
             {lang.label}

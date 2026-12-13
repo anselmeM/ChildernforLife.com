@@ -15,26 +15,26 @@ export default function DonateStocks() {
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${sallyStory})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-[#ffc72c] hover:text-[#eebb22] font-black text-xs uppercase tracking-widest mb-6 transition-colors">
+          <button onClick={() => navigate('/')} className="inline-flex items-center text-maize-400 hover:text-maize-500 font-black text-xs uppercase tracking-widest mb-6 transition-colors">
             <ChevronLeft size={16} className="mr-1 stroke-[3]" /> {t('common.backToHome')}
           </button>
-          <span className="text-[13px] font-black text-[#ffc72c] uppercase tracking-widest mb-3 block">{t('nav.donate')}</span>
+          <span className="text-[13px] font-black text-maize-400 uppercase tracking-widest mb-3 block">{t('nav.donate')}</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">{t('stocks.title')}</h1>
-          <p className="text-base md:text-lg text-gray-200 font-bold max-w-2xl leading-relaxed">{t('stocks.subtitle')}</p>
+          <p className="text-base md:text-lg text-sand-100 font-bold max-w-2xl leading-relaxed">{t('stocks.subtitle')}</p>
         </div>
       </div>
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto space-y-8">
-          <p className="text-gray-600 text-lg font-medium leading-relaxed">{t('stocks.intro')}</p>
-          <div className="bg-gray-50 rounded-3xl p-8 border border-gray-200 space-y-4">
-            <h2 className="text-xl font-black text-gray-900 mb-2">{t('stocks.howTo')}</h2>
-            <ol className="list-decimal pl-6 space-y-3 text-gray-500 font-bold text-[14.5px] leading-relaxed">
+          <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('stocks.intro')}</p>
+          <div className="bg-sand-50 rounded-3xl p-8 border border-sand-200 space-y-4">
+            <h2 className="text-xl font-black text-ocean-900 mb-2">{t('stocks.howTo')}</h2>
+            <ol className="list-decimal pl-6 space-y-3 text-stone-600 font-bold text-[14.5px] leading-relaxed">
               <li>{t('stocks.step1')}</li>
               <li>{t('stocks.step2')}</li>
               <li>{t('stocks.step3')}</li>
             </ol>
             <div className="pt-4">
-              <button onClick={() => navigate('/contact')} className="bg-[#008cb3] hover:bg-[#005c7a] text-white px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('stocks.requestForm')}</button>
+              <button onClick={() => navigate('/contact')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('stocks.requestForm')}</button>
             </div>
           </div>
         </div>

@@ -145,7 +145,7 @@ export default function Home() {
               <div className="flex items-center space-x-3">
                 <button
                   onClick={() => document.getElementById('action')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-[#ffc72c] hover:bg-[#eebb22] text-black font-extrabold py-4 px-8 rounded flex items-center justify-center shadow-lg transition-colors text-xs uppercase tracking-wider"
+                  className="bg-maize-400 hover:bg-maize-500 text-black font-extrabold py-4 px-8 rounded flex items-center justify-center shadow-lg transition-colors text-xs uppercase tracking-wider"
                 >
                   <Mail className="w-4 h-4 mr-2" />
                   {t('home.subscribeNewsletter')}
@@ -156,7 +156,7 @@ export default function Home() {
               </div>
               <button 
                 onClick={() => navigate('/donate')}
-                className="w-full sm:w-auto bg-[#f37021] hover:bg-[#da621a] text-white font-extrabold py-4 px-8 rounded flex items-center justify-center sm:justify-start shadow-lg transition-colors text-xs uppercase tracking-wider"
+                className="w-full sm:w-auto bg-ember-600 hover:bg-ember-700 text-white font-extrabold py-4 px-8 rounded flex items-center justify-center sm:justify-start shadow-lg transition-colors text-xs uppercase tracking-wider"
               >
                 <ChevronRight className="w-4 h-4 mr-2" />
                 {t('home.donateNow')}
@@ -169,33 +169,33 @@ export default function Home() {
       {/* Welcome Section */}
       <section className="py-16 bg-white px-4">
         <div className="max-w-4xl mx-auto text-center scroll-animate">
-          <h2 className="text-2xl sm:text-3xl lg:text-[44px] font-bold text-[#005c7a] mb-4 leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-[44px] font-bold text-ocean-700 mb-4 leading-tight">
             {t('home.heroTitle')}
           </h2>
-          <p className="text-gray-500 text-lg leading-relaxed font-semibold max-w-3xl mx-auto">
+          <p className="text-stone-600 text-lg leading-relaxed font-semibold max-w-3xl mx-auto">
             {t('home.welcomeBody')}
           </p>
         </div>
       </section>
 
       {/* Global Impact Stats */}
-      <section className="py-14 bg-white border-t border-gray-100">
+      <section className="py-14 bg-white border-t border-sand-100">
         <div className="max-w-7xl mx-auto px-4 scroll-animate">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#005c7a] mb-3">{t('home.globalImpact')}</h2>
-            <p className="text-gray-500 max-w-3xl mx-auto text-base font-semibold leading-relaxed">
+            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-ocean-700 mb-3">{t('home.globalImpact')}</h2>
+            <p className="text-stone-600 max-w-3xl mx-auto text-base font-semibold leading-relaxed">
               {t('home.globalImpactBody')}
             </p>
-            <h3 className="text-xl font-bold text-gray-800 mt-8 uppercase tracking-wider">{t('home.impact2025')}</h3>
+            <h3 className="text-xl font-bold text-ocean-900 mt-8 uppercase tracking-wider">{t('home.impact2025')}</h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200 scroll-animate">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-sand-200 scroll-animate">
             {impactStats.map((stat) => (
               <div key={stat.label} className="pt-4 md:pt-0">
-                <div className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-[#f37021] mb-3">
+                <div className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-ember-600 mb-3">
                   <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
                 </div>
-                <div className="text-[12px] text-gray-500 font-bold uppercase tracking-wider px-4">{t(stat.labelKey)}</div>
+                <div className="text-[12px] text-stone-600 font-bold uppercase tracking-wider px-4">{t(stat.labelKey)}</div>
               </div>
             ))}
           </div>
@@ -203,22 +203,22 @@ export default function Home() {
       </section>
 
       {/* What's New Section with card slider matching screenshot */}
-      <section id="what-we-do" className="py-16 sm:py-24 lg:py-32 bg-[#eef8fc] overflow-hidden">
+      <section id="what-we-do" className="py-16 sm:py-24 lg:py-32 bg-sand-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-animate">
           
           {/* Header Row */}
           <div className="flex justify-between items-center mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black text-[#005c7a] tracking-tight">{t('home.whatsNew')}</h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black text-ocean-700 tracking-tight">{t('home.whatsNew')}</h2>
             
             <div className="flex items-center space-x-4">
-              <span className="text-[14px] font-black text-gray-500">{activeStory + 1} {t('home.of')} {stories.length}</span>
+              <span className="text-[14px] font-black text-stone-600">{activeStory + 1} {t('home.of')} {stories.length}</span>
               <div className="flex space-x-3">
                 <button 
                   onClick={handlePrevStory} 
                   disabled={activeStory === 0}
                   aria-label={t('home.previousStory')}
                   className={`w-12 h-12 rounded-full text-white flex items-center justify-center shadow-md transition-all duration-300 ${
-                    activeStory === 0 ? 'bg-gray-300 cursor-not-allowed opacity-50' : 'bg-[#f37021] hover:bg-[#da621a]'
+                    activeStory === 0 ? 'bg-sand-200 cursor-not-allowed opacity-50' : 'bg-ember-600 hover:bg-ember-700'
                   }`}
                 >
                   <ChevronLeft size={22} className="stroke-[3]" />
@@ -228,7 +228,7 @@ export default function Home() {
                   disabled={activeStory === stories.length - 1}
                   aria-label={t('home.nextStory')}
                   className={`w-12 h-12 rounded-full text-white flex items-center justify-center shadow-md transition-all duration-300 ${
-                    activeStory === stories.length - 1 ? 'bg-gray-300 cursor-not-allowed opacity-50' : 'bg-[#f37021] hover:bg-[#da621a]'
+                    activeStory === stories.length - 1 ? 'bg-sand-200 cursor-not-allowed opacity-50' : 'bg-ember-600 hover:bg-ember-700'
                   }`}
                 >
                   <ChevronRight size={22} className="stroke-[3]" />
@@ -246,26 +246,26 @@ export default function Home() {
               {stories.map((story, index) => (
                 <div 
                   key={index}
-                  className={`w-full md:w-[860px] shrink-0 bg-white rounded-[32px] p-10 border border-gray-100 flex md:flex-row flex-col justify-between items-stretch gap-8 min-h-[420px] transition-all duration-500 ease-in-out ${
+                  className={`w-full md:w-[860px] shrink-0 bg-white rounded-[32px] p-10 border border-sand-100 flex md:flex-row flex-col justify-between items-stretch gap-8 min-h-[420px] transition-all duration-500 ease-in-out ${
                     index === activeStory ? 'opacity-100 scale-100 shadow-md' : 'opacity-40 scale-[0.97]'
                   }`}
                 >
                   {/* Left Side: Content */}
                   <div className="flex-1 flex flex-col justify-between py-2">
                     <div>
-                      <div className="bg-[#e1f3f8] text-[#005a74] text-[12px] font-black px-4 py-2 rounded-md w-max uppercase tracking-wider mb-5">
+                      <div className="bg-sand-100 text-ocean-700 text-[12px] font-black px-4 py-2 rounded-md w-max uppercase tracking-wider mb-5">
                         {story.type}
                       </div>
-                      <h3 className="text-3xl md:text-[32px] font-black text-gray-900 leading-tight mb-5 tracking-tight">
+                      <h3 className="text-3xl md:text-[32px] font-black text-ocean-900 leading-tight mb-5 tracking-tight">
                         {story.title}
                       </h3>
-                      <p className="text-gray-500 text-[15px] leading-relaxed mb-8 font-semibold">
+                      <p className="text-stone-600 text-[15px] leading-relaxed mb-8 font-semibold">
                         {story.desc}
                       </p>
                     </div>
                     <button 
                       onClick={() => navigate(story.path)}
-                      className="bg-[#008cb3] text-white px-9 py-3.5 rounded-full text-[13px] font-black hover:bg-[#005c7a] transition-all uppercase tracking-wider shadow-sm w-max"
+                      className="bg-ocean-500 text-white px-9 py-3.5 rounded-full text-[13px] font-black hover:bg-ocean-700 transition-all uppercase tracking-wider shadow-sm w-max"
                     >
                       {t('home.learnMore')}
                     </button>
@@ -303,12 +303,12 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl lg:text-[44px] font-black mb-4 leading-tight drop-shadow-sm tracking-tight">
               {t('home.storyOfHope')}
             </h2>
-            <p className="text-gray-200 text-[16px] md:text-[17px] font-bold mb-8 leading-relaxed max-w-2xl">
+            <p className="text-sand-100 text-[16px] md:text-[17px] font-bold mb-8 leading-relaxed max-w-2xl">
               {t('home.storyOfHopeBody')}
             </p>
             <button 
               onClick={() => navigate('/stories/sallys-story-lighting-futures')}
-              className="bg-[#ffc72c] hover:bg-[#eebb22] text-black font-black px-8 py-4 rounded-full flex items-center space-x-2 transition-all duration-300 transform hover:-translate-y-0.5 shadow-md uppercase text-xs tracking-wider"
+              className="bg-maize-400 hover:bg-maize-500 text-black font-black px-8 py-4 rounded-full flex items-center space-x-2 transition-all duration-300 transform hover:-translate-y-0.5 shadow-md uppercase text-xs tracking-wider"
             >
               <span>{t('home.readSallyStory')}</span>
               <ChevronRight className="w-4 h-4" />
@@ -322,12 +322,12 @@ export default function Home() {
         <div className="max-w-7xl mx-auto scroll-animate">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-[#f37021]">{t('home.gallery')}</span>
-              <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-black text-[#005c7a] tracking-tight">{t('home.fromTheField')}</h2>
+              <span className="text-[11px] font-black uppercase tracking-widest text-ember-600">{t('home.gallery')}</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-black text-ocean-700 tracking-tight">{t('home.fromTheField')}</h2>
             </div>
             <button
               onClick={() => navigate('/impact-stories')}
-              className="text-[11px] font-black uppercase tracking-wider text-[#005c7a] hover:underline"
+              className="text-[11px] font-black uppercase tracking-wider text-ocean-700 hover:underline"
             >
               {t('home.moreStories')}
             </button>
@@ -349,18 +349,18 @@ export default function Home() {
 
       {/* Protect Their Start. Power Their Future. CTA Banner */}
       <section className="py-12 bg-white px-4">
-        <div className="max-w-5xl mx-auto bg-gradient-to-br from-[#005c7a] to-[#082e3c] rounded-[36px] p-10 md:p-14 text-white text-center shadow-xl relative overflow-hidden border border-[#005c7a]/20 scroll-animate">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#ffc72c]/10 rounded-full blur-2xl"></div>
+        <div className="max-w-5xl mx-auto bg-gradient-to-br from-ocean-700 to-ocean-900 rounded-[36px] p-10 md:p-14 text-white text-center shadow-xl relative overflow-hidden border border-ocean-700/20 scroll-animate">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-maize-400/10 rounded-full blur-2xl"></div>
           <div className="relative z-10 space-y-6">
             <h2 className="text-xl sm:text-2xl lg:text-4xl font-black tracking-tight">{t('home.ctaTitle')}</h2>
-            <p className="text-lg font-bold text-[#ffc72c]">{t('home.ctaSub')}</p>
-            <p className="text-gray-200 font-semibold text-xs leading-relaxed max-w-2xl mx-auto">
+            <p className="text-lg font-bold text-maize-400">{t('home.ctaSub')}</p>
+            <p className="text-sand-100 font-semibold text-xs leading-relaxed max-w-2xl mx-auto">
               {t('home.ctaBody')}
             </p>
             <div className="pt-4">
               <button 
                 onClick={() => navigate('/donate')}
-                className="bg-[#ffc72c] hover:bg-[#eebb22] text-gray-900 font-black py-3.5 px-10 rounded-full uppercase text-xs tracking-widest shadow-md transition-colors inline-block"
+                className="bg-maize-400 hover:bg-maize-500 text-ocean-900 font-black py-3.5 px-10 rounded-full uppercase text-xs tracking-widest shadow-md transition-colors inline-block"
               >
                 {t('home.ctaDonate')}
               </button>
@@ -370,36 +370,36 @@ export default function Home() {
       </section>
 
       {/* Impact Delivered (Newsletter form matching screenshot layout) */}
-      <section id="action" className="py-20 bg-[#e1f3f8]">
+      <section id="action" className="py-20 bg-sand-100">
         <div className="max-w-4xl mx-auto px-4 scroll-animate">
-          <div className="bg-white p-10 md:p-14 rounded-xl shadow-md border border-gray-100">
+          <div className="bg-white p-10 md:p-14 rounded-xl shadow-md border border-sand-100">
             
-            <h3 className="text-2xl font-extrabold text-[#005c7a] mb-3 flex items-center">
-              <Mail className="mr-3 text-[#005c7a] w-6 h-6" /> {t('home.impactDelivered')}
+            <h3 className="text-2xl font-extrabold text-ocean-700 mb-3 flex items-center">
+              <Mail className="mr-3 text-ocean-700 w-6 h-6" /> {t('home.impactDelivered')}
             </h3>
-            <p className="text-gray-500 mb-10 font-bold text-sm">
+            <p className="text-stone-600 mb-10 font-bold text-sm">
               {t('home.impactDeliveredSub')}
             </p>
             
             <form className="space-y-6" onSubmit={handleSubscribe}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="newsletter-firstname" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{t('home.firstNameRequired')}</label>
-                  <input id="newsletter-firstname" type="text" required value={formFirstName} onChange={(e) => setFormFirstName(e.target.value)} className="w-full border-b border-gray-300 py-2.5 focus:outline-none focus:border-[#005c7a] bg-transparent text-gray-800 font-semibold" />
+                  <label htmlFor="newsletter-firstname" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.firstNameRequired')}</label>
+                  <input id="newsletter-firstname" type="text" required value={formFirstName} onChange={(e) => setFormFirstName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
                 </div>
                 <div>
-                  <label htmlFor="newsletter-lastname" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{t('home.lastNameRequired')}</label>
-                  <input id="newsletter-lastname" type="text" required value={formLastName} onChange={(e) => setFormLastName(e.target.value)} className="w-full border-b border-gray-300 py-2.5 focus:outline-none focus:border-[#005c7a] bg-transparent text-gray-800 font-semibold" />
+                  <label htmlFor="newsletter-lastname" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.lastNameRequired')}</label>
+                  <input id="newsletter-lastname" type="text" required value={formLastName} onChange={(e) => setFormLastName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
                 </div>
               </div>
               <div className="pt-2">
-                <label htmlFor="newsletter-email" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
-                <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-gray-300 py-2.5 focus:outline-none focus:border-[#005c7a] bg-transparent text-gray-800 font-semibold" />
+                <label htmlFor="newsletter-email" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
+                <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
               </div>
               {formStatus === 'sent' && <p role="status" className="text-green-600 font-bold text-sm">{t('home.subscribed')}</p>}
               {formStatus === 'error' && <p role="alert" className="text-red-600 font-bold text-sm">{formError}</p>}
               <div className="pt-6">
-                <button type="submit" disabled={formStatus === 'sending'} className="border-2 border-[#005c7a] text-[#005c7a] font-extrabold py-3.5 px-10 rounded hover:bg-[#005c7a] hover:text-white transition-colors text-xs tracking-wider uppercase disabled:opacity-50">
+                <button type="submit" disabled={formStatus === 'sending'} className="border-2 border-ocean-700 text-ocean-700 font-extrabold py-3.5 px-10 rounded hover:bg-ocean-700 hover:text-white transition-colors text-xs tracking-wider uppercase disabled:opacity-50">
                   {formStatus === 'sending' ? t('home.sending') : t('home.submit')}
                 </button>
               </div>

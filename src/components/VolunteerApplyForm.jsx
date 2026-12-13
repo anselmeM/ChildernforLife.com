@@ -60,39 +60,39 @@ export default function VolunteerApplyForm() {
     }
   };
 
-  const inputClass = 'w-full border border-gray-300 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-[#005c7a]';
+  const inputClass = 'w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-gray-50 border border-gray-200 p-8 rounded-3xl shadow-sm" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl shadow-sm" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="vol-firstname" className="block text-xs font-bold text-gray-500 uppercase mb-2">First Name *</label>
+          <label htmlFor="vol-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">First Name *</label>
           <input id="vol-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="vol-lastname" className="block text-xs font-bold text-gray-500 uppercase mb-2">Last Name *</label>
+          <label htmlFor="vol-lastname" className="block text-xs font-bold text-stone-600 uppercase mb-2">Last Name *</label>
           <input id="vol-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="vol-email" className="block text-xs font-bold text-gray-500 uppercase mb-2">Email Address *</label>
+        <label htmlFor="vol-email" className="block text-xs font-bold text-stone-600 uppercase mb-2">Email Address *</label>
         <input id="vol-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="vol-expertise" className="block text-xs font-bold text-gray-500 uppercase mb-2">Area of Expertise *</label>
+        <label htmlFor="vol-expertise" className="block text-xs font-bold text-stone-600 uppercase mb-2">Area of Expertise *</label>
         <select id="vol-expertise" name="expertise" value={form.expertise} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
           {EXPERTISE_OPTIONS.map((option) => <option key={option}>{option}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="vol-reason" className="block text-xs font-bold text-gray-500 uppercase mb-2">Briefly describe why you want to volunteer</label>
+        <label htmlFor="vol-reason" className="block text-xs font-bold text-stone-600 uppercase mb-2">Briefly describe why you want to volunteer</label>
         <textarea id="vol-reason" name="reason" rows={4} value={form.reason} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full bg-[#f37021] text-white font-extrabold py-4 rounded-xl hover:bg-[#da621a] uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
+        className="w-full bg-ember-600 text-white font-extrabold py-4 rounded-xl hover:bg-ember-700 uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
       >
         {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
       </button>
