@@ -32,34 +32,39 @@ export default function Home() {
 
   const stories = [
     {
-      type: "Program In-Focus",
-      title: "Celebrating U-GIRLS 2",
-      desc: "Today, we celebrate the incredible impact of U-GIRLS 2 a program that has provided young girls support to complete their secondary education.",
-      bg: ugirlsGraduationCard
+      type: t('home.story1.type'),
+      title: t('home.story1.title'),
+      desc: t('home.story1.desc'),
+      bg: ugirlsGraduationCard,
+      path: '/donate',
     },
     {
-      type: "Momentum",
-      title: "Discover our brand-new monthly giving program",
-      desc: "Welcome to a community of heart and mind, united by a belief in the power of global solidarity. Every month, we invite you to chip in to power skills, opportunities, and change in communities around the world.",
-      bg: monthlyGivingCard
+      type: t('home.story2.type'),
+      title: t('home.story2.title'),
+      desc: t('home.story2.desc'),
+      bg: monthlyGivingCard,
+      path: '/donate',
     },
     {
-      type: "WASH Programme",
-      title: "Safe Sanitation in Local Schools",
-      desc: "Through our clean water initiatives, we install water filtration stations and toilets, giving children the hygiene support they need to learn and thrive.",
-      bg: cleanWaterCard
+      type: t('home.story3.type'),
+      title: t('home.story3.title'),
+      desc: t('home.story3.desc'),
+      bg: cleanWaterCard,
+      path: '/donate',
     },
     {
-      type: "Sally's Story",
-      title: "Renewed Hope for Sally's Family",
-      desc: "After losing her husband, Sally struggled to raise three children without electricity or safe sanitation. We provided solar lights and a proper latrine to restore dignity.",
-      bg: sallyStoryCard
+      type: t('home.story4.type'),
+      title: t('home.story4.title'),
+      desc: t('home.story4.desc'),
+      bg: sallyStoryCard,
+      path: '/stories/sallys-story-lighting-futures',
     },
     {
-      type: "Clean Energy",
-      title: "Solar Grids for Health Centers",
-      desc: "By installing clean solar energy grids in remote medical clinics, we are ensuring constant refrigeration for vital vaccines and electricity for maternal health procedures.",
-      bg: cleanEnergyCard
+      type: t('home.story5.type'),
+      title: t('home.story5.title'),
+      desc: t('home.story5.desc'),
+      bg: cleanEnergyCard,
+      path: '/donate',
     }
   ];
 
@@ -131,7 +136,7 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-2xl text-white">
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 sm:mb-8 leading-tight drop-shadow-md tracking-tight hero-animate">
-              So Every Child Can Learn, <br /> Thrive, and Shape a <br /> Stronger Future
+              {t('home.heroLine1')} <br /> {t('home.heroLine2')} <br /> {t('home.heroLine3')}
             </h1>
             
             <div className="space-y-4 hero-animate">
@@ -141,7 +146,7 @@ export default function Home() {
                   className="bg-[#ffc72c] hover:bg-[#eebb22] text-black font-extrabold py-4 px-8 rounded flex items-center justify-center shadow-lg transition-colors text-xs uppercase tracking-wider"
                 >
                   <Mail className="w-4 h-4 mr-2" />
-                  SUBSCRIBE TO OUR NEWSLETTER
+                  {t('home.subscribeNewsletter')}
                 </button>
                 <div className="w-10 h-10 flex items-center justify-center bg-white/20 rounded-full border border-white/30 backdrop-blur-sm float-item">
                   <Leaf className="w-5 h-5 text-white" />
@@ -152,7 +157,7 @@ export default function Home() {
                 className="w-full sm:w-auto bg-[#f37021] hover:bg-[#da621a] text-white font-extrabold py-4 px-8 rounded flex items-center justify-center sm:justify-start shadow-lg transition-colors text-xs uppercase tracking-wider"
               >
                 <ChevronRight className="w-4 h-4 mr-2" />
-                DONATE NOW
+                {t('home.donateNow')}
               </button>
             </div>
           </div>
@@ -166,7 +171,7 @@ export default function Home() {
             {t('home.heroTitle')}
           </h2>
           <p className="text-gray-500 text-lg leading-relaxed font-semibold max-w-3xl mx-auto">
-            At Children for Life, we believe every child, no matter their gender, religion, race, or background, deserves the opportunity to grow, learn, and reach their full potential.
+            {t('home.welcomeBody')}
           </p>
         </div>
       </section>
@@ -177,7 +182,7 @@ export default function Home() {
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#005c7a] mb-3">{t('home.globalImpact')}</h2>
             <p className="text-gray-500 max-w-3xl mx-auto text-base font-semibold leading-relaxed">
-              We work in partnership with governments, non-profits, and local organizations all over the globe to end extreme poverty and inequality and empower previously excluded groups, building up human and financial capital and strengthening livelihoods to leave no one behind.
+              {t('home.globalImpactBody')}
             </p>
             <h3 className="text-xl font-bold text-gray-800 mt-8 uppercase tracking-wider">{t('home.impact2025')}</h3>
           </div>
@@ -188,7 +193,7 @@ export default function Home() {
                 <div className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-[#f37021] mb-3">
                   <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
                 </div>
-                <div className="text-[12px] text-gray-500 font-bold uppercase tracking-wider px-4">{stat.label}</div>
+                <div className="text-[12px] text-gray-500 font-bold uppercase tracking-wider px-4">{t(stat.labelKey)}</div>
               </div>
             ))}
           </div>
@@ -201,15 +206,15 @@ export default function Home() {
           
           {/* Header Row */}
           <div className="flex justify-between items-center mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black text-[#005c7a] tracking-tight">What's New</h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black text-[#005c7a] tracking-tight">{t('home.whatsNew')}</h2>
             
             <div className="flex items-center space-x-4">
-              <span className="text-[14px] font-black text-gray-500">{activeStory + 1} of {stories.length}</span>
+              <span className="text-[14px] font-black text-gray-500">{activeStory + 1} {t('home.of')} {stories.length}</span>
               <div className="flex space-x-3">
                 <button 
                   onClick={handlePrevStory} 
                   disabled={activeStory === 0}
-                  aria-label="Previous story"
+                  aria-label={t('home.previousStory')}
                   className={`w-12 h-12 rounded-full text-white flex items-center justify-center shadow-md transition-all duration-300 ${
                     activeStory === 0 ? 'bg-gray-300 cursor-not-allowed opacity-50' : 'bg-[#f37021] hover:bg-[#da621a]'
                   }`}
@@ -219,7 +224,7 @@ export default function Home() {
                 <button 
                   onClick={handleNextStory} 
                   disabled={activeStory === stories.length - 1}
-                  aria-label="Next story"
+                  aria-label={t('home.nextStory')}
                   className={`w-12 h-12 rounded-full text-white flex items-center justify-center shadow-md transition-all duration-300 ${
                     activeStory === stories.length - 1 ? 'bg-gray-300 cursor-not-allowed opacity-50' : 'bg-[#f37021] hover:bg-[#da621a]'
                   }`}
@@ -257,16 +262,10 @@ export default function Home() {
                       </p>
                     </div>
                     <button 
-                      onClick={() => {
-                        if (story.type === "Sally's Story") {
-                          navigate('/stories/sallys-story-lighting-futures');
-                        } else {
-                          navigate('/donate');
-                        }
-                      }}
+                      onClick={() => navigate(story.path)}
                       className="bg-[#008cb3] text-white px-9 py-3.5 rounded-full text-[13px] font-black hover:bg-[#005c7a] transition-all uppercase tracking-wider shadow-sm w-max"
                     >
-                      LEARN MORE
+                      {t('home.learnMore')}
                     </button>
                   </div>
                   
@@ -300,16 +299,16 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full scroll-animate">
           <div className="max-w-2xl text-white">
             <h2 className="text-2xl sm:text-3xl lg:text-[44px] font-black mb-4 leading-tight drop-shadow-sm tracking-tight">
-              A Story of Hope
+              {t('home.storyOfHope')}
             </h2>
             <p className="text-gray-200 text-[16px] md:text-[17px] font-bold mb-8 leading-relaxed max-w-2xl">
-              After losing her husband, Sally struggled to raise her three children in a home without electricity or safe sanitation. Children for Life assessed her family's needs and provided solar lighting and a proper toilet: restoring safety, dignity, and the opportunity for her children to study and thrive.
+              {t('home.storyOfHopeBody')}
             </p>
             <button 
               onClick={() => navigate('/stories/sallys-story-lighting-futures')}
               className="bg-[#ffc72c] hover:bg-[#eebb22] text-black font-black px-8 py-4 rounded-full flex items-center space-x-2 transition-all duration-300 transform hover:-translate-y-0.5 shadow-md uppercase text-xs tracking-wider"
             >
-              <span>READ SALLY'S STORY</span>
+              <span>{t('home.readSallyStory')}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -321,14 +320,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto scroll-animate">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-[#f37021]">Gallery</span>
-              <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-black text-[#005c7a] tracking-tight">From the Field</h2>
+              <span className="text-[11px] font-black uppercase tracking-widest text-[#f37021]">{t('home.gallery')}</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-black text-[#005c7a] tracking-tight">{t('home.fromTheField')}</h2>
             </div>
             <button
               onClick={() => navigate('/impact-stories')}
               className="text-[11px] font-black uppercase tracking-wider text-[#005c7a] hover:underline"
             >
-              More stories →
+              {t('home.moreStories')}
             </button>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -336,7 +335,7 @@ export default function Home() {
               <img
                 key={file}
                 src={`${import.meta.env.BASE_URL}old-site-photos/cards/${file}`}
-                alt="Children for Life community photo"
+                alt={t('home.communityPhotoAlt')}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-44 sm:h-56 object-cover rounded-2xl shadow-sm"
@@ -351,17 +350,17 @@ export default function Home() {
         <div className="max-w-5xl mx-auto bg-gradient-to-br from-[#005c7a] to-[#082e3c] rounded-[36px] p-10 md:p-14 text-white text-center shadow-xl relative overflow-hidden border border-[#005c7a]/20 scroll-animate">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#ffc72c]/10 rounded-full blur-2xl"></div>
           <div className="relative z-10 space-y-6">
-            <h2 className="text-xl sm:text-2xl lg:text-4xl font-black tracking-tight">Protect Their Start. Power Their Future.</h2>
-            <p className="text-lg font-bold text-[#ffc72c]">From birth, to home, to school — CFL protects children at every stage.</p>
+            <h2 className="text-xl sm:text-2xl lg:text-4xl font-black tracking-tight">{t('home.ctaTitle')}</h2>
+            <p className="text-lg font-bold text-[#ffc72c]">{t('home.ctaSub')}</p>
             <p className="text-gray-200 font-semibold text-xs leading-relaxed max-w-2xl mx-auto">
-              Be the reason a child is safe, seen, and supported. Invest in a child's full journey — not just one moment.
+              {t('home.ctaBody')}
             </p>
             <div className="pt-4">
               <button 
                 onClick={() => navigate('/donate')}
                 className="bg-[#ffc72c] hover:bg-[#eebb22] text-gray-900 font-black py-3.5 px-10 rounded-full uppercase text-xs tracking-widest shadow-md transition-colors inline-block"
               >
-                Donate Now
+                {t('home.ctaDonate')}
               </button>
             </div>
           </div>
@@ -383,23 +382,23 @@ export default function Home() {
             <form className="space-y-6" onSubmit={handleSubscribe}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="newsletter-firstname" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">First Name (required)</label>
+                  <label htmlFor="newsletter-firstname" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{t('home.firstNameRequired')}</label>
                   <input id="newsletter-firstname" type="text" required value={formFirstName} onChange={(e) => setFormFirstName(e.target.value)} className="w-full border-b border-gray-300 py-2.5 focus:outline-none focus:border-[#005c7a] bg-transparent text-gray-800 font-semibold" />
                 </div>
                 <div>
-                  <label htmlFor="newsletter-lastname" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Last Name (required)</label>
+                  <label htmlFor="newsletter-lastname" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{t('home.lastNameRequired')}</label>
                   <input id="newsletter-lastname" type="text" required value={formLastName} onChange={(e) => setFormLastName(e.target.value)} className="w-full border-b border-gray-300 py-2.5 focus:outline-none focus:border-[#005c7a] bg-transparent text-gray-800 font-semibold" />
                 </div>
               </div>
               <div className="pt-2">
-                <label htmlFor="newsletter-email" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Email (required)</label>
+                <label htmlFor="newsletter-email" className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
                 <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-gray-300 py-2.5 focus:outline-none focus:border-[#005c7a] bg-transparent text-gray-800 font-semibold" />
               </div>
-              {formStatus === 'sent' && <p role="status" className="text-green-600 font-bold text-sm">Thank you! You're subscribed.</p>}
+              {formStatus === 'sent' && <p role="status" className="text-green-600 font-bold text-sm">{t('home.subscribed')}</p>}
               {formStatus === 'error' && <p role="alert" className="text-red-600 font-bold text-sm">{formError}</p>}
               <div className="pt-6">
                 <button type="submit" disabled={formStatus === 'sending'} className="border-2 border-[#005c7a] text-[#005c7a] font-extrabold py-3.5 px-10 rounded hover:bg-[#005c7a] hover:text-white transition-colors text-xs tracking-wider uppercase disabled:opacity-50">
-                  {formStatus === 'sending' ? 'SENDING...' : 'SUBMIT'}
+                  {formStatus === 'sending' ? t('home.sending') : t('home.submit')}
                 </button>
               </div>
             </form>
