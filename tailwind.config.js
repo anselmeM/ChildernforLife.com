@@ -10,7 +10,36 @@ export default {
         cause: ['Cause', 'sans-serif'],
         lora: ['Lora', 'serif'],
       },
+      // Design tokens live in src/index.css as RGB channels; `<alpha-value>`
+      // keeps opacity modifiers (`bg-ocean-700/10`) working.
       colors: {
+        ocean: {
+          900: 'rgb(var(--ocean-900) / <alpha-value>)',
+          700: 'rgb(var(--ocean-700) / <alpha-value>)',
+          500: 'rgb(var(--ocean-500) / <alpha-value>)',
+        },
+        sun: {
+          500: 'rgb(var(--sun-500) / <alpha-value>)',
+        },
+        ember: {
+          600: 'rgb(var(--ember-600) / <alpha-value>)',
+        },
+        maize: {
+          400: 'rgb(var(--maize-400) / <alpha-value>)',
+          500: 'rgb(var(--maize-500) / <alpha-value>)',
+        },
+        sand: {
+          50: 'rgb(var(--sand-50) / <alpha-value>)',
+          100: 'rgb(var(--sand-100) / <alpha-value>)',
+          200: 'rgb(var(--sand-200) / <alpha-value>)',
+        },
+        shell: 'rgb(var(--shell) / <alpha-value>)',
+        stone: {
+          400: 'rgb(var(--stone-400) / <alpha-value>)',
+          600: 'rgb(var(--stone-600) / <alpha-value>)',
+        },
+        // Legacy scales. Left in place while pages are migrated so the token
+        // rollout can land without visual changes; remove once unused.
         brandBlue: {
           50: '#f0f7fa',
           100: '#e0eff5',
@@ -53,7 +82,17 @@ export default {
           600: '#cfa014',
           700: '#a37c0b',
         }
-      }
+      },
+      borderRadius: {
+        card: '16px',
+        feature: '24px',
+      },
+      boxShadow: {
+        lift: '0 18px 40px -24px rgba(4, 37, 45, 0.35)',
+      },
+      maxWidth: {
+        content: '1200px',
+      },
     },
   },
   plugins: [],

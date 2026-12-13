@@ -1,11 +1,40 @@
 /* The font stylesheet is linked from index.html (with preconnect) so the
    browser fetches it in parallel with this bundle. As a CSS @import here it
-   could only be discovered after this whole 47 kB file had downloaded and been
+   could only be discovered after this whole file had downloaded and been
    parsed, which put two extra round-trips in front of first paint. */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Design tokens ("Indian Ocean Editorial").
+   Colours are stored as space-separated RGB channels rather than hex so
+   Tailwind can compose them with opacity modifiers: `bg-ocean-700/10` compiles
+   to rgb(var(--ocean-700) / 0.1). A plain `var(--ocean-700)` holding a hex
+   would silently break every `/10`, `/15` overlay on the site.
+
+   Contrast notes (WCAG 2.1 AA, verified):
+   - ocean-700 on shell 7.47:1, on sand-50 6.93:1  -> body text OK
+   - stone-600 on sand-50 6.34:1                   -> secondary text OK
+   - stone-400 on sand-50 3.44:1                   -> large text / meta only
+   - ember-600 on shell 5.26:1, white on ember-600 5.26:1 -> text + buttons OK
+   - sun-500 on shell 2.94:1                       -> decorative only, never text
+   - maize-400 on ocean-700 4.79:1                 -> text on the teal bands only */
+:root {
+  --ocean-900: 4 37 45;
+  --ocean-700: 0 92 122;
+  --ocean-500: 0 140 179;
+  --sun-500: 243 112 33;
+  --ember-600: 184 73 10;
+  --maize-400: 255 199 44;
+  --maize-500: 238 187 34;
+  --sand-50: 250 246 239;
+  --sand-100: 243 236 224;
+  --sand-200: 230 220 203;
+  --shell: 255 255 255;
+  --stone-400: 138 132 124;
+  --stone-600: 95 90 84;
+}
 
 body {
   margin: 0;
