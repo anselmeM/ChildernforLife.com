@@ -97,15 +97,15 @@ export default function DonateSuccess() {
 
   if (!sessionId) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center bg-gray-50 px-4">
+      <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
         <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-        <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-gray-100">
+        <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
           <div className="w-20 h-20 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-yellow-100">
             <ShieldCheck className="text-yellow-600 w-10 h-10" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">{t('success.noSessionTitle')}</h2>
-          <p className="text-gray-600 mb-8 leading-relaxed font-bold">{t('success.noSessionBody')}</p>
-          <button onClick={() => navigate('/')} className="bg-[#005c7a] text-white px-8 py-3 rounded-full font-bold hover:bg-[#004a63] text-xs uppercase tracking-widest">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
+          <p className="text-stone-600 mb-8 leading-relaxed font-bold">{t('success.noSessionBody')}</p>
+          <button onClick={() => navigate('/')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
             {t('common.backToHome')}
           </button>
         </div>
@@ -117,23 +117,23 @@ export default function DonateSuccess() {
   const isConfirmed = copy.tone === 'green';
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
       <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-      <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-gray-100">
+      <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border ${
           isConfirmed ? 'bg-green-50 border-green-100' : 'bg-yellow-50 border-yellow-100'
         }`}>
           <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-green-600' : 'text-yellow-600'}`} />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">{t(copy.headingKey)}</h2>
-        <p className="text-gray-600 mb-8 leading-relaxed font-bold" role="status" aria-live="polite">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
+        <p className="text-stone-600 mb-8 leading-relaxed font-bold" role="status" aria-live="polite">
           {t(copy.bodyKey)}
         </p>
         {portal.showManage && (
           <button
             onClick={openPortal}
             disabled={portal.state === 'loading'}
-            className="mb-3 w-full flex items-center justify-center gap-2 border border-[#005c7a] text-[#005c7a] px-8 py-3 rounded-full font-bold hover:bg-[#005c7a] hover:text-white text-xs uppercase tracking-widest transition-colors disabled:opacity-50"
+            className="mb-3 w-full flex items-center justify-center gap-2 border border-ocean-700 text-ocean-700 px-8 py-3 rounded-full font-bold hover:bg-ocean-700 hover:text-white text-xs uppercase tracking-widest transition-colors disabled:opacity-50"
           >
             <Settings className="w-4 h-4" />
             {portal.state === 'loading' ? t('success.opening') : t('success.manageGift')}
@@ -143,10 +143,10 @@ export default function DonateSuccess() {
           <p className="text-xs text-red-600 mb-3" role="alert">{t('success.portalError')}</p>
         )}
         <div className="flex flex-col space-y-3">
-          <button onClick={() => navigate('/')} className="bg-[#005c7a] text-white px-8 py-3 rounded-full font-bold hover:bg-[#004a63] text-xs uppercase tracking-widest">
+          <button onClick={() => navigate('/')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
             {t('common.backToHome')}
           </button>
-          <button onClick={() => navigate('/impact-stories')} className="border border-[#005c7a] text-[#005c7a] px-8 py-3 rounded-full font-bold hover:bg-[#005c7a] hover:text-white text-xs uppercase tracking-widest transition-colors">
+          <button onClick={() => navigate('/impact-stories')} className="border border-ocean-700 text-ocean-700 px-8 py-3 rounded-full font-bold hover:bg-ocean-700 hover:text-white text-xs uppercase tracking-widest transition-colors">
             {t('success.seeImpact')}
           </button>
         </div>

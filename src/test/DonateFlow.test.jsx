@@ -55,11 +55,11 @@ describe('Donation Flow', () => {
 
     const oneOffButton = screen.getByText('One-off');
     await userEvent.click(oneOffButton);
-    expect(oneOffButton).toHaveClass('bg-[#005c7a]');
+    expect(oneOffButton).toHaveClass('bg-ocean-700');
 
     const monthlyButton = screen.getByText('Monthly');
     await userEvent.click(monthlyButton);
-    expect(monthlyButton).toHaveClass('bg-[#005c7a]');
+    expect(monthlyButton).toHaveClass('bg-ocean-700');
   });
 
   it('selects a tier and shows checkmark', async () => {
