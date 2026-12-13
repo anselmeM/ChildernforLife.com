@@ -53,40 +53,40 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
     }
   };
 
-  const inputClass = 'w-full border border-gray-300 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-[#005c7a]';
+  const inputClass = 'w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-gray-50 border border-gray-200 rounded-3xl p-8 shadow-sm" noValidate>
-      <h3 className="text-xl font-black text-gray-900">Apply for a Position</h3>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 rounded-3xl p-8 shadow-sm" noValidate>
+      <h3 className="text-xl font-black text-ocean-900">Apply for a Position</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="career-firstname" className="block text-xs font-bold text-gray-500 uppercase mb-2">First Name *</label>
+          <label htmlFor="career-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">First Name *</label>
           <input id="career-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="career-lastname" className="block text-xs font-bold text-gray-500 uppercase mb-2">Last Name *</label>
+          <label htmlFor="career-lastname" className="block text-xs font-bold text-stone-600 uppercase mb-2">Last Name *</label>
           <input id="career-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="career-email" className="block text-xs font-bold text-gray-500 uppercase mb-2">Email Address *</label>
+        <label htmlFor="career-email" className="block text-xs font-bold text-stone-600 uppercase mb-2">Email Address *</label>
         <input id="career-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="career-position" className="block text-xs font-bold text-gray-500 uppercase mb-2">Position *</label>
+        <label htmlFor="career-position" className="block text-xs font-bold text-stone-600 uppercase mb-2">Position *</label>
         <select id="career-position" name="position" value={form.position} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
           {POSITION_OPTIONS.map((option) => <option key={option}>{option}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="career-note" className="block text-xs font-bold text-gray-500 uppercase mb-2">Cover note</label>
+        <label htmlFor="career-note" className="block text-xs font-bold text-stone-600 uppercase mb-2">Cover note</label>
         <textarea id="career-note" name="note" rows={4} value={form.note} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full bg-[#008cb3] hover:bg-[#005c7a] text-white font-extrabold py-4 rounded-xl uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
+        className="w-full bg-ocean-500 hover:bg-ocean-700 text-white font-extrabold py-4 rounded-xl uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
       >
         {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
       </button>

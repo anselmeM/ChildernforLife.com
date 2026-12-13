@@ -40,15 +40,15 @@ export default function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer className="bg-[#007b9e] text-white pt-24 pb-12 border-t-[12px] border-[#005c7a]" role="contentinfo" aria-label="Footer">
+    <footer className="bg-ocean-600 text-white pt-24 pb-12 border-t-[12px] border-ocean-700" role="contentinfo" aria-label="Footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top footer sections */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-20">
           
           <div>
-            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-[#e0f2fe]">{t('footer.takeAction')}</h2>
-            <ul className="space-y-4 text-[14.5px] font-bold text-blue-50/90">
+            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-white">{t('footer.takeAction')}</h2>
+            <ul className="space-y-4 text-[14.5px] font-bold text-sand-50">
               <li><button onClick={() => navigate('/volunteer')} className="hover:underline hover:text-white transition-all text-left">{t('footer.becomeVolunteer')}</button></li>
               <li><button onClick={() => navigate('/donate')} className="hover:underline hover:text-white transition-all text-left">{t('footer.donate')}</button></li>
               <li><button onClick={() => navigate('/about/careers')} className="hover:underline hover:text-white transition-all text-left">{t('footer.careers')}</button></li>
@@ -56,8 +56,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-[#e0f2fe]">{t('footer.stayInformed')}</h2>
-            <ul className="space-y-4 text-[14.5px] font-bold text-blue-50/90">
+            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-white">{t('footer.stayInformed')}</h2>
+            <ul className="space-y-4 text-[14.5px] font-bold text-sand-50">
               <li><button onClick={() => navigate('/programs/strategic')} className="hover:underline hover:text-white transition-all text-left">{t('footer.strategicPlan')}</button></li>
               <li><button onClick={() => navigate('/impact-stories')} className="hover:underline hover:text-white transition-all text-left">{t('footer.stories')}</button></li>
               <li><button onClick={() => navigate('/news')} className="hover:underline hover:text-white transition-all text-left">{t('footer.news')}</button></li>
@@ -67,13 +67,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-[#e0f2fe]">{t('footer.connect')}</h2>
-            <ul className="space-y-4 text-[14.5px] font-bold text-blue-50/90 mb-8">
+            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-white">{t('footer.connect')}</h2>
+            <ul className="space-y-4 text-[14.5px] font-bold text-sand-50 mb-8">
               <li><button onClick={() => navigate('/contact')} className="hover:underline hover:text-white transition-all">{t('footer.contactUs')}</button></li>
               <li><button onClick={() => navigate('/about/team')} className="hover:underline hover:text-white transition-all text-left">{t('footer.meetLeadership')}</button></li>
               <li><button onClick={() => navigate('/publications')} className="hover:underline hover:text-white transition-all">{t('footer.mediaRoom')}</button></li>
             </ul>
-            <div className="text-[13px] text-blue-100/80 space-y-2 font-semibold">
+            <div className="text-[13px] text-sand-100 space-y-2 font-semibold">
               <p>9 Dagoni Street, Mbweni JKT</p>
               <p>Kinondoni District,</p>
               <p>Dar es Salaam, Tanzania</p>
@@ -85,17 +85,17 @@ export default function Footer() {
 
           <div className="flex flex-col items-start md:items-end space-y-8">
             <div className="flex space-x-5 text-white/95">
-              <a href="https://www.facebook.com/Childrenforlife" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on Facebook" className="hover:text-[#ffc72c] transition-colors"><FacebookIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
-              <a href="https://x.com/cfl_4everychild" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on X" className="hover:text-[#ffc72c] transition-colors"><XIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
-              <a href="https://www.instagram.com/childrenforlifeorg" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on Instagram" className="hover:text-[#ffc72c] transition-colors"><InstagramIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
-              <a href="https://www.linkedin.com/company/childrenforlife/" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on LinkedIn" className="hover:text-[#ffc72c] transition-colors"><LinkedinIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
-              <a href="https://www.youtube.com/@ChildrenforLife" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on YouTube" className="hover:text-[#ffc72c] transition-colors"><YoutubeIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
+              <a href="https://www.facebook.com/Childrenforlife" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on Facebook" className="hover:text-maize-400 transition-colors"><FacebookIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
+              <a href="https://x.com/cfl_4everychild" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on X" className="hover:text-maize-400 transition-colors"><XIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
+              <a href="https://www.instagram.com/childrenforlifeorg" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on Instagram" className="hover:text-maize-400 transition-colors"><InstagramIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
+              <a href="https://www.linkedin.com/company/childrenforlife/" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on LinkedIn" className="hover:text-maize-400 transition-colors"><LinkedinIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
+              <a href="https://www.youtube.com/@ChildrenforLife" target="_blank" rel="noopener noreferrer" aria-label="Children for Life on YouTube" className="hover:text-maize-400 transition-colors"><YoutubeIcon className="w-6 h-6 hover:scale-110 transition-transform duration-200" /></a>
             </div>
             
             <div className="flex items-center space-x-4">
               <button 
                 onClick={() => navigate('/donate')}
-                className="bg-[#ffc72c] text-black font-extrabold px-8 py-4 rounded-full flex items-center hover:bg-[#eebb22] text-[13px] uppercase tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-md"
+                className="bg-maize-400 text-black font-extrabold px-8 py-4 rounded-full flex items-center hover:bg-maize-500 text-[13px] uppercase tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-md"
               >
                 <Heart className="w-5 h-5 mr-2.5 fill-black stroke-black" /> {t('footer.donateNow')}
               </button>
@@ -105,7 +105,7 @@ export default function Footer() {
             </div>
             
             <div className="flex items-center space-x-3 mt-2">
-               <div className="px-4 py-2 bg-white/10 rounded-lg border border-white/20 flex items-center space-x-2 text-[11px] uppercase font-black tracking-widest text-blue-100 shadow-sm">
+               <div className="px-4 py-2 bg-white/10 rounded-lg border border-white/20 flex items-center space-x-2 text-[11px] uppercase font-black tracking-widest text-sand-50 shadow-sm">
                   <ShieldCheck className="w-5 h-5 text-white" />
                   <span>{t('footer.accredited')}</span>
                </div>
@@ -118,7 +118,7 @@ export default function Footer() {
         <NewsletterForm />
 
         {/* Bottom copyright section */}
-        <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-[13px] text-blue-100/70">
+        <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-[13px] text-sand-100">
           <div className="flex items-center space-x-3.5 mb-4 md:mb-0">
              <Leaf className="w-7 h-7 text-white/95" />
              <div>
@@ -128,10 +128,10 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-6">
             <LanguageSwitcher />
-            <div className="text-center md:text-right space-y-2 font-bold text-blue-100/80">
+            <div className="text-center md:text-right space-y-2 font-bold text-sand-100">
               <p>© 2015-2026 by Children for Life. All rights reserved.</p>
               {/* Privacy/legal pages don't exist yet — plain text until they do */}
-              <p className="font-semibold text-blue-100/60">
+              <p className="font-semibold text-sand-100">
                 <span>{t('footer.privacy')}</span> | <span>{t('footer.legal')}</span>
               </p>
             </div>

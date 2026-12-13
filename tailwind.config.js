@@ -21,18 +21,24 @@ export default {
       colors: {
         ocean: {
           900: 'rgb(var(--ocean-900) / <alpha-value>)',
+          800: 'rgb(var(--ocean-800) / <alpha-value>)',
           700: 'rgb(var(--ocean-700) / <alpha-value>)',
+          600: 'rgb(var(--ocean-600) / <alpha-value>)',
           500: 'rgb(var(--ocean-500) / <alpha-value>)',
         },
         sun: {
           500: 'rgb(var(--sun-500) / <alpha-value>)',
         },
         ember: {
+          700: 'rgb(var(--ember-700) / <alpha-value>)',
           600: 'rgb(var(--ember-600) / <alpha-value>)',
         },
         maize: {
           400: 'rgb(var(--maize-400) / <alpha-value>)',
           500: 'rgb(var(--maize-500) / <alpha-value>)',
+        },
+        leaf: {
+          500: 'rgb(var(--leaf-500) / <alpha-value>)',
         },
         sand: {
           50: 'rgb(var(--sand-50) / <alpha-value>)',
