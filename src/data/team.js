@@ -5,22 +5,22 @@ export const leadershipStructure = [
   {
     role: 'Executive Director',
     desc: "Leads Children for Life's strategic direction, partnerships, and organizational growth, ensuring programs align with our vision and impact goals.",
-    color: 'border-sun-500 bg-orange-50/10',
+    color: 'border-sun-500 bg-sand-50',
   },
   {
     role: 'Board of Trustees',
     desc: 'Provides governance, oversight, and strategic guidance to ensure CFL remains mission-driven, ethical, and accountable.',
-    color: 'border-ocean-700 bg-sand-50/10',
+    color: 'border-ocean-700 bg-sand-50',
   },
   {
     role: 'Programs & Operations Teams',
     desc: 'Design and implement field programs, manage daily operations, and monitor impact across communities.',
-    color: 'border-green-600 bg-green-50/10',
+    color: 'border-leaf-500 bg-sand-50',
   },
   {
     role: 'Implementation Partners & Specialists',
     desc: 'Work alongside Children for Life to deliver technical expertise, community engagement, and scalable solutions.',
-    color: 'border-purple-600 bg-purple-50/10',
+    color: 'border-maize-400 bg-sand-50',
   },
 ];
 
