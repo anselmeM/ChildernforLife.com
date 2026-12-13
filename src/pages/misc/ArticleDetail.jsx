@@ -4,10 +4,13 @@ import PageHero from '../../components/ui/PageHero';
 import useContentItems from '../../hooks/useContentItems';
 import { getNewsBySlug } from '../../data/news';
 import { getStoryBySlug } from '../../data/impactStories';
+import { useI18n } from '../../i18n/useI18n';
 
-export default function ArticleDetail({ kind, backPath, backLabel, pathPrefix }) {
+export default function ArticleDetail({ kind, backPath, pathPrefix }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { slug } = useParams();
+  const backLabel = kind === 'news' ? t('seo.news.title') : t('seo.stories.title');
 
   const { items } = useContentItems(kind);
   const localArticle = kind === 'news' ? getNewsBySlug(slug) : getStoryBySlug(slug);
@@ -18,12 +21,12 @@ export default function ArticleDetail({ kind, backPath, backLabel, pathPrefix })
   if (!article) {
     return (
       <div className="min-h-[70vh] bg-white flex items-center justify-center px-4">
-        <PageSEO title="Article Not Found" description="This article could not be found." path={`${backPath}/${slug || ''}`} />
+        <PageSEO title={t('article.notFoundTitle')} description={t('article.notFoundDescription')} path={`${backPath}/${slug || ''}`} />
         <div className="text-center max-w-md">
-          <h1 className="text-2xl font-black text-ocean-900 mb-4">Article Not Found</h1>
-          <p className="text-stone-600 font-semibold text-sm mb-8">This article may have been moved or removed.</p>
+          <h1 className="text-2xl font-black text-ocean-900 mb-4">{t('article.notFoundTitle')}</h1>
+          <p className="text-stone-600 font-semibold text-sm mb-8">{t('article.notFoundMessage')}</p>
           <button onClick={() => navigate(backPath)} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
-            Back to {backLabel}
+            {t('article.backTo').replace('{label}', backLabel)}
           </button>
         </div>
       </div>
@@ -76,7 +79,7 @@ export default function ArticleDetail({ kind, backPath, backLabel, pathPrefix })
 
         {related.length > 0 && (
           <section className="mt-14 border-t border-sand-100 pt-10">
-            <h2 className="text-xs font-black text-ocean-700 uppercase tracking-widest mb-6">Related {backLabel}</h2>
+            <h2 className="text-xs font-black text-ocean-700 uppercase tracking-widest mb-6">{t('article.related').replace('{label}', backLabel)}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {related.map((item) => (
                 <Link key={item.slug} to={`/${pathPrefix}/${item.slug}`} className="group block">

@@ -111,8 +111,8 @@ export function AppRoutes() {
       <Route path="/stories/sally" element={<Navigate to="/stories/sallys-story-lighting-futures" replace />} />
       <Route path="/impact-stories" element={<Layout><LazyPage><ImpactStories /></LazyPage></Layout>} />
       <Route path="/news" element={<Layout><LazyPage><News /></LazyPage></Layout>} />
-      <Route path="/news/:slug" element={<Layout><LazyPage><ArticleDetail kind="news" backPath="/news" backLabel="News" pathPrefix="news" /></LazyPage></Layout>} />
-      <Route path="/stories/:slug" element={<Layout><LazyPage><ArticleDetail kind="stories" backPath="/impact-stories" backLabel="Impact Stories" pathPrefix="stories" /></LazyPage></Layout>} />
+      <Route path="/news/:slug" element={<Layout><LazyPage><ArticleDetail kind="news" backPath="/news" pathPrefix="news" /></LazyPage></Layout>} />
+      <Route path="/stories/:slug" element={<Layout><LazyPage><ArticleDetail kind="stories" backPath="/impact-stories" pathPrefix="stories" /></LazyPage></Layout>} />
       <Route path="/publications" element={<Layout><LazyPage><Publications /></LazyPage></Layout>} />
       <Route path="/accountability" element={<Layout><LazyPage><Accountability /></LazyPage></Layout>} />
       <Route path="/regions/glance" element={<Layout><LazyPage><AtAGlance /></LazyPage></Layout>} />

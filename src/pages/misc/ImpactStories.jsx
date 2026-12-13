@@ -4,19 +4,21 @@ import heroStudents from '../../assets/hero_students.jpg';
 import useContentItems from '../../hooks/useContentItems';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import { useI18n } from '../../i18n/useI18n';
 
 export default function ImpactStories() {
+  const { t } = useI18n();
   const { items: stories } = useContentItems('stories');
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Impact Stories" description="Real stories of how Children for Life is transforming lives across Africa." path="/impact-stories" />
+      <PageSEO title={t('seo.stories.title')} description={t('seo.stories.description')} path="/impact-stories" />
       <PageHero
         image={heroStudents}
-        eyebrow="Impact"
-        title="Impact Stories"
-        lede="Voices of hope, transformation, and resilience from our projects."
-        back={{ to: '/', label: 'Back to Home' }}
+        eyebrow={t('stories.eyebrow')}
+        title={t('stories.title')}
+        lede={t('stories.lede')}
+        back={{ to: '/', label: t('common.backToHome') }}
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -34,7 +36,7 @@ export default function ImpactStories() {
                 </div>
               </div>
               <div className="p-6 pt-0">
-                <span className="text-ocean-700 font-black text-xs uppercase tracking-wider group-hover:underline">Read Story →</span>
+                <span className="text-ocean-700 font-black text-xs uppercase tracking-wider group-hover:underline">{t('stories.readStory')}</span>
               </div>
             </Link>
           ))}
