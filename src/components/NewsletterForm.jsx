@@ -14,7 +14,7 @@ export default function NewsletterForm() {
     const trimmed = email.trim();
 
     if (!NEWSLETTER_EMAIL_RE.test(trimmed)) {
-      setErrorMessage('Please enter a valid email address.');
+      setErrorMessage(t('forms.errorEmail'));
       setStatus('error');
       return;
     }
@@ -29,7 +29,7 @@ export default function NewsletterForm() {
       setEmail('');
     } else {
       setStatus('error');
-      setErrorMessage(result.error);
+      setErrorMessage(result.errorKey ? t(result.errorKey) : result.error);
     }
   };
 

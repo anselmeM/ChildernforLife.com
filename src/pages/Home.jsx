@@ -107,7 +107,7 @@ export default function Home() {
       setFormEmail('');
     } else {
       setFormStatus('error');
-      setFormError(result.error);
+      setFormError(result.errorKey ? t(result.errorKey) : result.error);
     }
   };
 

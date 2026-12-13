@@ -22,7 +22,7 @@ describe('subscribeToNewsletter', () => {
     const result = await subscribeToNewsletter({ email: 'not-an-email' });
 
     expect(result.ok).toBe(false);
-    expect(result.error).toMatch(/valid email/i);
+    expect(result.errorKey).toBe('forms.errorEmail');
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
@@ -63,7 +63,7 @@ describe('subscribeToNewsletter', () => {
     });
 
     const result = await subscribeToNewsletter({ email: 'ada@example.com' });
-    expect(result).toEqual({ ok: false, error: 'Could not subscribe. Please try again.' });
+    expect(result).toEqual({ ok: false, errorKey: 'forms.errorSubscribe' });
   });
 
   it('reports a network failure without throwing', async () => {
@@ -71,7 +71,7 @@ describe('subscribeToNewsletter', () => {
 
     await expect(subscribeToNewsletter({ email: 'ada@example.com' })).resolves.toEqual({
       ok: false,
-      error: 'Could not subscribe. Please try again later.',
+      errorKey: 'forms.errorSubscribeLater',
     });
   });
 });

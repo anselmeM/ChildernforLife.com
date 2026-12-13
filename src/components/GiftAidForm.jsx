@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { CheckCircle2, Receipt } from 'lucide-react';
+import { useI18n } from '../i18n/useI18n';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function GiftAidForm() {
+  const { t } = useI18n();
   const [form, setForm] = useState({ fullName: '', email: '', amount: '', consent: false });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMessage, setErrorMessage] = useState('');
@@ -17,17 +19,17 @@ export default function GiftAidForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.fullName.trim()) {
-      setErrorMessage('Please enter your name.');
+      setErrorMessage(t('forms.errorName'));
       setStatus('error');
       return;
     }
     if (!EMAIL_RE.test(form.email.trim())) {
-      setErrorMessage('Please enter a valid email address.');
+      setErrorMessage(t('forms.errorEmail'));
       setStatus('error');
       return;
     }
     if (!form.consent) {
-      setErrorMessage('Please confirm the declaration to continue.');
+      setErrorMessage(t('forms.errorConsent'));
       setStatus('error');
       return;
     }
@@ -48,11 +50,11 @@ export default function GiftAidForm() {
         setForm({ fullName: '', email: '', amount: '', consent: false });
       } else {
         setStatus('error');
-        setErrorMessage(data.error || 'Could not submit. Please try again.');
+        setErrorMessage(data.error || t('forms.errorSubmit'));
       }
     } catch {
       setStatus('error');
-      setErrorMessage('Could not submit. Please try again later.');
+      setErrorMessage(t('forms.errorSubmitLater'));
     }
   };
 
@@ -65,30 +67,30 @@ export default function GiftAidForm() {
           <Receipt className="w-4 h-4" />
         </span>
         <div>
-          <h4 className="text-[12.5px] uppercase font-black text-ocean-700 tracking-wider">Tax Receipt / Gift Aid</h4>
+          <h4 className="text-[12.5px] uppercase font-black text-ocean-700 tracking-wider">{t('giftAid.title')}</h4>
           <p className="text-stone-600 font-medium text-[11px] leading-relaxed mt-1">
-            Many donors can increase the value of their gift through tax relief. Submit a declaration and we'll help you claim a receipt or Gift Aid where eligible.
+            {t('giftAid.intro')}
           </p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div>
-          <label htmlFor="gift-name" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">Full name *</label>
+          <label htmlFor="gift-name" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('giftAid.fullNameLabel')}</label>
           <input id="gift-name" name="fullName" type="text" autoComplete="name" value={form.fullName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="gift-email" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">Email *</label>
+          <label htmlFor="gift-email" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('giftAid.emailLabel')}</label>
           <input id="gift-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="gift-amount" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">Donation amount (optional)</label>
-          <input id="gift-amount" name="amount" type="text" placeholder="e.g. US$200" value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
+          <label htmlFor="gift-amount" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
+          <input id="gift-amount" name="amount" type="text" placeholder={t('forms.amountPlaceholder')} value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <label className="flex items-start gap-2 cursor-pointer">
           <input id="gift-consent" name="consent" type="checkbox" checked={form.consent} onChange={handleChange} disabled={status === 'submitting'} className="mt-0.5" />
           <span className="text-[11px] text-stone-600 font-medium leading-relaxed">
-            I confirm I pay enough tax and would like Children for Life to claim tax relief on my donation.
+            {t('giftAid.consentText')}
           </span>
         </label>
 
@@ -97,13 +99,13 @@ export default function GiftAidForm() {
           disabled={status === 'submitting'}
           className="w-full border border-ocean-700 text-ocean-700 font-extrabold text-xs py-3 rounded-xl hover:bg-ocean-700 hover:text-white transition-colors uppercase tracking-wider disabled:opacity-60"
         >
-          {status === 'submitting' ? 'Submitting…' : 'Submit Declaration'}
+          {status === 'submitting' ? t('forms.submitting') : t('giftAid.submitButton')}
         </button>
 
         <p role="status" aria-live="polite" className="text-[11px] font-bold min-h-4">
           {status === 'success' && (
             <span className="inline-flex items-center gap-1 text-success-600">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Thank you — your declaration has been received.
+              <CheckCircle2 className="w-3.5 h-3.5" /> {t('giftAid.success')}
             </span>
           )}
           {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}

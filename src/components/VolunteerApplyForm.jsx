@@ -1,18 +1,21 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { useI18n } from '../i18n/useI18n';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Values stay the canonical English strings the API expects; labels localise.
 const EXPERTISE_OPTIONS = [
-  'Education & Literacy',
-  'Healthcare & Sanitation (WASH)',
-  'Renewable Energy & Technology',
-  'Sustainable Agriculture',
-  'Other / Administration',
+  { value: 'Education & Literacy', labelKey: 'volunteerForm.expertise1' },
+  { value: 'Healthcare & Sanitation (WASH)', labelKey: 'volunteerForm.expertise2' },
+  { value: 'Renewable Energy & Technology', labelKey: 'volunteerForm.expertise3' },
+  { value: 'Sustainable Agriculture', labelKey: 'volunteerForm.expertise4' },
+  { value: 'Other / Administration', labelKey: 'volunteerForm.expertise5' },
 ];
 
 export default function VolunteerApplyForm() {
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', expertise: EXPERTISE_OPTIONS[0], reason: '' });
+  const { t } = useI18n();
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', expertise: EXPERTISE_OPTIONS[0].value, reason: '' });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -26,12 +29,12 @@ export default function VolunteerApplyForm() {
     const { firstName, lastName, email } = form;
 
     if (!firstName.trim() || !lastName.trim()) {
-      setErrorMessage('Please enter your full name.');
+      setErrorMessage(t('forms.errorFullName'));
       setStatus('error');
       return;
     }
     if (!EMAIL_RE.test(email.trim())) {
-      setErrorMessage('Please enter a valid email address.');
+      setErrorMessage(t('forms.errorEmail'));
       setStatus('error');
       return;
     }
@@ -49,14 +52,14 @@ export default function VolunteerApplyForm() {
 
       if (res.ok) {
         setStatus('success');
-        setForm({ firstName: '', lastName: '', email: '', expertise: EXPERTISE_OPTIONS[0], reason: '' });
+        setForm({ firstName: '', lastName: '', email: '', expertise: EXPERTISE_OPTIONS[0].value, reason: '' });
       } else {
         setStatus('error');
-        setErrorMessage(data.error || 'Could not submit. Please try again.');
+        setErrorMessage(data.error || t('forms.errorSubmit'));
       }
     } catch {
       setStatus('error');
-      setErrorMessage('Could not submit. Please try again later.');
+      setErrorMessage(t('forms.errorSubmitLater'));
     }
   };
 
@@ -66,26 +69,26 @@ export default function VolunteerApplyForm() {
     <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl shadow-sm" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="vol-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">First Name *</label>
+          <label htmlFor="vol-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
           <input id="vol-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="vol-lastname" className="block text-xs font-bold text-stone-600 uppercase mb-2">Last Name *</label>
+          <label htmlFor="vol-lastname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
           <input id="vol-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="vol-email" className="block text-xs font-bold text-stone-600 uppercase mb-2">Email Address *</label>
+        <label htmlFor="vol-email" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
         <input id="vol-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="vol-expertise" className="block text-xs font-bold text-stone-600 uppercase mb-2">Area of Expertise *</label>
+        <label htmlFor="vol-expertise" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('volunteerForm.expertiseLabel')}</label>
         <select id="vol-expertise" name="expertise" value={form.expertise} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
-          {EXPERTISE_OPTIONS.map((option) => <option key={option}>{option}</option>)}
+          {EXPERTISE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.labelKey)}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="vol-reason" className="block text-xs font-bold text-stone-600 uppercase mb-2">Briefly describe why you want to volunteer</label>
+        <label htmlFor="vol-reason" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('volunteerForm.reasonLabel')}</label>
         <textarea id="vol-reason" name="reason" rows={4} value={form.reason} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
@@ -94,13 +97,13 @@ export default function VolunteerApplyForm() {
         disabled={status === 'submitting'}
         className="w-full bg-ember-600 text-white font-extrabold py-4 rounded-xl hover:bg-ember-700 uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
       >
-        {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
+        {status === 'submitting' ? t('forms.submitting') : t('forms.submitApplication')}
       </button>
 
       <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
         {status === 'success' && (
           <span className="inline-flex items-center gap-1.5 text-success-600">
-            <CheckCircle2 className="w-4 h-4" /> Application submitted — our recruitment team will be in touch!
+            <CheckCircle2 className="w-4 h-4" /> {t('volunteerForm.success')}
           </span>
         )}
         {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}

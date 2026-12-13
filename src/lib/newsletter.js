@@ -13,16 +13,19 @@ const MAX_NAME_LENGTH = 80;
 
 /**
  * Subscribes an email address to the Resend newsletter audience.
+ * Local failures return an `errorKey` (a translations.js key) so callers can
+ * render it in the visitor's language; a server-provided message is passed
+ * through verbatim as `error` since the API voice is not ours to translate.
  *
  * @param {{ email: string, name?: string }} input
- * @returns {Promise<{ ok: true } | { ok: false, error: string }>}
+ * @returns {Promise<{ ok: true } | { ok: false, errorKey: string } | { ok: false, error: string }>}
  */
 export async function subscribeToNewsletter({ email, name = '' }) {
   const trimmedEmail = String(email ?? '').trim();
   const trimmedName = String(name ?? '').trim().slice(0, MAX_NAME_LENGTH);
 
   if (!NEWSLETTER_EMAIL_RE.test(trimmedEmail)) {
-    return { ok: false, error: 'Please enter a valid email address.' };
+    return { ok: false, errorKey: 'forms.errorEmail' };
   }
 
   // Omit an empty name rather than sending "" — the API stores it as the
@@ -39,8 +42,8 @@ export async function subscribeToNewsletter({ email, name = '' }) {
     const data = await res.json().catch(() => ({}));
 
     if (res.ok) return { ok: true };
-    return { ok: false, error: data.error || 'Could not subscribe. Please try again.' };
+    return data.error ? { ok: false, error: data.error } : { ok: false, errorKey: 'forms.errorSubscribe' };
   } catch {
-    return { ok: false, error: 'Could not subscribe. Please try again later.' };
+    return { ok: false, errorKey: 'forms.errorSubscribeLater' };
   }
 }
