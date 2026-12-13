@@ -113,6 +113,8 @@ export default function Home() {
   return (
     <div ref={pageRef} className="flex flex-col min-h-screen">
       <PageSEO
+        title={t('seo.home.title')}
+        description={t('seo.home.description')}
         schema={{
           '@type': 'WebSite',
           name: 'Children for Life',

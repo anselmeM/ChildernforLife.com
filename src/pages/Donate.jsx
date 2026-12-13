@@ -23,10 +23,10 @@ const CUSTOM_AMOUNT_ERROR_ID = 'custom-tzs-amount-error';
 // Photos migrated from the old site live in public/old-site-photos.
 const oldSitePhoto = (name) => `${import.meta.env.BASE_URL}old-site-photos/${name}`;
 
-// Display labels for the sponsorship designations the checkout API accepts.
-const SPONSORSHIP_LABELS = {
-  'child-sponsorship': 'Child Sponsorship',
-  'class-sponsorship': 'Class Sponsorship (30 students)',
+// Translation keys for the sponsorship designations the checkout API accepts.
+const SPONSORSHIP_LABEL_KEYS = {
+  'child-sponsorship': 'checkout.childSponsorship',
+  'class-sponsorship': 'checkout.classSponsorship',
 };
 
 const Donate = () => {
@@ -95,10 +95,10 @@ const Donate = () => {
       if (data.url) {
         window.location.href = data.url;
       } else {
-        setErrorMessage(data.error || 'Something went wrong. Please try again.');
+        setErrorMessage(data.error || t('checkout.genericError'));
       }
     } catch {
-      setErrorMessage('Unable to connect. Please try again later.');
+      setErrorMessage(t('checkout.connectError'));
     } finally {
       setIsProcessing(false);
     }
@@ -106,12 +106,12 @@ const Donate = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
-      <PageSEO title="Donate" description="Support vulnerable children across Africa. Choose a donation tier and make a difference today." path="/donate" />
+      <PageSEO title={t('seo.donate.title')} description={t('seo.donate.description')} path="/donate" />
       <div className="max-w-7xl mx-auto space-y-12">
 
         {wasCancelled && (
           <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 text-center">
-            <p className="text-yellow-800 font-bold">Your donation was not completed. If you ran into an issue, please try again or contact us.</p>
+            <p className="text-yellow-800 font-bold">{t('checkout.cancelled')}</p>
           </div>
         )}
 
@@ -122,9 +122,9 @@ const Donate = () => {
                 <Heart className="w-4 h-4 fill-[#f37021]" />
               </span>
               <div>
-                <p className="text-[10px] font-black text-[#f37021] uppercase tracking-widest">Tribute gift</p>
-                <p className="font-black text-gray-900 text-sm">In honor of {tribute.honoree}</p>
-                {tribute.recipientName && <p className="text-gray-500 font-semibold text-xs mt-0.5">Notification card to {tribute.recipientName}</p>}
+                <p className="text-[10px] font-black text-[#f37021] uppercase tracking-widest">{t('checkout.tributeGift')}</p>
+                <p className="font-black text-gray-900 text-sm">{t('checkout.inHonorOf')} {tribute.honoree}</p>
+                {tribute.recipientName && <p className="text-gray-500 font-semibold text-xs mt-0.5">{t('checkout.notificationCardTo')} {tribute.recipientName}</p>}
               </div>
             </div>
           </div>
@@ -136,8 +136,8 @@ const Donate = () => {
               <Heart className="w-4 h-4" />
             </span>
             <div>
-              <p className="text-[10px] font-black text-[#005c7a] uppercase tracking-widest">Direct assistance</p>
-              <p className="font-black text-gray-900 text-sm">{SPONSORSHIP_LABELS[designation] || designation}</p>
+              <p className="text-[10px] font-black text-[#005c7a] uppercase tracking-widest">{t('checkout.directAssistance')}</p>
+              <p className="font-black text-gray-900 text-sm">{SPONSORSHIP_LABEL_KEYS[designation] ? t(SPONSORSHIP_LABEL_KEYS[designation]) : designation}</p>
             </div>
           </div>
         )}
@@ -155,13 +155,13 @@ const Donate = () => {
                 <Heart className="w-4 h-4 fill-[#f37021]" />
               </span>
               <div>
-                <p className="text-[10px] font-black text-[#005c7a] uppercase tracking-widest">Supporting campaign</p>
+                <p className="text-[10px] font-black text-[#005c7a] uppercase tracking-widest">{t('checkout.supportingCampaign')}</p>
                 <p className="font-black text-gray-900 text-sm">
                   {campaign.name}
                   {campaign.goal - campaign.raised > 0 ? (
-                    <span className="font-semibold text-gray-500"> — ${(campaign.goal - campaign.raised).toLocaleString()} to go</span>
+                    <span className="font-semibold text-gray-500"> — ${(campaign.goal - campaign.raised).toLocaleString()} {t('checkout.toGo')}</span>
                   ) : (
-                    <span className="font-semibold text-green-600"> — goal reached, thank you!</span>
+                    <span className="font-semibold text-green-600"> — {t('checkout.goalReached')}</span>
                   )}
                 </p>
               </div>
@@ -171,7 +171,7 @@ const Donate = () => {
               onClick={() => setSearchParams({}, { replace: true })}
               className="inline-flex items-center gap-1 text-[11px] font-black text-gray-400 uppercase tracking-wider hover:text-gray-600 shrink-0"
             >
-              <X className="w-3.5 h-3.5" /> Remove
+              <X className="w-3.5 h-3.5" /> {t('checkout.remove')}
             </button>
           </div>
         )}
