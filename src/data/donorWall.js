@@ -1,12 +1,13 @@
 // Wall of Support milestones, updated by the organization.
 // Donor privacy comes first: entries are anonymized ("Monthly supporter",
 // "Anonymous donor") — never list a real name without explicit consent.
-// `amount` is the USD figure; `label` describes what it funded.
+// `amount` is the USD figure; display strings are translation keys
+// (see src/i18n/translations.js) and `campaignSlug` links to /campaigns/:slug.
 export const donorMilestones = [
-  { amount: 5000, label: 'Solar lighting for 40 homes', campaign: 'Solar-Powered Futures', when: 'June 2026', donor: 'Anonymous donor' },
-  { amount: 2500, label: 'Water filtration unit for a Morogoro school', campaign: 'Clean Water for Schools', when: 'May 2026', donor: 'Monthly supporter' },
-  { amount: 3000, label: 'STEM scholarships for 6 girls', campaign: 'Girls in STEM Scholarships', when: 'May 2026', donor: 'In memory of a beloved teacher' },
-  { amount: 1200, label: 'Emergency food top-up for two homes', campaign: '', when: 'April 2026', donor: 'Community fundraiser' },
-  { amount: 800, label: 'School supplies for 100 students', campaign: '', when: 'March 2026', donor: 'Anonymous donor' },
-  { amount: 2000, label: 'Clinic solar equipment upgrade', campaign: '', when: 'March 2026', donor: 'Corporate partner' },
+  { amount: 5000, labelKey: 'supporters.milestone1Label', campaignSlug: 'solar-powered-futures', whenKey: 'supporters.whenJune2026', donorKey: 'supporters.donorAnonymous' },
+  { amount: 2500, labelKey: 'supporters.milestone2Label', campaignSlug: 'clean-water-schools', whenKey: 'supporters.whenMay2026', donorKey: 'supporters.donorMonthly' },
+  { amount: 3000, labelKey: 'supporters.milestone3Label', campaignSlug: 'girls-stem-scholarships', whenKey: 'supporters.whenMay2026', donorKey: 'supporters.donorMemory' },
+  { amount: 1200, labelKey: 'supporters.milestone4Label', campaignSlug: null, whenKey: 'supporters.whenApril2026', donorKey: 'supporters.donorFundraiser' },
+  { amount: 800, labelKey: 'supporters.milestone5Label', campaignSlug: null, whenKey: 'supporters.whenMarch2026', donorKey: 'supporters.donorAnonymous' },
+  { amount: 2000, labelKey: 'supporters.milestone6Label', campaignSlug: null, whenKey: 'supporters.whenMarch2026', donorKey: 'supporters.donorCorporate' },
 ];

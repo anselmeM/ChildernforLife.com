@@ -157,7 +157,7 @@ const Donate = () => {
               <div>
                 <p className="text-[10px] font-black text-ocean-700 uppercase tracking-widest">{t('checkout.supportingCampaign')}</p>
                 <p className="font-black text-ocean-900 text-sm">
-                  {campaign.name}
+                  {t(campaign.nameKey)}
                   {campaign.goal - campaign.raised > 0 ? (
                     <span className="font-semibold text-stone-600"> — ${(campaign.goal - campaign.raised).toLocaleString()} {t('checkout.toGo')}</span>
                   ) : (
