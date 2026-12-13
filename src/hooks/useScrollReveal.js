@@ -38,14 +38,6 @@ export default function useScrollReveal() {
             ease: 'power2.out',
           });
 
-          gsap.to('.float-item', {
-            y: -6,
-            repeat: -1,
-            yoyo: true,
-            duration: 2,
-            ease: 'power1.inOut',
-          });
-
           const elements = ref.current?.querySelectorAll('.scroll-animate');
           if (elements?.length) {
             gsap.fromTo(
