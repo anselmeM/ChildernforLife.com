@@ -1,29 +1,25 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
 import aboutHero from '../../assets/about_hero.jpg';
 import aboutWomenHand from '../../assets/about_women_hand.jpg';
 import heroStudents from '../../assets/hero_students.jpg';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function WhoWeAre() {
-  const navigate = useNavigate();
   const { t } = useI18n();
 
   return (
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.whoWeAre.title')} description={t('seo.whoWeAre.description')} path="/about/who" />
-      <div className="relative h-[280px] sm:h-[360px] lg:h-[480px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${aboutHero})` }}>
-        <div className="absolute inset-0 bg-black/50 z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-white/80 hover:text-white font-black text-xs uppercase tracking-widest mb-6 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> {t('common.backToHome')}
-          </button>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">{t('who.title')}</h1>
-          <p className="text-sm md:text-base text-sand-100 font-bold max-w-3xl leading-relaxed mb-8">{t('who.tagline')}</p>
-        </div>
-      </div>
+      <PageHero
+        image={aboutHero}
+        title={t('who.title')}
+        lede={t('who.tagline')}
+        height="tall"
+        overlayClassName="bg-black/50"
+        back={{ to: '/', label: t('common.backToHome') }}
+      />
 
       <section className="py-12 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
