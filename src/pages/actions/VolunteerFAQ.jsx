@@ -19,8 +19,8 @@ export default function VolunteerFAQ() {
   return (
     <div className="bg-white min-h-screen">
       <PageSEO
-        title="Volunteer FAQ"
-        description="Frequently asked questions about volunteering with Children for Life."
+        title={t('seo.volunteerFaq.title')}
+        description={t('seo.volunteerFaq.description')}
         path="/volunteer-faq"
         schema={{
           '@context': 'https://schema.org',

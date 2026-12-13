@@ -11,7 +11,7 @@ export default function Volunteering() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Volunteering Programs" description="Our volunteering programs that connect skilled professionals with communities in need." path="/programs/volunteering" />
+      <PageSEO title={t('seo.volunteering.title')} description={t('seo.volunteering.description')} path="/programs/volunteering" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${heroStudents})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

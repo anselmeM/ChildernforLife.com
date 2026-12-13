@@ -11,7 +11,7 @@ export default function GenderEquality() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Gender Equality" description="Advancing gender equality through education, health, and economic opportunity." path="/programs/gender" />
+      <PageSEO title={t('seo.gender.title')} description={t('seo.gender.description')} path="/programs/gender" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${ugirlsGraduation})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

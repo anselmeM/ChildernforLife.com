@@ -98,7 +98,7 @@ export default function DonateSuccess() {
   if (!sessionId) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center bg-gray-50 px-4">
-        <PageSEO title="Donation Confirmation" description="" path="/donate/success" />
+        <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
         <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-gray-100">
           <div className="w-20 h-20 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-yellow-100">
             <ShieldCheck className="text-yellow-600 w-10 h-10" />
@@ -118,7 +118,7 @@ export default function DonateSuccess() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-gray-50 px-4">
-      <PageSEO title="Donation Confirmation" description="" path="/donate/success" />
+      <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
       <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-gray-100">
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border ${
           isConfirmed ? 'bg-green-50 border-green-100' : 'bg-yellow-50 border-yellow-100'

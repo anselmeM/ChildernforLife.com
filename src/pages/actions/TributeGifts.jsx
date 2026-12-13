@@ -22,7 +22,7 @@ export default function TributeGifts() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Tribute Gifts" description="Honor someone special with a tribute gift to Children for Life." path="/tribute-gifts" />
+      <PageSEO title={t('seo.tribute.title')} description={t('seo.tribute.description')} path="/tribute-gifts" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${ugirlsGraduation})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

@@ -13,7 +13,7 @@ export default function WhoWeAre() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="About Us" description="Learn about Children for Life's mission, values, and commitment to protecting vulnerable children across Africa." path="/about/who" />
+      <PageSEO title={t('seo.whoWeAre.title')} description={t('seo.whoWeAre.description')} path="/about/who" />
       <div className="relative h-[280px] sm:h-[360px] lg:h-[480px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${aboutHero})` }}>
         <div className="absolute inset-0 bg-black/50 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

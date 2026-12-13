@@ -36,7 +36,7 @@ export default function Contact() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Contact Us" description="Get in touch with Children for Life. We'd love to hear from you." path="/contact" />
+      <PageSEO title={t('seo.contact.title')} description={t('seo.contact.description')} path="/contact" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-[#005c7a] flex items-center">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
           <button onClick={() => navigate('/')} className="inline-flex items-center text-[#ffc72c] hover:text-[#eebb22] font-black text-xs uppercase tracking-widest mb-6 transition-colors">

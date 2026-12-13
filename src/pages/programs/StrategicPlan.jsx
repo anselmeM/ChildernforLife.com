@@ -17,7 +17,7 @@ export default function StrategicPlan() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Strategic Plan" description="Our strategic plan for sustainable impact across Africa." path="/programs/strategic" />
+      <PageSEO title={t('seo.strategic.title')} description={t('seo.strategic.description')} path="/programs/strategic" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${sallyStory})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

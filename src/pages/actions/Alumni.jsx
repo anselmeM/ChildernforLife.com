@@ -12,7 +12,7 @@ export default function Alumni() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Alumni" description="Connect with the Children for Life alumni network." path="/alumni" />
+      <PageSEO title={t('seo.alumni.title')} description={t('seo.alumni.description')} path="/alumni" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${ugirlsGraduation})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

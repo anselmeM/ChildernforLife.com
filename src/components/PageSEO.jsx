@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import { LANGUAGES } from '../i18n/translations';
+import { useI18n } from '../i18n/useI18n';
 
 const SITE_NAME = 'Children for Life';
 const BASE_URL = 'https://childrenforlife.com';
@@ -21,6 +23,12 @@ const ORGANIZATION_SCHEMA = {
 };
 
 export default function PageSEO({ title, description, path, image, schema }) {
+  // The locale follows the visitor's selected language, not the page's source
+  // language, so `og:locale` never claims French content is en_US. We emit no
+  // `og:locale:alternate` tags: the site serves every language from one URL, so
+  // advertising sibling locales would point crawlers at themselves.
+  const { language } = useI18n();
+  const current = LANGUAGES.find((l) => l.code === language) ?? LANGUAGES[0];
   const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Every Child Deserves a Future`;
   const desc = description || DEFAULT_DESCRIPTION;
   const url = path ? `${BASE_URL}${path}` : BASE_URL;
@@ -41,7 +49,7 @@ export default function PageSEO({ title, description, path, image, schema }) {
       <meta name="description" content={desc} />
       <link rel="canonical" href={url} />
       <meta property="og:type" content="website" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={current.ogLocale} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={desc} />

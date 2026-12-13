@@ -11,7 +11,7 @@ export default function EconomicResilience() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Economic Resilience" description="Building economic resilience through skills training and sustainable livelihoods." path="/programs/economic" />
+      <PageSEO title={t('seo.economic.title')} description={t('seo.economic.description')} path="/programs/economic" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${monthlyGiving})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">

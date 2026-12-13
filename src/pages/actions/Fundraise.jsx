@@ -11,7 +11,7 @@ export default function Fundraise() {
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Fundraise With Us" description="Create your own campaign and mobilize your community for change." path="/fundraise" />
+      <PageSEO title={t('seo.fundraise.title')} description={t('seo.fundraise.description')} path="/fundraise" />
       <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${heroStudents})` }}>
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
