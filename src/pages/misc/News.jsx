@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import cleanEnergy from '../../assets/clean_energy.jpg';
 import useContentItems from '../../hooks/useContentItems';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 
 const PAGE_SIZE = 9;
 
 export default function News() {
-  const navigate = useNavigate();
   const [isRefinerOpen, setIsRefinerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('All');
@@ -41,16 +41,13 @@ export default function News() {
   return (
     <div className="bg-sand-50 min-h-screen">
       <PageSEO title="News" description="Latest news and updates from Children for Life." path="/news" />
-      <div className="relative h-[320px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${cleanEnergy})` }}>
-        <div className="absolute inset-0 bg-ocean-700/60 z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-white/80 hover:text-white font-black text-xs uppercase tracking-widest mb-6 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> Back to Home
-          </button>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight drop-shadow-md">LATEST NEWS</h1>
-          <p className="text-base text-sand-100 font-bold mt-2">Updates on our work and impact from the field</p>
-        </div>
-      </div>
+      <PageHero
+        image={cleanEnergy}
+        title="LATEST NEWS"
+        lede="Updates on our work and impact from the field"
+        overlayClassName="bg-ocean-700/60"
+        back={{ to: '/', label: 'Back to Home' }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-4">
         <div className="bg-white border border-sand-200 rounded-2xl p-5 flex justify-between items-center text-sm font-bold text-ocean-700 shadow-sm">

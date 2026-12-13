@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
 import monthlyGiving from '../../assets/monthly_giving.jpg';
 import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
 import sallyStory from '../../assets/sally_story.jpg';
@@ -8,6 +7,7 @@ import heroStudents from '../../assets/hero_students.jpg';
 import cleanWater from '../../assets/clean_water.jpg';
 import cleanEnergy from '../../assets/clean_energy.jpg';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 
 export default function Publications() {
   const navigate = useNavigate();
@@ -15,16 +15,13 @@ export default function Publications() {
   return (
     <div className="bg-sand-50 min-h-screen">
       <PageSEO title="Publications" description="Annual reports, newsletters, magazines, and strategic evaluations." path="/publications" />
-      <div className="relative h-[320px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${monthlyGiving})` }}>
-        <div className="absolute inset-0 bg-leaf-500/60 z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-maize-400 hover:text-maize-500 font-black text-xs uppercase tracking-widest mb-6 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> Back to Home
-          </button>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight drop-shadow-md">PUBLICATIONS</h1>
-          <p className="text-base text-sand-100 font-bold mt-2">Annual reports, newsletters, magazines, and strategic evaluations</p>
-        </div>
-      </div>
+      <PageHero
+        image={monthlyGiving}
+        title="PUBLICATIONS"
+        lede="Annual reports, newsletters, magazines, and strategic evaluations"
+        overlayClassName="bg-leaf-500/60"
+        back={{ to: '/', label: 'Back to Home' }}
+      />
 
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-sand-200">
         <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-6 lg:mb-8 border-l-4 border-leaf-500 pl-4">Solstice Magazine</h2>
