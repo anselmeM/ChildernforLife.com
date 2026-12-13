@@ -1,25 +1,27 @@
 // Governance & team content for the "Our Team & Leadership" page.
+// Display strings are translation keys (see src/i18n/translations.js);
+// the director's name/photo and the card colours stay literal here.
 import edPortrait from '../assets/ed_anselme_motcho.png';
 
 export const leadershipStructure = [
   {
-    role: 'Executive Director',
-    desc: "Leads Children for Life's strategic direction, partnerships, and organizational growth, ensuring programs align with our vision and impact goals.",
+    roleKey: 'team.structure1Role',
+    descKey: 'team.structure1Desc',
     color: 'border-sun-500 bg-sand-50',
   },
   {
-    role: 'Board of Trustees',
-    desc: 'Provides governance, oversight, and strategic guidance to ensure CFL remains mission-driven, ethical, and accountable.',
+    roleKey: 'team.structure2Role',
+    descKey: 'team.structure2Desc',
     color: 'border-ocean-700 bg-sand-50',
   },
   {
-    role: 'Programs & Operations Teams',
-    desc: 'Design and implement field programs, manage daily operations, and monitor impact across communities.',
+    roleKey: 'team.structure3Role',
+    descKey: 'team.structure3Desc',
     color: 'border-leaf-500 bg-sand-50',
   },
   {
-    role: 'Implementation Partners & Specialists',
-    desc: 'Work alongside Children for Life to deliver technical expertise, community engagement, and scalable solutions.',
+    roleKey: 'team.structure4Role',
+    descKey: 'team.structure4Desc',
     color: 'border-maize-400 bg-sand-50',
   },
 ];
@@ -27,30 +29,28 @@ export const leadershipStructure = [
 export const executiveDirector = {
   initials: 'ACM',
   photo: edPortrait,
-  yearsExp: '35 Yrs Exp',
+  yearsExpKey: 'team.execYearsExp',
   name: 'Anselme Cobna Motcho',
-  title: 'Executive Director — Children for Life',
-  bioShort:
-    'With expertise backed by 35 years of experience in multilateral development and humanitarian sectors, providing technical assistance, policy support, and programme implementation in support of children\'s rights and social-sector systems.',
-  bioLong:
-    'Anselme is a strategic leader in child-focused development and humanitarian programmes. He brings strong expertise in programme management, partnerships, and results-based approaches, ensuring that Children for Life\'s work aligns with national priorities and international standards while responding to the needs of vulnerable children and communities.',
+  titleKey: 'team.execRole',
+  bioShortKey: 'team.execBioShort',
+  bioLongKey: 'team.execBioLong',
 };
 
 // Staff structure as published on the old site (childrenforlife.com).
 export const seniorManagement = [
-  'Executive Director',
-  'Adviser (Volunteer - Operational Services)',
-  'Adviser (Volunteer - Programme Services)',
+  { roleKey: 'team.senior1' },
+  { roleKey: 'team.senior2' },
+  { roleKey: 'team.senior3' },
 ];
 
 export const officeStaff = [
-  'Deputy Executive Director',
-  'Accountant',
-  'Communication and Media Marketing Specialist (Volunteer)',
-  'Project Officer, Health and Nutrition',
-  'Project Officer, Water, Sanitation, and Hygiene',
-  'Project Officer, Education',
-  'Monitoring and Evaluation Officer',
-  'Office Assistant',
-  'Driver',
+  { roleKey: 'team.office1' },
+  { roleKey: 'team.office2' },
+  { roleKey: 'team.office3' },
+  { roleKey: 'team.office4' },
+  { roleKey: 'team.office5' },
+  { roleKey: 'team.office6' },
+  { roleKey: 'team.office7' },
+  { roleKey: 'team.office8' },
+  { roleKey: 'team.office9' },
 ];
