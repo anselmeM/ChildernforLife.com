@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Heart, Leaf, ShieldCheck } from 'lucide-react';
 import AfricaMap from '../../AfricaMap';
 import { getCountry } from '../../data/countries';
+import PageSEO from '../../components/PageSEO';
 import cusoEffectSoap from '../../assets/cuso_effect_soap.jpg';
 import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
 
@@ -16,6 +17,7 @@ export default function CountryPage() {
 
   return (
     <div className="bg-white min-h-screen relative overflow-hidden">
+      <PageSEO title={data.name} description={data.subtitle} path={`/regions/${slug}`} />
       {/* Parallax Hero */}
       <div className="relative h-[300px] sm:h-[400px] lg:h-[550px] bg-cover bg-center bg-local md:bg-fixed flex items-end pb-12 sm:pb-16 lg:pb-24" style={{ backgroundImage: `url(${data.bg})` }}>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-0"></div>

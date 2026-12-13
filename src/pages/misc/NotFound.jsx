@@ -1,11 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Search } from 'lucide-react';
+import PageSEO from '../../components/PageSEO';
 
 export default function NotFound() {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-gray-50 px-4">
+      <PageSEO title="Page Not Found" description="The page you are looking for does not exist or has been moved." />
       <div className="max-w-lg w-full text-center space-y-6">
         <div className="w-20 h-20 bg-[#005c7a]/10 rounded-full flex items-center justify-center mx-auto">
           <Search size={32} className="text-[#005c7a]" />
