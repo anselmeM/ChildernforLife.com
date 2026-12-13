@@ -16,6 +16,9 @@ const HEIGHTS = {
  * can be prioritised and lazily skipped by screen readers when decorative)
  * instead of a CSS background, and the fixed-attachment parallax is gone —
  * it repainted the photo on every scroll frame and is ignored on iOS anyway.
+ *
+ * `image` is optional: without it the header falls back to solid ocean-700,
+ * which is what Contact used to hand-roll.
  */
 export default function PageHero({
   image,
@@ -30,15 +33,24 @@ export default function PageHero({
   children,
 }) {
   return (
-    <header className={`relative isolate flex items-center overflow-hidden ${HEIGHTS[height] ?? HEIGHTS.default} ${className}`}>
-      <img
-        src={image}
-        alt={imageAlt}
-        loading="eager"
-        decoding="async"
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-      />
-      <div className={`absolute inset-0 -z-10 ${overlayClassName}`} aria-hidden="true" />
+    <header
+      className={`relative isolate flex items-center overflow-hidden ${
+        HEIGHTS[height] ?? HEIGHTS.default
+      } ${image ? '' : 'bg-ocean-700'} ${className}`}
+    >
+      {image ? (
+        <>
+          <img
+            src={image}
+            alt={imageAlt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
+          <div className={`absolute inset-0 -z-10 ${overlayClassName}`} aria-hidden="true" />
+        </>
+      ) : null}
 
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {back ? (

@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Mail, Send } from 'lucide-react';
+import { Mail, Send } from 'lucide-react';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function Contact() {
-  const navigate = useNavigate();
   const { t } = useI18n();
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle');
@@ -37,16 +36,12 @@ export default function Contact() {
   return (
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.contact.title')} description={t('seo.contact.description')} path="/contact" />
-      <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-ocean-700 flex items-center">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-maize-400 hover:text-maize-500 font-black text-xs uppercase tracking-widest mb-6 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> {t('common.backToHome')}
-          </button>
-          <span className="text-[13px] font-black text-maize-400 uppercase tracking-widest mb-3 block">{t('contact.eyebrow')}</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">{t('contact.title')}</h1>
-          <p className="text-base md:text-lg text-sand-100 font-bold max-w-2xl leading-relaxed">{t('contact.subtitle')}</p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow={t('contact.eyebrow')}
+        title={t('contact.title')}
+        lede={t('contact.subtitle')}
+        back={{ to: '/', label: t('common.backToHome') }}
+      />
 
       <section className="py-12 sm:py-20 lg:py-24 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         {status === 'sent' ? (

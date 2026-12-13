@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import CountUp from '../../components/CountUp';
 import { impactStats } from '../../data/impactStats';
 import { donorMilestones } from '../../data/donorWall';
@@ -16,15 +17,14 @@ export default function Supporters() {
         description="The donors and supporters who make Children for Life's work possible. Thank you for every gift."
         path="/supporters"
       />
-      <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${monthlyGiving})` }}>
-        <div className="absolute inset-0 bg-ocean-700/70 z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">Wall of Support</h1>
-          <p className="text-base md:text-lg text-sand-50 font-bold max-w-2xl leading-relaxed">
-            Every gift — large or small — changes a child's future. This wall celebrates the milestones our supporters have made possible.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        image={monthlyGiving}
+        eyebrow="Our Community"
+        title="Wall of Support"
+        lede="Every gift — large or small — changes a child's future. This wall celebrates the milestones our supporters have made possible."
+        overlayClassName="bg-ocean-700/70"
+        back={{ to: '/', label: 'Back to Home' }}
+      />
 
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-8 md:p-12 text-center mb-14">

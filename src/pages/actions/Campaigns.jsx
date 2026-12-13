@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import ProgressBar from '../../components/ProgressBar';
 import { campaigns } from '../../data/campaigns';
 
@@ -12,15 +13,14 @@ export default function Campaigns() {
         description="Support a focused campaign — solar power, clean water, and girls' STEM scholarships — and watch the progress."
         path="/campaigns"
       />
-      <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${campaigns[0].img})` }}>
-        <div className="absolute inset-0 bg-ocean-700/70 z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">Fundraising Campaigns</h1>
-          <p className="text-base md:text-lg text-sand-50 font-bold max-w-2xl leading-relaxed">
-            Focused projects with clear goals. Every dollar moves a visible progress bar — and a real community forward.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        image={campaigns[0].img}
+        eyebrow="Take Action"
+        title="Fundraising Campaigns"
+        lede="Focused projects with clear goals. Every dollar moves a visible progress bar — and a real community forward."
+        overlayClassName="bg-ocean-700/70"
+        back={{ to: '/', label: 'Back to Home' }}
+      />
 
       <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
