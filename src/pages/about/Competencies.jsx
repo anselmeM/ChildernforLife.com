@@ -1,12 +1,10 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Heart, BookOpen, Users, ShieldAlert, Sparkles } from 'lucide-react';
+import { Heart, BookOpen, Users, ShieldAlert, Sparkles } from 'lucide-react';
 import cleanWater from '../../assets/clean_water.jpg';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 
 export default function Competencies() {
-  const navigate = useNavigate();
-
   const goals = [
     { num: "01", title: "Good Health", desc: "Children regardless of gender enjoy good health. CFL aims to ensure that children are well nourished; they are protected from infection, diseases & injury; and children and their caregivers access essential health services.", icon: <Heart className="w-6 h-6 text-ember-600" />, bg: "bg-red-50/50 border-red-100" },
     { num: "02", title: "Educated for Life", desc: "Children regardless of gender are educated for life. CFL seeks to ensure that children can read, write and use numeracy skills; children make good judgments, manage emotions and communicate ideas. Adolescents are ready to embrace innovation and exploit economic opportunities; and children can access and complete basic education.", icon: <BookOpen className="w-6 h-6 text-ocean-700" />, bg: "bg-sand-50 border-sand-200" },
@@ -18,17 +16,13 @@ export default function Competencies() {
   return (
     <div className="bg-white min-h-screen">
       <PageSEO title="Our Competencies" description="Our core expertise in child welfare, education, clean water, solar energy, and healthcare." path="/about/competencies" />
-      <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] bg-cover bg-center bg-local md:bg-fixed flex items-center" style={{ backgroundImage: `url(${cleanWater})` }}>
-        <div className="absolute inset-0 bg-black/60 z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
-          <button onClick={() => navigate('/')} className="inline-flex items-center text-maize-400 hover:text-maize-500 font-black text-xs uppercase tracking-widest mb-6 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> Back to Home
-          </button>
-          <span className="text-[13px] font-black text-maize-400 uppercase tracking-widest mb-3 block">About Us</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-md">Core Competencies</h1>
-          <p className="text-base md:text-lg text-sand-100 font-bold max-w-2xl leading-relaxed">Five strategic development areas where Children for Life makes a measurable impact.</p>
-        </div>
-      </div>
+      <PageHero
+        image={cleanWater}
+        eyebrow="About Us"
+        title="Core Competencies"
+        lede="Five strategic development areas where Children for Life makes a measurable impact."
+        back={{ to: '/', label: 'Back to Home' }}
+      />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-16">
           <p className="text-stone-600 font-bold text-lg leading-relaxed max-w-3xl">Children for Life is committed to ensuring every child has the support they need to thrive. Through our structured, child-focused interventions, we work towards five core development goals:</p>
