@@ -38,15 +38,26 @@
 
 body {
   margin: 0;
-  font-family: 'Lora', serif;
+  font-family: 'Cause', ui-sans-serif, system-ui, sans-serif;
   background-color: #f9fafb;
   color: #111827;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Display type is serif; Lora is loaded at 400-700, so a `font-black` (900)
+   class on a heading clamps to 700 rather than failing or faux-bolding. */
 h1, h2, h3 {
-  font-family: 'Cause', sans-serif;
+  font-family: 'Lora', Georgia, serif;
+}
+
+@layer components {
+  .display {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Visible keyboard focus for all interactive elements */

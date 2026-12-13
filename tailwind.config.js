@@ -7,6 +7,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        // Serif carries the voice (display type, pull quotes); sans carries the
+        // interface. This is the deliberately inverted pairing: most sites put
+        // headings in sans and body copy in serif, which is harder to read at
+        // the 11-14px sizes this layout uses.
+        display: ['Lora', 'Georgia', 'serif'],
+        sans: ['Cause', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         cause: ['Cause', 'sans-serif'],
         lora: ['Lora', 'serif'],
       },
