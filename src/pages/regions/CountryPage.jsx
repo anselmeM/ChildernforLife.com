@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Heart, Leaf, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Heart, Leaf, ShieldCheck } from 'lucide-react';
 import AfricaMap from '../../AfricaMap';
 import { getCountry } from '../../data/countries';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import cusoEffectSoap from '../../assets/cuso_effect_soap.jpg';
 import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
 
@@ -18,20 +19,18 @@ export default function CountryPage() {
   return (
     <div className="bg-white min-h-screen relative overflow-hidden">
       <PageSEO title={data.name} description={data.subtitle} path={`/regions/${slug}`} />
-      {/* Parallax Hero */}
-      <div className="relative h-[300px] sm:h-[400px] lg:h-[550px] bg-cover bg-center bg-local md:bg-fixed flex items-end pb-12 sm:pb-16 lg:pb-24" style={{ backgroundImage: `url(${data.bg})` }}>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-0"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white flex justify-between items-end">
-          <div className="max-w-xl">
-            <button onClick={() => navigate('/regions/where')} className="inline-flex items-center text-white/80 hover:text-white font-black text-[10px] uppercase tracking-[0.2em] mb-4 transition-colors">
-              <ChevronLeft size={14} className="mr-1" /> Where We Work
-            </button>
-            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight mb-4 drop-shadow-lg">{data.name}</h1>
-            <p className="text-sm md:text-base text-sand-100 font-bold leading-relaxed max-w-md drop-shadow-md">{data.subtitle}</p>
-            <div className="w-1 h-8 bg-ember-600 mt-8 rounded-full"></div>
-          </div>
-        </div>
-      </div>
+      <PageHero
+        image={data.bg}
+        align="bottom"
+        height="tall"
+        overlayClassName="bg-gradient-to-t from-black/80 via-black/40 to-transparent"
+        back={{ to: '/regions/where', label: 'Where We Work' }}
+        title={data.name}
+        titleClassName="text-3xl sm:text-5xl lg:text-7xl"
+        lede={data.subtitle}
+      >
+        <div className="mt-8 h-8 w-1 rounded-full bg-ember-600" aria-hidden="true" />
+      </PageHero>
 
       {/* Map & Overlapping Impact Card Section */}
       <div className="relative bg-white pb-24 pt-32 lg:pt-0">
