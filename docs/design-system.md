@@ -67,7 +67,7 @@ same way (values match Tailwind's green/red/yellow exactly):
 
 ### Contrast reference (measured)
 
-- `ember-600` on white **5.26:1** ✅ · on sand-50 4.88:1 ✅
+- `ember-600` on white **5.26:1** ✅ · on sand-50 4.88:1 ✅ — also the keyboard focus ring (`:focus-visible`, 3px + pale halo so it stays visible on dark bands and photos; `sun-500` at 2.94:1 was below the 3:1 non-text minimum)
 - `ocean-700` on white 7.47:1 ✅ · `stone-600` on sand-50 6.34:1 ✅
 - `maize-400` on `ocean-700` 4.79:1 ✅ (on light backgrounds it's ~1.5:1 — never)
 - `sand-50` on `ocean-600` 5.21:1 ✅ · `sand-100` on `ocean-600` 4.78:1 ✅
