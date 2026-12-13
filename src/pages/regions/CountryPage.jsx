@@ -5,29 +5,32 @@ import AfricaMap from '../../AfricaMap';
 import { getCountry } from '../../data/countries';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import { useI18n } from '../../i18n/useI18n';
 import cusoEffectSoap from '../../assets/cuso_effect_soap.jpg';
 import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
 
 export default function CountryPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { slug } = useParams();
   const [activeTabIdx, setActiveTabIdx] = useState(0);
 
   const data = getCountry(slug);
+  const countryName = t(data.nameKey);
   const activeSolution = data.solutions[activeTabIdx] || data.solutions[0];
 
   return (
     <div className="bg-white min-h-screen relative overflow-hidden">
-      <PageSEO title={data.name} description={data.subtitle} path={`/regions/${slug}`} />
+      <PageSEO title={countryName} description={t(data.subtitleKey)} path={`/regions/${slug}`} />
       <PageHero
         image={data.bg}
         align="bottom"
         height="tall"
         overlayClassName="bg-gradient-to-t from-black/80 via-black/40 to-transparent"
-        back={{ to: '/regions/where', label: 'Where We Work' }}
-        title={data.name}
+        back={{ to: '/regions/where', label: t('nav.whereWeWork') }}
+        title={countryName}
         titleClassName="text-3xl sm:text-5xl lg:text-7xl"
-        lede={data.subtitle}
+        lede={t(data.subtitleKey)}
       >
         <div className="mt-8 h-8 w-1 rounded-full bg-ember-600" aria-hidden="true" />
       </PageHero>
@@ -50,10 +53,10 @@ export default function CountryPage() {
                     <div className="w-3 h-3 rounded-full bg-maize-400"></div>
                   </div>
                 </div>
-                <h2 className="text-center text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-6 lg:mb-8 mt-2">The {data.name} Effect</h2>
+                <h2 className="text-center text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-6 lg:mb-8 mt-2">{t('country.effectHeading').replace('{name}', countryName)}</h2>
                 <div className="flex justify-center mb-8 relative z-10">
                   <div className="w-44 h-44 rounded-full overflow-hidden shadow-md border-4 border-white">
-                    <img loading="lazy" src={cusoEffectSoap} className="w-full h-full object-cover" alt="Impact" />
+                    <img loading="lazy" src={cusoEffectSoap} className="w-full h-full object-cover" alt={t('country.impactAlt')} />
                   </div>
                 </div>
               </div>
@@ -64,25 +67,25 @@ export default function CountryPage() {
                   <div className="text-left pr-2">
                     <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-ember-600 mb-2 tracking-tighter">{data.stats.partners}</div>
                     <p className="text-ocean-900 text-[10.5px] leading-relaxed font-bold">
-                      Local partners supported in {data.name} to drive sustainable change.
+                      {t('country.statPartners').replace('{name}', countryName)}
                     </p>
                   </div>
                   <div className="text-left pl-2">
                     <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-ember-600 mb-2 tracking-tighter">{data.stats.volunteers}</div>
                     <p className="text-ocean-900 text-[10.5px] leading-relaxed font-bold">
-                      Skilled volunteers placed to share professional expertise.
+                      {t('country.statVolunteers')}
                     </p>
                   </div>
                   <div className="text-left pr-2">
                     <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-ember-600 mb-2 tracking-tighter">{data.stats.trained}</div>
                     <p className="text-ocean-900 text-[10.5px] leading-relaxed font-bold">
-                      Programs implemented and supported to build resilience.
+                      {t('country.statTrained')}
                     </p>
                   </div>
                   <div className="text-left pl-2">
                     <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-ember-600 mb-2 tracking-tighter">{data.stats.lives}</div>
                     <p className="text-ocean-900 text-[10.5px] leading-relaxed font-bold">
-                      Direct beneficiaries reached through local solutions.
+                      {t('country.statLives')}
                     </p>
                   </div>
                 </div>
@@ -93,7 +96,7 @@ export default function CountryPage() {
                   onClick={() => navigate('/donate')}
                   className="bg-maize-400 hover:bg-maize-500 text-ocean-900 font-black py-3.5 px-12 rounded-full uppercase text-xs tracking-widest shadow-md transition-colors w-full text-center"
                 >
-                  Donate
+                  {t('nav.donate')}
                 </button>
               </div>
             </div>
@@ -105,9 +108,9 @@ export default function CountryPage() {
       <div className="bg-sand-50 py-12 sm:py-20 lg:py-24 relative z-20 border-t border-b border-sand-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-4">Locally-Led Solutions</h2>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-4">{t('country.solutionsTitle')}</h2>
             <p className="text-stone-600 font-semibold text-sm leading-relaxed max-w-3xl mx-auto">
-              We know that one-size-fits-all solutions are yesterday's thinking, that's why we support hyper-localized solutions designed for and by the people, place and economy of {data.name}.
+              {t('country.solutionsIntro').replace('{name}', countryName)}
             </p>
           </div>
 
@@ -123,7 +126,7 @@ export default function CountryPage() {
                       : 'bg-white text-ocean-600 border-ocean-600/20 hover:bg-sand-100 hover:border-ocean-600/40'
                   }`}
                 >
-                  <span className="pr-4 leading-relaxed">{sol.tab}</span>
+                  <span className="pr-4 leading-relaxed">{t(sol.tabKey)}</span>
                   {activeTabIdx === idx && (
                     <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 ml-2">
                       <ChevronRight size={16} className="text-ocean-600 stroke-[3]" />
@@ -139,12 +142,12 @@ export default function CountryPage() {
                   loading="lazy"
                   src={activeSolution.img || data.bg}
                   className="w-full h-[360px] object-cover"
-                  alt="Solution"
+                  alt={t('country.solutionAlt')}
                 />
               </div>
               <div className="pl-2">
-                <h3 className="text-2xl font-black text-ocean-900 leading-snug mb-4">{activeSolution.title}</h3>
-                <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{activeSolution.desc}</p>
+                <h3 className="text-2xl font-black text-ocean-900 leading-snug mb-4">{t(activeSolution.titleKey)}</h3>
+                <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{t(activeSolution.descKey)}</p>
               </div>
             </div>
           </div>
@@ -154,8 +157,8 @@ export default function CountryPage() {
       {/* Partnership Grid */}
       <section className="bg-white py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-2xl font-black text-ocean-900 mb-2">Partnership for a Sustainable and<br/>Inclusive World</h3>
-          <p className="text-stone-600 font-semibold text-xs mb-12">Together we share skills, build resilience and foster long-term positive change.</p>
+          <h3 className="text-2xl font-black text-ocean-900 mb-2">{t('country.partnershipTitle')}</h3>
+          <p className="text-stone-600 font-semibold text-xs mb-12">{t('country.partnershipText')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {Array.from({ length: 12 }).map((_, idx) => (
               <div key={idx} className="relative bg-white border border-sand-200 rounded-2xl aspect-[3/2] flex items-center justify-center p-6 shadow-sm transition-all">
@@ -177,10 +180,10 @@ export default function CountryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-3">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 leading-tight mb-4">{data.name}'s Voices of<br/>Change</h2>
-              <p className="text-stone-400 font-bold text-[10px] uppercase tracking-widest mb-8">Stories from the field</p>
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 leading-tight mb-4">{t('country.voicesTitle').replace('{name}', countryName)}</h2>
+              <p className="text-stone-400 font-bold text-[10px] uppercase tracking-widest mb-8">{t('country.voicesEyebrow')}</p>
               <Link to="/impact-stories" className="inline-flex items-center text-ocean-700 font-black text-[10px] uppercase tracking-widest hover:underline">
-                See All Stories →
+                {t('country.seeAllStories')}
               </Link>
             </div>
 
@@ -193,9 +196,9 @@ export default function CountryPage() {
                     </div>
                   </div>
                   <p className="font-bold text-ocean-900 text-xs leading-relaxed mb-8">
-                    "{voice.text}"
+                    "{t(voice.textKey)}"
                   </p>
-                  <p className="font-black text-[9px] text-ocean-700 uppercase tracking-widest">{voice.name}</p>
+                  <p className="font-black text-[9px] text-ocean-700 uppercase tracking-widest">{t(voice.nameKey)}</p>
                 </div>
               ))}
             </div>
@@ -211,14 +214,14 @@ export default function CountryPage() {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="bg-white rounded-3xl p-10 max-w-sm shadow-2xl text-center">
-            <h3 className="text-2xl font-black text-ocean-900 mb-3">Be A Force For<br/>Good!</h3>
+            <h3 className="text-2xl font-black text-ocean-900 mb-3">{t('country.forceTitle')}</h3>
             <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8 px-4">
-              Your support fuels local solutions, providing essential skills, resources, and opportunities for growth.
+              {t('country.forceText')}
             </p>
             <button onClick={() => navigate('/donate')} className="bg-maize-400 hover:bg-maize-500 text-ocean-900 font-black py-3 px-8 rounded-full uppercase text-[10px] tracking-widest shadow-md transition-colors">
-              Donate
+              {t('nav.donate')}
             </button>
-            <p className="text-stone-400 font-bold text-[9px] uppercase tracking-widest mt-6">Make a difference today</p>
+            <p className="text-stone-400 font-bold text-[9px] uppercase tracking-widest mt-6">{t('country.forceSmall')}</p>
           </div>
         </div>
       </section>
@@ -226,31 +229,31 @@ export default function CountryPage() {
       {/* Take The Next Step */}
       <section className="py-12 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="text-2xl font-black text-ocean-900 mb-12">Take The Next Step</h3>
+          <h3 className="text-2xl font-black text-ocean-900 mb-12">{t('country.nextStepTitle')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-ember-600">
                 <Heart size={24} />
               </div>
-              <h4 className="font-black text-ocean-900 text-base mb-3">Donate Stocks<br/>&amp; Securities</h4>
-              <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8">Make a tax-efficient gift that supports our long-term mission and growth.</p>
-              <button onClick={() => navigate('/donate/stocks')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">Learn More →</button>
+              <h4 className="font-black text-ocean-900 text-base mb-3">{t('country.nextStocksTitle')}</h4>
+              <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8">{t('country.nextStocksText')}</p>
+              <button onClick={() => navigate('/donate/stocks')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">{t('country.learnMore')}</button>
             </div>
             <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-leaf-500">
                 <Leaf size={24} />
               </div>
-              <h4 className="font-black text-ocean-900 text-base mb-3">Fundraise<br/>With Us</h4>
-              <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8">Create your own campaign and mobilize your community for change.</p>
-              <button onClick={() => navigate('/fundraise')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">Start A Campaign →</button>
+              <h4 className="font-black text-ocean-900 text-base mb-3">{t('country.nextFundraiseTitle')}</h4>
+              <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8">{t('country.nextFundraiseText')}</p>
+              <button onClick={() => navigate('/fundraise')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">{t('country.startCampaign')}</button>
             </div>
             <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-ocean-700">
                 <ShieldCheck size={24} />
               </div>
-              <h4 className="font-black text-ocean-900 text-base mb-3">Leave A Legacy<br/>Of Work</h4>
-              <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8">Plan a legacy gift to ensure impact for future generations.</p>
-              <button onClick={() => navigate('/leave-legacy')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">Learn More →</button>
+              <h4 className="font-black text-ocean-900 text-base mb-3">{t('country.nextLegacyTitle')}</h4>
+              <p className="text-stone-600 font-semibold text-[11px] leading-relaxed mb-8">{t('country.nextLegacyText')}</p>
+              <button onClick={() => navigate('/leave-legacy')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">{t('country.learnMore')}</button>
             </div>
           </div>
         </div>
