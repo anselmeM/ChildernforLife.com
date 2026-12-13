@@ -1,7 +1,6 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { visualizer } from 'rollup-plugin-visualizer'
 import imagemin from 'vite-plugin-imagemin'
 
 // Emits a preload for the above-the-fold hero image using the hashed filename
@@ -34,7 +33,6 @@ export default defineConfig({
   plugins: [
     react(),
     heroPreloadPlugin(),
-    visualizer({ open: true, gzipSize: true, brotliSize: true }),
     imagemin({
       gifsicle: false,
       optipng: false,
