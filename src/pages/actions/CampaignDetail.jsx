@@ -1,6 +1,7 @@
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { ChevronLeft, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import ProgressBar from '../../components/ProgressBar';
 import { campaignBySlug } from '../../data/campaigns';
 
@@ -37,16 +38,15 @@ export default function CampaignDetail() {
   return (
     <div className="bg-white min-h-screen">
       <PageSEO title={campaign.name} description={campaign.tagline} path={`/campaigns/${campaign.slug}`} image={campaign.img} schema={breadcrumbSchema} />
-      <div className="relative h-[300px] sm:h-[360px] lg:h-[420px] bg-cover bg-center bg-local md:bg-fixed flex items-end" style={{ backgroundImage: `url(${campaign.img})` }}>
-        <div className="absolute inset-0 bg-ocean-700/70 z-0"></div>
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white pb-10">
-          <button onClick={() => navigate('/campaigns')} className="inline-flex items-center text-white/80 hover:text-white font-black text-xs uppercase tracking-widest mb-4 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> All Campaigns
-          </button>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight drop-shadow-md leading-tight">{campaign.name}</h1>
-          <p className="mt-4 text-base text-sand-50 font-bold max-w-2xl leading-relaxed">{campaign.tagline}</p>
-        </div>
-      </div>
+      <PageHero
+        image={campaign.img}
+        align="bottom"
+        width="narrow"
+        overlayClassName="bg-ocean-700/70"
+        back={{ to: '/campaigns', label: 'All Campaigns' }}
+        title={campaign.name}
+        lede={campaign.tagline}
+      />
 
       <div className="py-12 sm:py-16 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-6 md:p-8 mb-10">

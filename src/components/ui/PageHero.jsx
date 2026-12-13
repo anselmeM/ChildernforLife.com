@@ -19,24 +19,35 @@ const HEIGHTS = {
  *
  * `image` is optional: without it the header falls back to solid ocean-700,
  * which is what Contact used to hand-roll.
+ *
+ * `align="bottom"` pins the content to the foot of the photo (the detail
+ * pages and country pages). `width="narrow"` matches their max-w-4xl
+ * measure, and `meta` renders a row (tag chip, date) above the title.
+ * `titleClassName` replaces the default title sizing entirely.
  */
 export default function PageHero({
   image,
   imageAlt = '',
   eyebrow,
+  meta,
   title,
+  titleClassName = 'text-3xl sm:text-4xl lg:text-5xl',
   lede,
   back,
   height = 'default',
+  align = 'center',
+  width = 'wide',
   overlayClassName = 'bg-ocean-900/65',
   className = '',
   children,
 }) {
+  const bottom = align === 'bottom';
+
   return (
     <header
-      className={`relative isolate flex items-center overflow-hidden ${
-        HEIGHTS[height] ?? HEIGHTS.default
-      } ${image ? '' : 'bg-ocean-700'} ${className}`}
+      className={`relative isolate flex overflow-hidden ${
+        bottom ? 'items-end' : 'items-center'
+      } ${HEIGHTS[height] ?? HEIGHTS.default} ${image ? '' : 'bg-ocean-700'} ${className}`}
     >
       {image ? (
         <>
@@ -52,7 +63,11 @@ export default function PageHero({
         </>
       ) : null}
 
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto w-full ${width === 'narrow' ? 'max-w-4xl' : 'max-w-7xl'} px-4 sm:px-6 lg:px-8 ${
+          bottom ? 'pb-12 pt-20 sm:pb-16 lg:pb-24' : 'py-12'
+        }`}
+      >
         {back ? (
           <Link
             to={back.to}
@@ -64,12 +79,13 @@ export default function PageHero({
         ) : null}
 
         <div className="max-w-3xl text-white">
+          {meta ? <div className="mb-3 flex items-center gap-3 text-[11px] font-black uppercase tracking-widest">{meta}</div> : null}
           {eyebrow ? (
             <Eyebrow onDark className="mb-3">
               {eyebrow}
             </Eyebrow>
           ) : null}
-          <h1 className="display mb-3 text-3xl sm:text-4xl lg:text-5xl">{title}</h1>
+          <h1 className={`display mb-3 ${titleClassName}`}>{title}</h1>
           {lede ? <p className="max-w-2xl text-base font-semibold leading-relaxed text-sand-100 md:text-lg">{lede}</p> : null}
           {children}
         </div>

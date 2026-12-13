@@ -1,6 +1,6 @@
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
 import PageSEO from '../../components/PageSEO';
+import PageHero from '../../components/ui/PageHero';
 import useContentItems from '../../hooks/useContentItems';
 import { getNewsBySlug } from '../../data/news';
 import { getStoryBySlug } from '../../data/impactStories';
@@ -53,20 +53,21 @@ export default function ArticleDetail({ kind, backPath, backLabel, pathPrefix })
         image={article.img}
         schema={breadcrumbSchema}
       />
-      <div className="relative h-[300px] sm:h-[360px] lg:h-[420px] bg-cover bg-center bg-local md:bg-fixed flex items-end" style={{ backgroundImage: `url(${article.img})` }}>
-        <div className="absolute inset-0 bg-ocean-700/70 z-0"></div>
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white pb-10">
-          <button onClick={() => navigate(backPath)} className="inline-flex items-center text-white/80 hover:text-white font-black text-xs uppercase tracking-widest mb-4 transition-colors">
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" /> {backLabel}
-          </button>
-          <div className="flex items-center gap-3 text-[11px] font-black uppercase tracking-widest mb-3">
-            <span className="bg-maize-400 text-black px-2.5 py-1 rounded">{article.tag}</span>
-            {article.date && <span className="text-white/85">{article.date}</span>}
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight drop-shadow-md leading-tight">{article.title}</h1>
-          {article.excerpt && <p className="mt-4 text-base text-sand-50 font-bold max-w-2xl leading-relaxed">{article.excerpt}</p>}
-        </div>
-      </div>
+      <PageHero
+        image={article.img}
+        align="bottom"
+        width="narrow"
+        overlayClassName="bg-ocean-700/70"
+        back={{ to: backPath, label: backLabel }}
+        title={article.title}
+        lede={article.excerpt || undefined}
+        meta={
+          <>
+            <span className="rounded bg-maize-400 px-2.5 py-1 text-black">{article.tag}</span>
+            {article.date ? <span className="text-white/85">{article.date}</span> : null}
+          </>
+        }
+      />
 
       <article className="py-12 sm:py-16 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {article.body.map((paragraph, i) => (
