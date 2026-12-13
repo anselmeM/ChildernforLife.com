@@ -4,23 +4,26 @@ import PageSEO from '../../components/PageSEO';
 import VolunteerApplyForm from '../../components/VolunteerApplyForm';
 import PageHero from '../../components/ui/PageHero';
 import Section from '../../components/ui/Section';
+import { useI18n } from '../../i18n/useI18n';
 
 export default function Volunteer() {
+  const { t } = useI18n();
+
   return (
     <div>
-      <PageSEO title="Become a Volunteer" description="Join a global network of skills-sharing and action. Volunteer with Children for Life." path="/volunteer" />
+      <PageSEO title={t('seo.volunteer.title')} description={t('seo.volunteer.description')} path="/volunteer" />
 
       <PageHero
         image={cleanWater}
-        eyebrow="Take Action"
-        title="Become A Volunteer"
-        lede="Join a global network of skills-sharing and action"
-        back={{ to: '/', label: 'Back to Home' }}
+        eyebrow={t('nav.takeAction')}
+        title={t('volunteer.title')}
+        lede={t('volunteer.lede')}
+        back={{ to: '/', label: t('common.backToHome') }}
       />
 
       <Section width="narrow">
         <p className="mb-10 text-center text-lg font-medium leading-relaxed text-stone-600">
-          Ready to make a difference? Fill out the inquiry form below, and our recruitment team will get in touch with you about matching placements.
+          {t('volunteer.intro')}
         </p>
         <VolunteerApplyForm />
       </Section>
