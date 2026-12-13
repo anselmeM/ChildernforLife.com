@@ -3,29 +3,32 @@ import { Heart, BookOpen, Users, ShieldAlert, Sparkles } from 'lucide-react';
 import cleanWater from '../../assets/clean_water.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import { useI18n } from '../../i18n/useI18n';
 
 export default function Competencies() {
+  const { t } = useI18n();
+
   const goals = [
-    { num: "01", title: "Good Health", desc: "Children regardless of gender enjoy good health. CFL aims to ensure that children are well nourished; they are protected from infection, diseases & injury; and children and their caregivers access essential health services.", icon: <Heart className="w-6 h-6 text-ocean-700" />, bg: "bg-sand-50 border-sand-200" },
-    { num: "02", title: "Educated for Life", desc: "Children regardless of gender are educated for life. CFL seeks to ensure that children can read, write and use numeracy skills; children make good judgments, manage emotions and communicate ideas. Adolescents are ready to embrace innovation and exploit economic opportunities; and children can access and complete basic education.", icon: <BookOpen className="w-6 h-6 text-ocean-700" />, bg: "bg-sand-50 border-sand-200" },
-    { num: "03", title: "Positive Societal Development", desc: "Children regardless of gender enjoy positive societal development. CFL strives to ensure that children enjoy positive relationships with peers, family, and community members; children value and care for others and their environment; and children have hope and vision for the future.", icon: <Users className="w-6 h-6 text-ocean-700" />, bg: "bg-sand-50 border-sand-200" },
-    { num: "04", title: "Protected from Abuse", desc: "Children regardless of gender are cared for, protected from abuse. CFL seeks to ensure that children are cared for in a loving, safe family and community environment, protected from abuse, exploitation, and violence.", icon: <ShieldAlert className="w-6 h-6 text-ocean-700" />, bg: "bg-sand-50 border-sand-200" },
-    { num: "05", title: "Celebrated & Supported", desc: "Children regardless of gender are celebrated. Children are celebrated and registered at birth so that they are not invisible in the society; that they may participate and are respected in decisions that affect their lives, and are involved in resilience-related interventions in order to prevent and manage shocks.", icon: <Sparkles className="w-6 h-6 text-ocean-700" />, bg: "bg-sand-50 border-sand-200" }
+    { num: '01', title: t('competencies.goal1Title'), desc: t('competencies.goal1Desc'), icon: <Heart className="w-6 h-6 text-ocean-700" />, bg: 'bg-sand-50 border-sand-200' },
+    { num: '02', title: t('competencies.goal2Title'), desc: t('competencies.goal2Desc'), icon: <BookOpen className="w-6 h-6 text-ocean-700" />, bg: 'bg-sand-50 border-sand-200' },
+    { num: '03', title: t('competencies.goal3Title'), desc: t('competencies.goal3Desc'), icon: <Users className="w-6 h-6 text-ocean-700" />, bg: 'bg-sand-50 border-sand-200' },
+    { num: '04', title: t('competencies.goal4Title'), desc: t('competencies.goal4Desc'), icon: <ShieldAlert className="w-6 h-6 text-ocean-700" />, bg: 'bg-sand-50 border-sand-200' },
+    { num: '05', title: t('competencies.goal5Title'), desc: t('competencies.goal5Desc'), icon: <Sparkles className="w-6 h-6 text-ocean-700" />, bg: 'bg-sand-50 border-sand-200' },
   ];
 
   return (
     <div className="bg-white min-h-screen">
-      <PageSEO title="Our Competencies" description="Our core expertise in child welfare, education, clean water, solar energy, and healthcare." path="/about/competencies" />
+      <PageSEO title={t('seo.competencies.title')} description={t('seo.competencies.description')} path="/about/competencies" />
       <PageHero
         image={cleanWater}
-        eyebrow="About Us"
-        title="Core Competencies"
-        lede="Five strategic development areas where Children for Life makes a measurable impact."
-        back={{ to: '/', label: 'Back to Home' }}
+        eyebrow={t('nav.about')}
+        title={t('competencies.title')}
+        lede={t('competencies.lede')}
+        back={{ to: '/', label: t('common.backToHome') }}
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-16">
-          <p className="text-stone-600 font-bold text-lg leading-relaxed max-w-3xl">Children for Life is committed to ensuring every child has the support they need to thrive. Through our structured, child-focused interventions, we work towards five core development goals:</p>
+          <p className="text-stone-600 font-bold text-lg leading-relaxed max-w-3xl">{t('competencies.intro')}</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {goals.map((goal, idx) => (
               <div key={idx} className={`border rounded-3xl p-8 flex items-start space-x-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden bg-white ${goal.num === '05' ? 'lg:col-span-2' : ''}`}>
@@ -34,7 +37,9 @@ export default function Competencies() {
                   <div className={`p-4 rounded-2xl ${goal.bg.split(' ')[0]} border ${goal.bg.split(' ')[1]} mb-4 sm:mb-0 flex-shrink-0`}>{goal.icon}</div>
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3.5">
-                      <span className="text-ember-600 text-[11px] font-black tracking-widest uppercase bg-sun-500/15 px-3 py-1 rounded-full">Goal {goal.num}</span>
+                      <span className="text-ember-600 text-[11px] font-black tracking-widest uppercase bg-sun-500/15 px-3 py-1 rounded-full">
+                        {t('competencies.goal')} {goal.num}
+                      </span>
                       <h2 className="text-lg font-black text-ocean-900">{goal.title}</h2>
                     </div>
                     <p className="text-stone-600 font-bold text-xs leading-relaxed max-w-xl">{goal.desc}</p>
