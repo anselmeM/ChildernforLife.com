@@ -38,6 +38,27 @@
   --shell: 255 255 255;
   --stone-400: 138 132 124;
   --stone-600: 95 90 84;
+  /* Semantic state colours. Values match Tailwind's green/red/yellow scales
+     exactly, so adopting these tokens changed no pixel; they exist so state
+     styling is themeable and the guardrail can forbid the default palettes. */
+  --success-50: 240 253 244;
+  --success-100: 220 252 231;
+  --success-200: 187 247 208;
+  --success-300: 134 239 172;
+  --success-600: 22 163 74;
+  --success-700: 21 128 61;
+  --danger-50: 254 242 242;
+  --danger-100: 254 226 226;
+  --danger-200: 254 202 202;
+  --danger-300: 252 165 165;
+  --danger-500: 239 68 68;
+  --danger-600: 220 38 38;
+  --danger-800: 153 27 27;
+  --warning-50: 254 252 232;
+  --warning-100: 254 249 195;
+  --warning-200: 254 240 138;
+  --warning-600: 202 138 4;
+  --warning-800: 133 77 14;
 }
 
 body {

@@ -99,11 +99,11 @@ export default function VolunteerApplyForm() {
 
       <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
         {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-green-600">
+          <span className="inline-flex items-center gap-1.5 text-success-600">
             <CheckCircle2 className="w-4 h-4" /> Application submitted — our recruitment team will be in touch!
           </span>
         )}
-        {status === 'error' && <span className="text-red-600">{errorMessage}</span>}
+        {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}
       </p>
     </form>
   );

@@ -45,9 +45,9 @@ export default function Contact() {
 
       <section className="py-12 sm:py-20 lg:py-24 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         {status === 'sent' ? (
-          <div className="bg-green-50 border border-green-200 rounded-3xl p-10 text-center space-y-4">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-              <Send size={28} className="text-green-600" />
+          <div className="bg-success-50 border border-success-200 rounded-3xl p-10 text-center space-y-4">
+            <div className="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto">
+              <Send size={28} className="text-success-600" />
             </div>
             <h2 className="text-2xl font-black text-ocean-900">{t('contact.sentTitle')}</h2>
             <p className="text-stone-600 font-semibold">{t('contact.sentBody')}</p>
@@ -58,8 +58,8 @@ export default function Contact() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl shadow-sm">
             {status === 'error' && (
-              <div className="bg-red-50 border border-red-200 rounded-2xl p-4 text-center">
-                <p className="text-red-600 font-bold text-sm">{t('contact.error')}</p>
+              <div className="bg-danger-50 border border-danger-200 rounded-2xl p-4 text-center">
+                <p className="text-danger-600 font-bold text-sm">{t('contact.error')}</p>
               </div>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -396,8 +396,8 @@ export default function Home() {
                 <label htmlFor="newsletter-email" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
                 <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
               </div>
-              {formStatus === 'sent' && <p role="status" className="text-green-600 font-bold text-sm">{t('home.subscribed')}</p>}
-              {formStatus === 'error' && <p role="alert" className="text-red-600 font-bold text-sm">{formError}</p>}
+              {formStatus === 'sent' && <p role="status" className="text-success-600 font-bold text-sm">{t('home.subscribed')}</p>}
+              {formStatus === 'error' && <p role="alert" className="text-danger-600 font-bold text-sm">{formError}</p>}
               <div className="pt-6">
                 <button type="submit" disabled={formStatus === 'sending'} className="border-2 border-ocean-700 text-ocean-700 font-extrabold py-3.5 px-10 rounded hover:bg-ocean-700 hover:text-white transition-colors text-xs tracking-wider uppercase disabled:opacity-50">
                   {formStatus === 'sending' ? t('home.sending') : t('home.submit')}

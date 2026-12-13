@@ -105,11 +105,11 @@ export default function MatchingGiftForm() {
 
         <p role="status" aria-live="polite" className="text-[11px] font-bold min-h-4">
           {status === 'success' && (
-            <span className="inline-flex items-center gap-1 text-green-600">
+            <span className="inline-flex items-center gap-1 text-success-600">
               <CheckCircle2 className="w-3.5 h-3.5" /> Thank you — we'll be in touch about your match.
             </span>
           )}
-          {status === 'error' && <span className="text-red-600">{errorMessage}</span>}
+          {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}
         </p>
       </form>
     </div>
