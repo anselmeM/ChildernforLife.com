@@ -32,7 +32,7 @@ export default function Supporters() {
       />
 
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-8 md:p-12 text-center mb-14">
+        <div className="bg-sand-50 border border-ocean-700/15 rounded-feature p-8 md:p-12 text-center mb-14">
           <div className="inline-flex items-center gap-2 text-ember-600 text-xs font-bold tracking-widest uppercase bg-sun-500/15 px-3 py-1.5 rounded-full mb-4">
             <Heart className="w-3.5 h-3.5 fill-sun-500" /> {t('supporters.thankYou')}
           </div>
@@ -57,7 +57,7 @@ export default function Supporters() {
           {donorMilestones.map((milestone, i) => {
             const linked = milestone.campaignSlug ? campaignBySlug(milestone.campaignSlug) : null;
             return (
-              <div key={i} className="bg-white border border-sand-200 rounded-2xl p-6 hover:shadow-md transition-shadow">
+              <div key={i} className="bg-white border border-sand-200 rounded-card p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-baseline justify-between mb-3">
                   <span className="text-2xl font-bold text-ocean-700">{`$${milestone.amount.toLocaleString(locale)}`}</span>
                   <span className="text-eyebrow font-semibold text-stone-600 uppercase">{t(milestone.whenKey)}</span>

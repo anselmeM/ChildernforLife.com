@@ -28,7 +28,7 @@ export default function Campaigns() {
       <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {campaigns.map((campaign) => (
-            <div key={campaign.slug} className="bg-white border border-sand-200 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col justify-between">
+            <div key={campaign.slug} className="bg-white border border-sand-200 rounded-card overflow-hidden hover:shadow-lg transition-shadow flex flex-col justify-between">
               <div>
                 <Link to={`/campaigns/${campaign.slug}`}>
                   <picture>

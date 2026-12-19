@@ -99,7 +99,7 @@ export default function DonateSuccess() {
     return (
       <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
         <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-        <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
+        <div className="max-w-md w-full bg-white p-10 rounded-feature shadow-lg text-center border border-sand-100">
           <div className="w-20 h-20 bg-warning-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-warning-100">
             <ShieldCheck className="text-warning-600 w-10 h-10" />
           </div>
@@ -119,7 +119,7 @@ export default function DonateSuccess() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
       <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-      <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
+      <div className="max-w-md w-full bg-white p-10 rounded-feature shadow-lg text-center border border-sand-100">
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border ${
           isConfirmed ? 'bg-success-50 border-success-100' : 'bg-warning-50 border-warning-100'
         }`}>

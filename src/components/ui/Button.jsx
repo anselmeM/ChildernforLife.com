@@ -13,6 +13,9 @@ const VARIANTS = {
   accent: 'bg-maize-400 text-ocean-900 shadow-sm hover:bg-maize-500',
   secondary: 'border-2 border-ocean-700 text-ocean-700 hover:bg-ocean-700 hover:text-white',
   ocean: 'bg-ocean-700 text-white shadow-sm hover:bg-ocean-800',
+  // Volunteer identity only — leaf background with dark ocean text; never
+  // reuse for Donate or generic decoration.
+  volunteer: 'bg-leaf-500 text-ocean-900 shadow-sm hover:bg-leaf-500/90',
   quiet: 'text-ocean-700 hover:text-ember-600',
   onDark: 'border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20',
 };

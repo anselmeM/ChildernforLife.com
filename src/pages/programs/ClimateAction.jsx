@@ -23,8 +23,8 @@ export default function ClimateAction() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('programs.climate.intro')}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <div className="absolute inset-0 bg-sun-500/30 rounded-2xl translate-x-2 translate-y-2 -z-10"></div>
-              <img loading="lazy" src={volunteerDelivery} alt={t('programs.climate.imageAlt')} className="rounded-2xl shadow-md w-full h-auto" />
+              <div className="absolute inset-0 bg-sun-500/30 rounded-card translate-x-2 translate-y-2 -z-10"></div>
+              <img loading="lazy" src={volunteerDelivery} alt={t('programs.climate.imageAlt')} className="rounded-card shadow-md w-full h-auto" />
             </div>
             <div className="space-y-6">
               <h2 className="text-2xl font-bold text-ocean-900">{t('programs.climate.h2')}</h2>

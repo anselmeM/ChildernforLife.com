@@ -34,7 +34,7 @@ export default function TributeGifts() {
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto space-y-8">
           <p className="text-stone-600 text-lg font-medium leading-relaxed text-center">{t('tribute.intro')}</p>
-          <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl">
+          <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-feature">
             <div>
               <label htmlFor="tribute-honoree" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('tribute.honoreeLabel')}</label>
               <input id="tribute-honoree" name="honoree" required type="text" placeholder={t('tribute.honoreePlaceholder')} value={form.honoree} onChange={handleChange} className="w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700" />

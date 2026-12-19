@@ -37,7 +37,7 @@ export default function NewsletterForm() {
   const isInvalid = status === 'error';
 
   return (
-    <div className="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-10 mb-20 text-center">
+    <div className="bg-white/5 border border-white/10 rounded-feature p-8 md:p-10 mb-12 text-center">
       <h3 className="text-2xl font-bold text-white mb-2">{t('footer.newsletterTitle')}</h3>
       <p className="text-sand-100 text-sm font-medium mb-6 max-w-md mx-auto">
         {t('footer.newsletterSub')}

@@ -27,8 +27,8 @@ export default function GenderEquality() {
               <p className="text-stone-600 font-medium text-body leading-relaxed">{t('programs.gender.p2')}</p>
             </div>
             <div className="relative">
-              <div className="absolute inset-0 bg-sun-500/30 rounded-2xl translate-x-2 translate-y-2 -z-10"></div>
-              <img loading="lazy" src={girlsGifts} alt={t('programs.gender.imageAlt')} className="rounded-2xl shadow-md w-full h-auto" />
+              <div className="absolute inset-0 bg-sun-500/30 rounded-card translate-x-2 translate-y-2 -z-10"></div>
+              <img loading="lazy" src={girlsGifts} alt={t('programs.gender.imageAlt')} className="rounded-card shadow-md w-full h-auto" />
             </div>
           </div>
         </div>

@@ -47,7 +47,7 @@ export default function CountryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7"></div>
           <div className="lg:col-span-5 flex justify-center lg:justify-end lg:-mt-72">
-            <div className="bg-sand-50 rounded-[32px] lg:rounded-[40px] shadow-2xl pt-8 lg:pt-12 px-6 lg:px-10 pb-8 lg:pb-10 w-full max-w-[420px] min-h-0 lg:min-h-[780px] relative border border-white overflow-hidden flex flex-col justify-between">
+            <div className="bg-sand-50 rounded-feature lg:rounded-feature shadow-2xl pt-8 lg:pt-12 px-6 lg:px-10 pb-8 lg:pb-10 w-full max-w-[420px] min-h-0 lg:min-h-[780px] relative border border-white overflow-hidden flex flex-col justify-between">
               <div>
                 <div className="absolute top-8 left-8">
                   <div className="w-6 h-6 rounded-full bg-sun-500/20 flex items-center justify-center">
@@ -118,7 +118,7 @@ export default function CountryPage() {
                 <button
                   key={idx}
                   onClick={() => setActiveTabIdx(idx)}
-                  className={`text-left p-6 rounded-2xl transition-all font-bold text-sm flex items-center justify-between border ${
+                  className={`text-left p-6 rounded-card transition-all font-bold text-sm flex items-center justify-between border ${
                     activeTabIdx === idx
                       ? 'bg-ocean-600 text-white border-transparent shadow-lg'
                       : 'bg-white text-ocean-600 border-ocean-600/20 hover:bg-sand-100 hover:border-ocean-600/40'
@@ -135,7 +135,7 @@ export default function CountryPage() {
             </div>
 
             <div className="lg:col-span-7 flex flex-col">
-              <div className="rounded-3xl overflow-hidden shadow-lg mb-8">
+              <div className="rounded-feature overflow-hidden shadow-lg mb-8">
                 <img
                   loading="lazy"
                   src={activeSolution.img || data.bg}
@@ -159,7 +159,7 @@ export default function CountryPage() {
           <p className="text-stone-600 font-medium text-xs mb-12">{t('country.partnershipText')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {Array.from({ length: 12 }).map((_, idx) => (
-              <div key={idx} className="relative bg-white border border-sand-200 rounded-2xl aspect-[3/2] flex items-center justify-center p-6 shadow-sm transition-all">
+              <div key={idx} className="relative bg-white border border-sand-200 rounded-card aspect-[3/2] flex items-center justify-center p-6 shadow-sm transition-all">
                 <div className="w-16 h-16 rounded-full bg-sand-50 flex items-center justify-center border border-sand-100">
                   <ShieldCheck size={24} className="text-sand-200" />
                 </div>
@@ -187,7 +187,7 @@ export default function CountryPage() {
 
             <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-6">
               {data.voices.map((voice, idx) => (
-                <div key={idx} className={`${idx === 0 ? 'bg-sand-100' : 'bg-sun-500/15'} rounded-3xl p-10 relative`}>
+                <div key={idx} className={`${idx === 0 ? 'bg-sand-100' : 'bg-sun-500/15'} rounded-feature p-10 relative`}>
                   <div className="flex items-center space-x-4 mb-6">
                     <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-sm">
                       <img loading="lazy" src={data.bg} className="w-full h-full object-cover" alt="" />
@@ -211,7 +211,7 @@ export default function CountryPage() {
           <div className="absolute inset-0 bg-black/40"></div>
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="bg-white rounded-3xl p-10 max-w-sm shadow-2xl text-center">
+          <div className="bg-white rounded-feature p-10 max-w-sm shadow-2xl text-center">
             <h3 className="display text-2xl text-ocean-900 mb-3">{t('country.forceTitle')}</h3>
             <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8 px-4">
               {t('country.forceText')}
@@ -229,7 +229,7 @@ export default function CountryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h3 className="text-2xl font-bold text-ocean-900 mb-12">{t('country.nextStepTitle')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
+            <div className="bg-sand-50 rounded-feature p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-ember-600">
                 <Heart size={24} />
               </div>
@@ -237,7 +237,7 @@ export default function CountryPage() {
               <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8">{t('country.nextStocksText')}</p>
               <button onClick={() => navigate('/donate/stocks')} className="text-eyebrow font-bold text-ember-600 uppercase hover:underline">{t('country.learnMore')}</button>
             </div>
-            <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
+            <div className="bg-sand-50 rounded-feature p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-success-700">
                 <Leaf size={24} />
               </div>
@@ -245,7 +245,7 @@ export default function CountryPage() {
               <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8">{t('country.nextFundraiseText')}</p>
               <button onClick={() => navigate('/fundraise')} className="text-eyebrow font-bold text-ember-600 uppercase hover:underline">{t('country.startCampaign')}</button>
             </div>
-            <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
+            <div className="bg-sand-50 rounded-feature p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-ocean-700">
                 <ShieldCheck size={24} />
               </div>

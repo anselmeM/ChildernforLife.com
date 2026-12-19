@@ -28,7 +28,7 @@ export default function AtAGlance() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('glance.intro')}</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {regions.map((r, i) => (
-              <div key={i} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
+              <div key={i} className="bg-sand-50 border border-sand-200 rounded-card p-8 shadow-sm flex flex-col justify-between">
                 <div>
                   <h2 className="text-lg font-bold text-ocean-900 mb-2">{r.region}</h2>
                   <p className="text-ocean-700 font-bold text-xs mb-4">{r.countries}</p>

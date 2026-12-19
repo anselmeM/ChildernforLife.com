@@ -17,7 +17,7 @@ export default function CryptoGiving() {
   };
 
   return (
-    <div className="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm space-y-4">
+    <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-4">
       <div className="flex items-start gap-2.5">
         <span className="w-8 h-8 bg-[#f7931a]/15 text-[#f7931a] rounded-full flex items-center justify-center shrink-0">
           <Bitcoin className="w-4 h-4" />

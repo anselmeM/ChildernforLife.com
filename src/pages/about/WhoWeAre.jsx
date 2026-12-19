@@ -24,7 +24,7 @@ export default function WhoWeAre() {
       <section className="py-12 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <img loading="lazy" src={elderGifts} className="rounded-3xl shadow-lg w-full h-[400px] object-cover" alt={t('who.imageAlt')} />
+            <img loading="lazy" src={elderGifts} className="rounded-feature shadow-lg w-full h-[400px] object-cover" alt={t('who.imageAlt')} />
           </div>
           <div className="lg:pl-6">
             <h2 className="text-2xl sm:text-3xl font-bold text-ocean-700 mb-6">{t('who.title')}</h2>
@@ -69,7 +69,7 @@ export default function WhoWeAre() {
             </ul>
           </div>
           <div>
-            <img loading="lazy" src={volunteerTeam} className="rounded-3xl shadow-lg w-full h-[400px] object-cover" alt={t('who.visionImageAlt')} />
+            <img loading="lazy" src={volunteerTeam} className="rounded-feature shadow-lg w-full h-[400px] object-cover" alt={t('who.visionImageAlt')} />
           </div>
         </div>
       </section>

@@ -22,7 +22,7 @@ export default function LeaveLegacy() {
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto space-y-8">
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('legacy.intro')}</p>
-          <div className="border border-sand-200 bg-sand-50 p-8 rounded-3xl">
+          <div className="border border-sand-200 bg-sand-50 p-8 rounded-feature">
             <h2 className="text-xl font-bold text-ocean-900 mb-4">{t('legacy.whyTitle')}</h2>
             <p className="text-stone-600 font-medium text-body leading-relaxed mb-4">{t('legacy.whyP1')}</p>
             <p className="text-stone-600 font-medium text-body leading-relaxed">{t('legacy.whyP2')}</p>

@@ -52,7 +52,7 @@ export default function News() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-4">
-        <div className="bg-white border border-sand-200 rounded-2xl p-5 flex justify-between items-center text-sm font-bold text-ocean-700 shadow-sm">
+        <div className="bg-white border border-sand-200 rounded-card p-5 flex justify-between items-center text-sm font-bold text-ocean-700 shadow-sm">
           <button onClick={() => setIsRefinerOpen(!isRefinerOpen)} className="hover:underline flex items-center space-x-1.5 focus:outline-none uppercase tracking-wider text-xs font-bold">
             <span>{isRefinerOpen ? t('news.hideOptions') : t('news.refineSearch')}</span>
             {(searchQuery !== '' || selectedTag !== 'All') && (
@@ -63,7 +63,7 @@ export default function News() {
         </div>
 
         {isRefinerOpen && (
-          <div className="bg-white border border-sand-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+          <div className="bg-white border border-sand-200 rounded-feature p-6 md:p-8 shadow-sm space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end">
               <div className="lg:col-span-1">
                 <label htmlFor="news-search" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('news.searchLabel')}</label>
@@ -86,11 +86,11 @@ export default function News() {
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {filteredNews.length === 0 ? (
-          <div className="bg-white border border-sand-200 rounded-3xl p-12 text-center text-stone-600 font-medium shadow-sm max-w-md mx-auto">{t('news.emptyState')}</div>
+          <div className="bg-white border border-sand-200 rounded-feature p-12 text-center text-stone-600 font-medium shadow-sm max-w-md mx-auto">{t('news.emptyState')}</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pagedNews.map((news) => (
-              <Link key={news.slug} to={`/news/${news.slug}`} className="bg-white border border-sand-200 rounded-2xl overflow-hidden hover:shadow-md transition-all flex flex-col justify-between group">
+              <Link key={news.slug} to={`/news/${news.slug}`} className="bg-white border border-sand-200 rounded-card overflow-hidden hover:shadow-md transition-all flex flex-col justify-between group">
                 <div>
                   <picture>
                     <source srcSet={news.imgCard} type="image/webp" />

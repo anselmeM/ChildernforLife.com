@@ -66,7 +66,7 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
   const inputClass = 'w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 rounded-3xl p-8 shadow-sm" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 rounded-feature p-8 shadow-sm" noValidate>
       <h3 className="text-xl font-bold text-ocean-900">{t('career.title')}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

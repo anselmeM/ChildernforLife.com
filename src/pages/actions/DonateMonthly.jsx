@@ -33,7 +33,7 @@ export default function DonateMonthly() {
                   key={s.amt}
                   type="button"
                   onClick={() => navigate('/donate', { state: { amountUsd: s.amt, frequency: 'monthly', designation: s.designation } })}
-                  className="text-left border-2 border-ocean-700/20 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all"
+                  className="text-left border-2 border-ocean-700/20 rounded-card p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all"
                 >
                   <div>
                     <div className="text-2xl font-bold text-ocean-700 mb-1">${s.amt}<span className="text-xs font-bold text-stone-600">{t('monthly.perMonth')}</span></div>
@@ -50,7 +50,7 @@ export default function DonateMonthly() {
               { amt: 35, text: t('monthly.solar') },
               { amt: 75, text: t('monthly.water') }
             ].map((m, i) => (
-              <div key={i} className="border-2 border-sand-200 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all cursor-pointer" onClick={() => navigate('/donate', { state: { amountUsd: m.amt, frequency: 'monthly' } })}>
+              <div key={i} className="border-2 border-sand-200 rounded-card p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all cursor-pointer" onClick={() => navigate('/donate', { state: { amountUsd: m.amt, frequency: 'monthly' } })}>
                 <div className="text-2xl font-bold text-ocean-700 mb-2">${m.amt}</div>
                 <div className="text-stone-600 font-medium text-xs leading-relaxed">{m.text}</div>
               </div>

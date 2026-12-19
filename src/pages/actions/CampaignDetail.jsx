@@ -51,7 +51,7 @@ export default function CampaignDetail() {
       />
 
       <div className="py-12 sm:py-16 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-6 md:p-8 mb-10">
+        <div className="bg-sand-50 border border-ocean-700/15 rounded-feature p-6 md:p-8 mb-10">
           <ProgressBar raised={campaign.raised} goal={campaign.goal} />
           <Link
             to={`/donate?campaign=${campaign.slug}`}

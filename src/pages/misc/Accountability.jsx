@@ -31,17 +31,17 @@ export default function Accountability() {
         <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('accountability.intro')}</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {funds.map((item) => (
-            <div key={item.pct} className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-6 text-center">
+            <div key={item.pct} className="bg-sand-50 border border-ocean-700/15 rounded-feature p-6 text-center">
               <p className="text-3xl font-bold text-ocean-700">{item.pct}</p>
               <p className="text-stone-600 font-medium text-xs leading-relaxed mt-2">{item.label}</p>
             </div>
           ))}
         </div>
-        <div className="bg-sand-50 border border-sand-200 p-8 rounded-3xl space-y-4">
+        <div className="bg-sand-50 border border-sand-200 p-8 rounded-feature space-y-4">
           <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('accountability.accreditationTitle')}</h2>
           <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.accreditationText')}</p>
         </div>
-        <div className="bg-sand-50 border border-sand-200 p-8 rounded-3xl space-y-4">
+        <div className="bg-sand-50 border border-sand-200 p-8 rounded-feature space-y-4">
           <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('accountability.auditTitle')}</h2>
           <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.auditText')}</p>
         </div>

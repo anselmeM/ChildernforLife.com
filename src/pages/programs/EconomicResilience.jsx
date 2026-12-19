@@ -26,7 +26,7 @@ export default function EconomicResilience() {
               { title: t('programs.economic.card2Title'), desc: t('programs.economic.card2Desc') },
               { title: t('programs.economic.card3Title'), desc: t('programs.economic.card3Desc') }
             ].map((item, i) => (
-              <div key={i} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 shadow-sm">
+              <div key={i} className="bg-sand-50 border border-sand-200 rounded-card p-8 shadow-sm">
                 <h2 className="text-lg font-bold text-ocean-900 mb-3">{item.title}</h2>
                 <p className="text-stone-600 font-medium text-xs leading-relaxed">{item.desc}</p>
               </div>

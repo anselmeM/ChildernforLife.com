@@ -141,9 +141,10 @@ doesn't exist, extend the primitive — don't fork the markup.
 
 - **`Button`** — `primary` (ember), `accent` (maize, **dark surfaces only**),
   `secondary` (outline ocean), `ocean` (solid ocean-700, the teal action
-  fill), `quiet` (text), `onDark` (glass); sizes `sm/md/lg` (minimum 12px,
-  weight 700). Renders a `Link` with `to`, an `<a>` with `href`, else a
-  `<button>`; other props forward.
+  fill), `volunteer` (leaf-500 + ocean-900, **Volunteer CTAs only**),
+  `quiet` (text), `onDark` (glass); sizes `sm/md/lg` (minimum 12px, weight
+  700). Renders a `Link` with `to`, an `<a>` with `href`, else a `<button>`;
+  other props forward.
 - **`Section`** — vertical band: `tone` (`shell`/`sand`/`mist`/`ocean`),
   `width` (`content`/`wide`/`narrow`), `spacing` (`default`/`tight`).
 - **`SectionTitle`** — eyebrow + heading + lede as one unit, `align` and

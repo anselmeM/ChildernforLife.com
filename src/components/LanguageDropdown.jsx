@@ -34,7 +34,7 @@ export default function LanguageDropdown() {
 
       <div
         role="menu"
-        className={`absolute left-0 mt-2 w-[150px] bg-white border border-ocean-700 rounded-xl shadow-xl p-2 flex-col space-y-1 z-50 text-left text-base text-ocean-700 font-bold ${open ? 'flex' : 'hidden'}`}
+        className={`absolute right-0 mt-2 w-[150px] bg-white border border-ocean-700 rounded-card shadow-lift p-2 flex-col space-y-1 z-50 text-left text-base text-ocean-700 font-bold ${open ? 'flex' : 'hidden'}`}
       >
         {LANGUAGES.map((lang) => (
           <button

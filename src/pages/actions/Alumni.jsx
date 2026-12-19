@@ -27,7 +27,7 @@ export default function Alumni() {
               { name: "Sarah Jenkins", role: t('alumni.testimonial1Role'), text: t('alumni.testimonial1Text'), img: womanGift },
               { name: "David Chen", role: t('alumni.testimonial2Role'), text: t('alumni.testimonial2Text'), img: volunteerOutdoors }
             ].map((al, i) => (
-              <div key={i} className="bg-sand-50 border border-sand-200 rounded-3xl p-8 flex flex-col md:flex-row gap-6 items-center">
+              <div key={i} className="bg-sand-50 border border-sand-200 rounded-feature p-8 flex flex-col md:flex-row gap-6 items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 shadow-md">
                   <img loading="lazy" src={al.img} className="w-full h-full object-cover" alt={al.name} />
                 </div>

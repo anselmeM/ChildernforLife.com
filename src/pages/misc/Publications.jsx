@@ -48,7 +48,7 @@ export default function Publications() {
 
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-sand-200">
         <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ocean-900 mb-6 lg:mb-8 border-l-4 border-leaf-500 pl-4">{t('publications.magazineHeading')}</h2>
-        <div className="bg-white border border-sand-200 rounded-3xl p-8 shadow-sm flex flex-col md:flex-row gap-8 items-center max-w-4xl">
+        <div className="bg-white border border-sand-200 rounded-feature p-8 shadow-sm flex flex-col md:flex-row gap-8 items-center max-w-4xl">
           <div className="w-full md:w-48 h-64 bg-sand-200 rounded-xl overflow-hidden shrink-0 shadow-md border-4 border-leaf-500">
             <img loading="lazy" src={womanGift} className="w-full h-full object-cover" alt={t('publications.magazineAlt')} />
           </div>
@@ -80,7 +80,7 @@ export default function Publications() {
         <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ocean-900 mb-6 lg:mb-8 border-l-4 border-ocean-700 pl-4">{t('publications.newslettersHeading')}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {issues.map((news, i) => (
-            <div key={i} className="bg-white border border-sand-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+            <div key={i} className="bg-white border border-sand-200 rounded-card p-5 shadow-sm hover:shadow-md transition-shadow">
               <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 border border-sand-100">
                 <img loading="lazy" src={news.img} className="w-full h-full object-cover" alt={news.title} />
               </div>

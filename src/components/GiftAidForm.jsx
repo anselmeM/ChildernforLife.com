@@ -62,7 +62,7 @@ export default function GiftAidForm() {
   const inputClass = 'w-full border border-sand-200 rounded-xl px-3.5 py-2.5 text-xs font-bold focus:outline-none focus:border-ocean-700 bg-white';
 
   return (
-    <div className="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm space-y-4">
+    <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-4">
       <div className="flex items-start gap-2.5">
         <span className="w-8 h-8 bg-success-100 text-success-700 rounded-full flex items-center justify-center shrink-0">
           <Receipt className="w-4 h-4" />

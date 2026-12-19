@@ -67,7 +67,7 @@ export default function VolunteerApplyForm() {
   const inputClass = 'w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl shadow-sm" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-feature shadow-sm" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="vol-firstname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>

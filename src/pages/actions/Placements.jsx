@@ -31,7 +31,7 @@ export default function Placements() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('placements.intro')}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {placements.map((p, i) => (
-              <div key={i} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div key={i} className="bg-sand-50 border border-sand-200 rounded-card p-8 hover:shadow-md transition-shadow flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start mb-4">
                     <h2 className="text-xl font-bold text-ocean-900">{p.title}</h2>

@@ -140,13 +140,13 @@ const Donate = () => {
         {(wasCancelled || (tribute && tribute.honoree) || designation || errorMessage || campaign) && (
         <div className="space-y-4">
         {wasCancelled && (
-          <div className="bg-warning-50 border border-warning-200 rounded-2xl p-6 text-center">
+          <div className="bg-warning-50 border border-warning-200 rounded-card p-6 text-center">
             <p className="text-warning-800 font-bold">{t('checkout.cancelled')}</p>
           </div>
         )}
 
         {tribute && tribute.honoree && (
-          <div className="bg-white border border-sun-500/30 rounded-2xl p-5 flex items-start justify-between gap-4">
+          <div className="bg-white border border-sun-500/30 rounded-card p-5 flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <span className="w-9 h-9 bg-sun-500/15 text-ember-600 rounded-full flex items-center justify-center shrink-0">
                 <Heart className="w-4 h-4 fill-sun-500" aria-hidden="true" />
@@ -161,7 +161,7 @@ const Donate = () => {
         )}
 
         {designation && (
-          <div className="bg-white border border-ocean-700/20 rounded-2xl p-5 flex items-start gap-3">
+          <div className="bg-white border border-ocean-700/20 rounded-card p-5 flex items-start gap-3">
             <span className="w-9 h-9 bg-ocean-700/10 text-ocean-700 rounded-full flex items-center justify-center shrink-0">
               <Heart className="w-4 h-4" aria-hidden="true" />
             </span>
@@ -173,13 +173,13 @@ const Donate = () => {
         )}
 
         {errorMessage && (
-          <div className="bg-danger-50 border border-danger-200 rounded-2xl p-6 text-center">
+          <div className="bg-danger-50 border border-danger-200 rounded-card p-6 text-center">
             <p role="alert" className="text-danger-800 font-bold">{errorMessage}</p>
           </div>
         )}
 
         {campaign && (
-          <div className="bg-white border border-ocean-700/20 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-white border border-ocean-700/20 rounded-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <span className="w-9 h-9 bg-sun-500/15 text-ember-600 rounded-full flex items-center justify-center shrink-0">
                 <Heart className="w-4 h-4 fill-sun-500" aria-hidden="true" />
@@ -210,10 +210,10 @@ const Donate = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
 
-          {/* Left: programme intro + impact tiers */}
-          <div className="lg:col-span-7 space-y-8">
+          {/* Left: programme intro + impact tiers (desktop column; contents on mobile) */}
+          <div className="contents lg:col-span-7 lg:block lg:space-y-8">
 
-            <section className="bg-white rounded-feature p-6 sm:p-8 border border-sand-200 shadow-sm space-y-4">
+            <section className="order-1 bg-white rounded-feature p-6 sm:p-8 border border-sand-200 shadow-sm space-y-4">
               <h2 className="display text-2xl sm:text-3xl text-ocean-900">
                 {t('donate.howItWorks')}
               </h2>
@@ -225,7 +225,7 @@ const Donate = () => {
               </p>
             </section>
 
-            <section aria-labelledby="tier-heading" className="space-y-5">
+            <section aria-labelledby="tier-heading" className="order-2 space-y-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
                 <h2 id="tier-heading" className="display text-2xl sm:text-3xl text-ocean-900">
                   {t('donate.choosePath')}
@@ -271,7 +271,7 @@ const Donate = () => {
             </section>
 
             {/* What your support funds description */}
-            <div className="bg-white border border-sand-200 rounded-feature p-6 sm:p-8 space-y-3 shadow-sm">
+            <div className="order-4 bg-white border border-sand-200 rounded-feature p-6 sm:p-8 space-y-3 shadow-sm">
               <h3 className="font-lora text-sm uppercase font-bold text-ocean-700 tracking-wider">What your support funds:</h3>
               <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Final allocations depend on each home’s priorities. Donations typically support: nutrition, health & wellbeing, education, protection & dignity (including menstrual health), and home readiness (small repairs, lighting, locks, water access). Costs vary by home size and location. CFL confirms needs through a short assessment and agrees on a budget with the home’s leadership before support is delivered.
@@ -279,10 +279,10 @@ const Donate = () => {
             </div>
           </div>
 
-          {/* Right: donation form + transparency */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Right: donation form + transparency (form moves above "what your support funds" on mobile) */}
+          <div className="contents lg:col-span-5 lg:block lg:space-y-6">
 
-            <form onSubmit={handleDonation} className="bg-white border border-sand-200 rounded-feature p-6 sm:p-8 shadow-lift space-y-6">
+            <form onSubmit={handleDonation} className="order-3 bg-white border border-sand-200 rounded-feature p-6 sm:p-8 shadow-lift space-y-6">
               <h2 className="display text-2xl text-ocean-900">{t('donate.donationDetails')}</h2>
 
               {/* Frequency selector */}
@@ -377,7 +377,7 @@ const Donate = () => {
             </form>
 
             {/* Transparency & updates widget */}
-            <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-4">
+            <div className="order-5 bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-4">
               <h3 className="font-lora text-sm uppercase font-bold text-ocean-700 tracking-wider border-b border-sand-100 pb-2">Transparency & Updates</h3>
               <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Every sponsor receives complete transparency regarding their donation's impact:

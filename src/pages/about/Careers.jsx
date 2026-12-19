@@ -29,7 +29,7 @@ export default function Careers() {
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-12">
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('careers.intro')}</p>
-          <div className="bg-sand-50 border border-sand-200 rounded-3xl p-8 space-y-6">
+          <div className="bg-sand-50 border border-sand-200 rounded-feature p-8 space-y-6">
             <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('careers.openingsHeading')}</h2>
             <div className="divide-y divide-sand-200">
               {OPENINGS.map((job) => (
