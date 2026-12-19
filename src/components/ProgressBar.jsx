@@ -13,7 +13,7 @@ export default function ProgressBar({ raised, goal, className = '' }) {
     <div className={className}>
       <div className="flex justify-between items-baseline text-[11px] font-black mb-1.5">
         <span className="text-ocean-700 uppercase tracking-wider">{fill('progress.raisedLabel', raised)}</span>
-        <span className="text-stone-400">{fill('progress.goalLabel', goal)}</span>
+        <span className="text-stone-600">{fill('progress.goalLabel', goal)}</span>
       </div>
       <div
         role="progressbar"

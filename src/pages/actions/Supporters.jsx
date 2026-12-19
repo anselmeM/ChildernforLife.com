@@ -7,7 +7,7 @@ import { impactStats } from '../../data/impactStats';
 import { donorMilestones } from '../../data/donorWall';
 import { campaignBySlug } from '../../data/campaigns';
 import { useI18n } from '../../i18n/useI18n';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
+import groupCelebration from '../../assets/group_celebration.jpg';
 
 const totalRaised = donorMilestones.reduce((sum, m) => sum + m.amount, 0);
 
@@ -23,7 +23,7 @@ export default function Supporters() {
         path="/supporters"
       />
       <PageHero
-        image={monthlyGiving}
+        image={groupCelebration}
         eyebrow={t('supporters.eyebrow')}
         title={t('supporters.title')}
         lede={t('supporters.lede')}
@@ -60,7 +60,7 @@ export default function Supporters() {
               <div key={i} className="bg-white border border-sand-200 rounded-2xl p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-baseline justify-between mb-3">
                   <span className="text-2xl font-black text-ocean-700">{`$${milestone.amount.toLocaleString(locale)}`}</span>
-                  <span className="text-[11px] font-black text-stone-400 uppercase tracking-wider">{t(milestone.whenKey)}</span>
+                  <span className="text-[11px] font-black text-stone-600 uppercase tracking-wider">{t(milestone.whenKey)}</span>
                 </div>
                 <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-2">{t(milestone.labelKey)}</p>
                 {linked ? (
@@ -68,13 +68,13 @@ export default function Supporters() {
                     {t(linked.nameKey)}
                   </Link>
                 ) : null}
-                <p className="text-[11px] text-stone-400 font-bold mt-2">{t(milestone.donorKey)}</p>
+                <p className="text-[11px] text-stone-600 font-bold mt-2">{t(milestone.donorKey)}</p>
               </div>
             );
           })}
         </div>
 
-        <p className="text-center text-xs text-stone-400 font-semibold mt-10">
+        <p className="text-center text-xs text-stone-600 font-semibold mt-10">
           {t('supporters.privacyNote')}
         </p>
       </section>

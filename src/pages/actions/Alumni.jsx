@@ -1,6 +1,7 @@
 import React from 'react';
-import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
-import cleanEnergy from '../../assets/clean_energy.jpg';
+import volunteerTeam from '../../assets/volunteer_team.jpg';
+import womanGift from '../../assets/woman_gift.jpg';
+import volunteerOutdoors from '../../assets/volunteer_outdoors.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -12,7 +13,7 @@ export default function Alumni() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.alumni.title')} description={t('seo.alumni.description')} path="/alumni" />
       <PageHero
-        image={ugirlsGraduation}
+        image={volunteerTeam}
         eyebrow={t('nav.takeAction')}
         title={t('alumni.title')}
         lede={t('alumni.subtitle')}
@@ -23,8 +24,8 @@ export default function Alumni() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed text-center max-w-2xl mx-auto">{t('alumni.intro')}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {[
-              { name: "Sarah Jenkins", role: t('alumni.testimonial1Role'), text: t('alumni.testimonial1Text'), img: ugirlsGraduation },
-              { name: "David Chen", role: t('alumni.testimonial2Role'), text: t('alumni.testimonial2Text'), img: cleanEnergy }
+              { name: "Sarah Jenkins", role: t('alumni.testimonial1Role'), text: t('alumni.testimonial1Text'), img: womanGift },
+              { name: "David Chen", role: t('alumni.testimonial2Role'), text: t('alumni.testimonial2Text'), img: volunteerOutdoors }
             ].map((al, i) => (
               <div key={i} className="bg-sand-50 border border-sand-200 rounded-3xl p-8 flex flex-col md:flex-row gap-6 items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 shadow-md">

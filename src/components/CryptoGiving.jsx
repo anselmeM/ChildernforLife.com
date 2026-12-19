@@ -23,8 +23,8 @@ export default function CryptoGiving() {
           <Bitcoin className="w-4 h-4" />
         </span>
         <div>
-          <h4 className="text-[12.5px] uppercase font-black text-ocean-700 tracking-wider">Give Crypto</h4>
-          <p className="text-stone-600 font-medium text-[11px] leading-relaxed mt-1">
+          <h3 className="text-[13px] uppercase font-bold text-ocean-700 tracking-wider">Give Crypto</h3>
+          <p className="text-stone-600 font-medium text-[12px] leading-relaxed mt-1">
             {hasAddress
               ? `Send ${cryptoGiving.network} to the address below. Please email us after sending so we can confirm and thank you.`
               : 'We are setting up crypto donations. In the meantime, contact us to arrange a transfer.'}
@@ -42,10 +42,10 @@ export default function CryptoGiving() {
               aria-label="Copy wallet address"
               className="shrink-0 w-8 h-8 flex items-center justify-center text-ocean-700 hover:bg-ocean-700 hover:text-white rounded-lg transition-colors"
             >
-              {copied ? <Check className="w-4 h-4 text-success-600" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-success-700" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>
-          <p className="text-[11px] text-stone-400 font-semibold">{copied ? 'Address copied!' : `Network: ${cryptoGiving.network}`}</p>
+          <p className="text-[12px] text-stone-600 font-medium">{copied ? 'Address copied!' : `Network: ${cryptoGiving.network}`}</p>
         </div>
       ) : (
         <a

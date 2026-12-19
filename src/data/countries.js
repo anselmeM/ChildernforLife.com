@@ -1,10 +1,14 @@
-import heroStudents from '../assets/hero_students.jpg';
-import ugirlsGraduation from '../assets/ugirls_graduation.jpg';
-import sallyStory from '../assets/sally_story.jpg';
-import monthlyGiving from '../assets/monthly_giving.jpg';
-import cleanWater from '../assets/clean_water.jpg';
-import cleanEnergy from '../assets/clean_energy.jpg';
-import tanzaniaTLed from '../assets/tanzania_t_led.jpg';
+import childrenGifts from '../assets/children_gifts.jpg';
+import communityCare from '../assets/community_care.jpg';
+import girlsGifts from '../assets/girls_gifts.jpg';
+import childrenExchange from '../assets/children_exchange.jpg';
+import boyGift from '../assets/boy_gift.jpg';
+import communityGroup from '../assets/community_group.jpg';
+import giftBox from '../assets/gift_box.jpg';
+import childrenBags from '../assets/children_bags.jpg';
+import childBackpack from '../assets/child_backpack.jpg';
+import childrenJoy from '../assets/children_joy.jpg';
+import groupCelebration from '../assets/group_celebration.jpg';
 
 // Display copy is translation keys (see src/i18n/translations.js):
 // nameKey/subtitleKey per country, tabKey/titleKey/descKey per solution,
@@ -23,7 +27,7 @@ const countryData = {
       { textKey: 'countries.beninVoice1Text', nameKey: 'countries.beninVoice1Name' },
       { textKey: 'countries.beninVoice2Text', nameKey: 'countries.beninVoice2Name' },
     ],
-    bg: cleanWater,
+    bg: childrenGifts,
   },
   cameroon: {
     nameKey: 'countries.cameroonName',
@@ -38,7 +42,7 @@ const countryData = {
       { textKey: 'countries.cameroonVoice1Text', nameKey: 'countries.cameroonVoice1Name' },
       { textKey: 'countries.cameroonVoice2Text', nameKey: 'countries.cameroonVoice2Name' },
     ],
-    bg: cleanEnergy,
+    bg: communityCare,
   },
   congo: {
     nameKey: 'countries.congoName',
@@ -53,7 +57,7 @@ const countryData = {
       { textKey: 'countries.congoVoice1Text', nameKey: 'countries.congoVoice1Name' },
       { textKey: 'countries.congoVoice2Text', nameKey: 'countries.congoVoice2Name' },
     ],
-    bg: ugirlsGraduation,
+    bg: girlsGifts,
   },
   ethiopia: {
     nameKey: 'countries.ethiopiaName',
@@ -68,7 +72,7 @@ const countryData = {
       { textKey: 'countries.ethiopiaVoice1Text', nameKey: 'countries.ethiopiaVoice1Name' },
       { textKey: 'countries.ethiopiaVoice2Text', nameKey: 'countries.ethiopiaVoice2Name' },
     ],
-    bg: heroStudents,
+    bg: childrenExchange,
   },
   nigeria: {
     nameKey: 'countries.nigeriaName',
@@ -83,24 +87,24 @@ const countryData = {
       { textKey: 'countries.nigeriaVoice1Text', nameKey: 'countries.nigeriaVoice1Name' },
       { textKey: 'countries.nigeriaVoice2Text', nameKey: 'countries.nigeriaVoice2Name' },
     ],
-    bg: monthlyGiving,
+    bg: boyGift,
   },
   tanzania: {
     nameKey: 'countries.tanzaniaName',
     subtitleKey: 'countries.tanzaniaSubtitle',
     stats: { partners: '35', volunteers: '78', trained: '62', lives: '74,200' },
     solutions: [
-      { tabKey: 'countries.tanzaniaSolution1Tab', titleKey: 'countries.tanzaniaSolution1Title', descKey: 'countries.tanzaniaSolution1Desc', img: tanzaniaTLed },
-      { tabKey: 'countries.tanzaniaSolution2Tab', titleKey: 'countries.tanzaniaSolution2Title', descKey: 'countries.tanzaniaSolution2Desc', img: ugirlsGraduation },
-      { tabKey: 'countries.tanzaniaSolution3Tab', titleKey: 'countries.tanzaniaSolution3Title', descKey: 'countries.tanzaniaSolution3Desc', img: cleanEnergy },
-      { tabKey: 'countries.tanzaniaSolution4Tab', titleKey: 'countries.tanzaniaSolution4Title', descKey: 'countries.tanzaniaSolution4Desc', img: monthlyGiving },
-      { tabKey: 'countries.tanzaniaSolution5Tab', titleKey: 'countries.tanzaniaSolution5Title', descKey: 'countries.tanzaniaSolution5Desc', img: sallyStory },
+      { tabKey: 'countries.tanzaniaSolution1Tab', titleKey: 'countries.tanzaniaSolution1Title', descKey: 'countries.tanzaniaSolution1Desc', img: giftBox },
+      { tabKey: 'countries.tanzaniaSolution2Tab', titleKey: 'countries.tanzaniaSolution2Title', descKey: 'countries.tanzaniaSolution2Desc', img: childrenBags },
+      { tabKey: 'countries.tanzaniaSolution3Tab', titleKey: 'countries.tanzaniaSolution3Title', descKey: 'countries.tanzaniaSolution3Desc', img: childBackpack },
+      { tabKey: 'countries.tanzaniaSolution4Tab', titleKey: 'countries.tanzaniaSolution4Title', descKey: 'countries.tanzaniaSolution4Desc', img: childrenJoy },
+      { tabKey: 'countries.tanzaniaSolution5Tab', titleKey: 'countries.tanzaniaSolution5Title', descKey: 'countries.tanzaniaSolution5Desc', img: groupCelebration },
     ],
     voices: [
       { textKey: 'countries.tanzaniaVoice1Text', nameKey: 'countries.tanzaniaVoice1Name' },
       { textKey: 'countries.tanzaniaVoice2Text', nameKey: 'countries.tanzaniaVoice2Name' },
     ],
-    bg: sallyStory,
+    bg: communityGroup,
   },
 };
 

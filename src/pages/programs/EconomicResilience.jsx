@@ -1,5 +1,5 @@
 import React from 'react';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
+import suppliesArrival from '../../assets/supplies_arrival.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -11,7 +11,7 @@ export default function EconomicResilience() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.economic.title')} description={t('seo.economic.description')} path="/programs/economic" />
       <PageHero
-        image={monthlyGiving}
+        image={suppliesArrival}
         eyebrow={t('nav.whatWeDo')}
         title={t('programs.economic.title')}
         lede={t('programs.economic.subtitle')}

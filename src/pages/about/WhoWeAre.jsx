@@ -1,7 +1,7 @@
 import React from 'react';
-import aboutHero from '../../assets/about_hero.jpg';
-import aboutWomenHand from '../../assets/about_women_hand.jpg';
-import heroStudents from '../../assets/hero_students.jpg';
+import communityGifts from '../../assets/community_gifts.jpg';
+import elderGifts from '../../assets/elder_gifts.jpg';
+import volunteerTeam from '../../assets/volunteer_team.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ export default function WhoWeAre() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.whoWeAre.title')} description={t('seo.whoWeAre.description')} path="/about/who" />
       <PageHero
-        image={aboutHero}
+        image={communityGifts}
         title={t('who.title')}
         lede={t('who.tagline')}
         height="tall"
@@ -24,7 +24,7 @@ export default function WhoWeAre() {
       <section className="py-12 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <img loading="lazy" src={aboutWomenHand} className="rounded-3xl shadow-lg w-full h-[400px] object-cover" alt={t('who.imageAlt')} />
+            <img loading="lazy" src={elderGifts} className="rounded-3xl shadow-lg w-full h-[400px] object-cover" alt={t('who.imageAlt')} />
           </div>
           <div className="lg:pl-6">
             <h2 className="text-2xl sm:text-3xl font-black text-ocean-700 mb-6">{t('who.title')}</h2>
@@ -69,7 +69,7 @@ export default function WhoWeAre() {
             </ul>
           </div>
           <div>
-            <img loading="lazy" src={heroStudents} className="rounded-3xl shadow-lg w-full h-[400px] object-cover" alt={t('who.visionImageAlt')} />
+            <img loading="lazy" src={volunteerTeam} className="rounded-3xl shadow-lg w-full h-[400px] object-cover" alt={t('who.visionImageAlt')} />
           </div>
         </div>
       </section>

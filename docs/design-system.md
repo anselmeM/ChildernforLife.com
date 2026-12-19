@@ -69,6 +69,9 @@ same way (values match Tailwind's green/red/yellow exactly):
 
 - `ember-600` on white **5.26:1** ✅ · on sand-50 4.88:1 ✅ — also the keyboard focus ring (`:focus-visible`, 3px + pale halo so it stays visible on dark bands and photos; `sun-500` at 2.94:1 was below the 3:1 non-text minimum)
 - `ocean-700` on white 7.47:1 ✅ · `stone-600` on sand-50 6.34:1 ✅
+- Never put white text on `ocean-500` (~3.9:1): use `ocean-700` for solid teal
+  buttons/links with text (`Button` variant `ocean`). Use `stone-600`, not
+  `stone-400`, for labels and small meta copy.
 - `maize-400` on `ocean-700` 4.79:1 ✅ (on light backgrounds it's ~1.5:1 — never)
 - `sand-50` on `ocean-600` 5.21:1 ✅ · `sand-100` on `ocean-600` 4.78:1 ✅
 - `stone-400` on white 3.70:1 — large text/meta only
@@ -102,7 +105,8 @@ Prefer these over re-stating utility strings. If a page needs a variant that
 doesn't exist, extend the primitive — don't fork the markup.
 
 - **`Button`** — `primary` (ember), `accent` (maize), `secondary` (outline
-  ocean), `quiet` (text), `onDark` (glass); sizes `sm/md/lg`. Renders a
+  ocean), `ocean` (solid ocean-700, the teal action fill), `quiet` (text),
+  `onDark` (glass); sizes `sm/md/lg`. Renders a
   `Link` with `to`, an `<a>` with `href`, else a `<button>`; other props
   forward.
 - **`Section`** — vertical band: `tone` (`shell`/`sand`/`mist`/`ocean`),

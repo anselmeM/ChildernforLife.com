@@ -95,14 +95,14 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full bg-ocean-500 hover:bg-ocean-700 text-white font-extrabold py-4 rounded-xl uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
+        className="w-full bg-ocean-700 hover:bg-ocean-800 text-white font-extrabold py-4 rounded-xl uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
       >
         {status === 'submitting' ? t('forms.submitting') : t('forms.submitApplication')}
       </button>
 
       <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
         {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-success-600">
+          <span className="inline-flex items-center gap-1.5 text-success-700">
             <CheckCircle2 className="w-4 h-4" /> {t('career.success')}
           </span>
         )}

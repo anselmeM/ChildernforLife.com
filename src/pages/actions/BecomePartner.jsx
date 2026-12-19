@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
+import communityGifts from '../../assets/community_gifts.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ export default function BecomePartner() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.partner.title')} description={t('seo.partner.description')} path="/partner" />
       <PageHero
-        image={monthlyGiving}
+        image={communityGifts}
         eyebrow={t('partner.eyebrow')}
         title={t('partner.title')}
         lede={t('partner.lede')}
@@ -44,7 +44,7 @@ export default function BecomePartner() {
                 <label htmlFor="partner-email" className="block text-xs font-bold text-stone-600 uppercase mb-1">{t('partner.contactEmailLabel')}</label>
                 <input id="partner-email" required type="email" className="w-full border border-sand-200 rounded-lg px-4 py-2 font-semibold focus:outline-none focus:border-ocean-700" />
               </div>
-              <button type="submit" className="w-full bg-ocean-500 text-white font-extrabold py-3.5 rounded-xl hover:bg-ocean-700 uppercase text-xs tracking-wider transition-colors shadow-sm mt-4">{t('partner.submitButton')}</button>
+              <button type="submit" className="w-full bg-ocean-700 hover:bg-ocean-800 uppercase text-xs tracking-wider transition-colors shadow-sm mt-4">{t('partner.submitButton')}</button>
             </form>
           </div>
         </div>

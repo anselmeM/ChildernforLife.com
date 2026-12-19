@@ -1,5 +1,5 @@
 import React from 'react';
-import heroStudents from '../../assets/hero_students.jpg';
+import outreachHall from '../../assets/outreach_hall.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -11,7 +11,7 @@ export default function WhereWeWork() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.where.title')} description={t('seo.where.description')} path="/regions/where" />
       <PageHero
-        image={heroStudents}
+        image={outreachHall}
         eyebrow={t('nav.regions')}
         title={t('where.title')}
         lede={t('regions.lede')}

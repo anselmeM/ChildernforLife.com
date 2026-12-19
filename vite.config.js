@@ -15,7 +15,7 @@ function heroPreloadPlugin() {
       order: 'post',
       handler(html, ctx) {
         const hero = Object.keys(ctx.bundle ?? {}).find((name) =>
-          /assets\/hero_students\.full-.*\.webp$/.test(name),
+          /assets\/community_group\.full-.*\.webp$/.test(name),
         );
         if (!hero) return html;
 

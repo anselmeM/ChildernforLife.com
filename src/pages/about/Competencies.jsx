@@ -1,6 +1,6 @@
 import React from 'react';
 import { Heart, BookOpen, Users, ShieldAlert, Sparkles } from 'lucide-react';
-import cleanWater from '../../assets/clean_water.jpg';
+import outreachVisit from '../../assets/outreach_visit.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -20,7 +20,7 @@ export default function Competencies() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.competencies.title')} description={t('seo.competencies.description')} path="/about/competencies" />
       <PageHero
-        image={cleanWater}
+        image={outreachVisit}
         eyebrow={t('nav.about')}
         title={t('competencies.title')}
         lede={t('competencies.lede')}

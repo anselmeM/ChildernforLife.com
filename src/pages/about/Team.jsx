@@ -1,5 +1,5 @@
 import React from 'react';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
+import volunteerTeam from '../../assets/volunteer_team.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import Section from '../../components/ui/Section';
@@ -21,7 +21,7 @@ export default function Team() {
       <PageSEO title={t('seo.team.title')} description={t('seo.team.description')} path="/about/team" />
 
       <PageHero
-        image={monthlyGiving}
+        image={volunteerTeam}
         eyebrow={t('nav.about')}
         title={t('team.title')}
         lede={t('team.lede')}

@@ -1,5 +1,5 @@
 import React from 'react';
-import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
+import girlsGifts from '../../assets/girls_gifts.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -11,7 +11,7 @@ export default function GenderEquality() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.gender.title')} description={t('seo.gender.description')} path="/programs/gender" />
       <PageHero
-        image={ugirlsGraduation}
+        image={girlsGifts}
         eyebrow={t('nav.whatWeDo')}
         title={t('programs.gender.title')}
         lede={t('programs.gender.subtitle')}
@@ -28,7 +28,7 @@ export default function GenderEquality() {
             </div>
             <div className="relative">
               <div className="absolute inset-0 bg-maize-400 rounded-2xl translate-x-2 translate-y-2 -z-10"></div>
-              <img loading="lazy" src={ugirlsGraduation} alt={t('programs.gender.imageAlt')} className="rounded-2xl shadow-md w-full h-auto" />
+              <img loading="lazy" src={girlsGifts} alt={t('programs.gender.imageAlt')} className="rounded-2xl shadow-md w-full h-auto" />
             </div>
           </div>
         </div>

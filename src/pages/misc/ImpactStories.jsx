@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import heroStudents from '../../assets/hero_students.jpg';
+import boyGift from '../../assets/boy_gift.jpg';
 import useContentItems from '../../hooks/useContentItems';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
@@ -14,7 +14,7 @@ export default function ImpactStories() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.stories.title')} description={t('seo.stories.description')} path="/impact-stories" />
       <PageHero
-        image={heroStudents}
+        image={boyGift}
         eyebrow={t('stories.eyebrow')}
         title={t('stories.title')}
         lede={t('stories.lede')}

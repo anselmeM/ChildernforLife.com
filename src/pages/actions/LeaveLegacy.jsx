@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import sallyStory from '../../assets/sally_story.jpg';
+import familyHug from '../../assets/family_hug.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ export default function LeaveLegacy() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.legacy.title')} description={t('seo.legacy.description')} path="/leave-legacy" />
       <PageHero
-        image={sallyStory}
+        image={familyHug}
         eyebrow={t('legacy.eyebrow')}
         title={t('legacy.title')}
         lede={t('legacy.subtitle')}
@@ -27,7 +27,7 @@ export default function LeaveLegacy() {
             <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed mb-4">{t('legacy.whyP1')}</p>
             <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('legacy.whyP2')}</p>
             <div className="pt-6">
-              <button onClick={() => navigate('/contact')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('legacy.contactTeam')}</button>
+              <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('legacy.contactTeam')}</button>
             </div>
           </div>
         </div>

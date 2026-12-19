@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, Send } from 'lucide-react';
+import communityCare from '../../assets/community_care.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -37,6 +38,7 @@ export default function Contact() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.contact.title')} description={t('seo.contact.description')} path="/contact" />
       <PageHero
+        image={communityCare}
         eyebrow={t('contact.eyebrow')}
         title={t('contact.title')}
         lede={t('contact.subtitle')}
@@ -47,7 +49,7 @@ export default function Contact() {
         {status === 'sent' ? (
           <div className="bg-success-50 border border-success-200 rounded-3xl p-10 text-center space-y-4">
             <div className="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto">
-              <Send size={28} className="text-success-600" />
+              <Send size={28} className="text-success-700" />
             </div>
             <h2 className="text-2xl font-black text-ocean-900">{t('contact.sentTitle')}</h2>
             <p className="text-stone-600 font-semibold">{t('contact.sentBody')}</p>

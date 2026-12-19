@@ -89,7 +89,7 @@ export default function Navbar() {
         needed so every link stays visible without spanning full width */}
     <div className="absolute top-0 right-0 w-max h-12 bg-sand-100 rounded-l-full hidden lg:flex items-center pl-8 pr-12 text-[13.5px] font-extrabold text-ocean-700 tracking-wide shadow-sm z-10">
       <div className="relative group/about py-1">
-        <button className="hover:text-ocean-500 transition-colors flex items-center cursor-pointer whitespace-nowrap">
+        <button className="hover:text-ocean-900 transition-colors flex items-center cursor-pointer whitespace-nowrap">
           {t('nav.about')} <ChevronDown size={13} className="ml-0.5 text-ocean-700 stroke-[2.5]" />
         </button>
         <div className="absolute left-0 mt-2 w-[240px] bg-white border border-ocean-700 rounded-xl shadow-xl p-4 hidden group-hover/about:flex group-focus-within/about:flex flex-col space-y-2.5 z-50 normal-case text-left text-[16.94px] text-ocean-700 font-bold">
@@ -103,13 +103,13 @@ export default function Navbar() {
         </div>
       </div>
       <span className="text-sand-200 px-3.5">|</span>
-      <button onClick={go('/impact-stories')} className="hover:text-ocean-500 transition-colors whitespace-nowrap">{t('nav.impactStories')}</button>
+      <button onClick={go('/impact-stories')} className="hover:text-ocean-900 transition-colors whitespace-nowrap">{t('nav.impactStories')}</button>
       <span className="text-sand-200 px-3.5">|</span>
-      <button onClick={go('/news')} className="hover:text-ocean-500 transition-colors">{t('nav.news')}</button>
+      <button onClick={go('/news')} className="hover:text-ocean-900 transition-colors">{t('nav.news')}</button>
       <span className="text-sand-200 px-3.5">|</span>
-      <button onClick={go('/publications')} className="hover:text-ocean-500 transition-colors">{t('nav.publications')}</button>
+      <button onClick={go('/publications')} className="hover:text-ocean-900 transition-colors">{t('nav.publications')}</button>
       <span className="text-sand-200 px-3.5">|</span>
-      <button onClick={go('/accountability')} className="hover:text-ocean-500 transition-colors">{t('nav.accountability')}</button>
+      <button onClick={go('/accountability')} className="hover:text-ocean-900 transition-colors">{t('nav.accountability')}</button>
       <span className="text-sand-200 px-3.5">|</span>
       <LanguageDropdown />
     </div>
@@ -140,7 +140,7 @@ export default function Navbar() {
               onMouseLeave={() => handleMouseLeave(whatWeDoDropdownRef)}
             >
               <button type="button" aria-haspopup="true" aria-expanded={openDropdown === 'what'} onClick={() => { handleMouseEnter(whatWeDoDropdownRef); setOpenDropdown('what'); }} className="hover:text-ocean-700 transition-colors flex items-center cursor-pointer">
-                {t('nav.whatWeDo')} <span className="text-[11px] ml-1.5 text-stone-400">▼</span>
+                {t('nav.whatWeDo')} <span className="text-[11px] ml-1.5 text-stone-600">▼</span>
               </button>
               
               <div 
@@ -165,7 +165,7 @@ export default function Navbar() {
               onMouseLeave={() => handleMouseLeave(regionsDropdownRef)}
             >
               <button type="button" aria-haspopup="true" aria-expanded={openDropdown === 'regions'} onClick={() => { handleMouseEnter(regionsDropdownRef); setOpenDropdown('regions'); }} className="hover:text-ocean-700 transition-colors flex items-center cursor-pointer">
-                {t('nav.regions')} <span className="text-[11px] ml-1.5 text-stone-400">▼</span>
+                {t('nav.regions')} <span className="text-[11px] ml-1.5 text-stone-600">▼</span>
               </button>
               
               <div 
@@ -180,7 +180,7 @@ export default function Navbar() {
                 </div>
                 
                 <div className="text-[16.94px] text-ocean-700 font-bold">
-                  <div className="text-[16.94px] font-black text-stone-400 uppercase tracking-widest mb-2">{t('nav.africa')}</div>
+                  <div className="text-[16.94px] font-black text-stone-600 uppercase tracking-widest mb-2">{t('nav.africa')}</div>
                   <div className="flex flex-col space-y-2.5">
                     <button onClick={go('/regions/benin')} className="text-left hover:underline transition-all">{t('nav.benin')}</button>
                     <button onClick={go('/regions/cameroon')} className="text-left hover:underline transition-all">{t('nav.cameroon')}</button>
@@ -201,7 +201,7 @@ export default function Navbar() {
               onMouseLeave={() => handleMouseLeave(takeActionDropdownRef)}
             >
               <button type="button" aria-haspopup="true" aria-expanded={openDropdown === 'action'} onClick={() => { handleMouseEnter(takeActionDropdownRef); setOpenDropdown('action'); }} className="hover:text-ocean-700 transition-colors flex items-center cursor-pointer">
-                {t('nav.takeAction')} <span className="text-[11px] ml-1.5 text-stone-400">▼</span>
+                {t('nav.takeAction')} <span className="text-[11px] ml-1.5 text-stone-600">▼</span>
               </button>
               
               <div 
@@ -288,7 +288,7 @@ export default function Navbar() {
       <div className="px-6 pt-6 pb-10 space-y-6">
         
         <div>
-          <span className="block text-xs font-black text-stone-400 uppercase tracking-widest mb-3">{t('nav.whatWeDo')}</span>
+          <span className="block text-xs font-black text-stone-600 uppercase tracking-widest mb-3">{t('nav.whatWeDo')}</span>
           <div className="flex flex-col space-y-1">
             <button onClick={() => { navigate('/volunteer'); setIsMobileMenuOpen(false); }} className="flex items-center justify-between text-left py-2.5 text-base font-semibold text-ocean-900 hover:text-ocean-700 border-b border-sand-100"><span>{t('nav.volunteering')}</span><ChevronRight size={16} className="text-sand-200" /></button>
             <button onClick={() => { navigate('/programs/gender'); setIsMobileMenuOpen(false); }} className="flex items-center justify-between text-left py-2.5 text-base font-semibold text-ocean-900 hover:text-ocean-700 border-b border-sand-100"><span>{t('nav.gender')}</span><ChevronRight size={16} className="text-sand-200 shrink-0 ml-2" /></button>
@@ -299,7 +299,7 @@ export default function Navbar() {
         </div>
 
         <div>
-          <span className="block text-xs font-black text-stone-400 uppercase tracking-widest mb-3">{t('nav.about')}</span>
+          <span className="block text-xs font-black text-stone-600 uppercase tracking-widest mb-3">{t('nav.about')}</span>
           <div className="flex flex-col space-y-1">
             <button onClick={() => { navigate('/about/who'); setIsMobileMenuOpen(false); }} className="flex items-center justify-between text-left py-2.5 text-base font-semibold text-ocean-900 hover:text-ocean-700 border-b border-sand-100"><span>{t('nav.who')}</span><ChevronRight size={16} className="text-sand-200" /></button>
             <button onClick={() => { navigate('/about/competencies'); setIsMobileMenuOpen(false); }} className="flex items-center justify-between text-left py-2.5 text-base font-semibold text-ocean-900 hover:text-ocean-700 border-b border-sand-100"><span>{t('nav.coreCompetencies')}</span><ChevronRight size={16} className="text-sand-200" /></button>
@@ -310,7 +310,7 @@ export default function Navbar() {
         </div>
 
         <div>
-          <span className="block text-xs font-black text-stone-400 uppercase tracking-widest mb-3">{t('nav.regions')}</span>
+          <span className="block text-xs font-black text-stone-600 uppercase tracking-widest mb-3">{t('nav.regions')}</span>
           <div className="flex flex-col space-y-1">
             <button onClick={() => { navigate('/regions/glance'); setIsMobileMenuOpen(false); }} className="flex items-center justify-between text-left py-2.5 text-base font-semibold text-ocean-900 hover:text-ocean-700 border-b border-sand-100"><span>{t('nav.atAGlance')}</span><ChevronRight size={16} className="text-sand-200" /></button>
             <button onClick={() => { navigate('/regions/where'); setIsMobileMenuOpen(false); }} className="flex items-center justify-between text-left py-2.5 text-base font-semibold text-ocean-900 hover:text-ocean-700 border-b border-sand-100"><span>{t('nav.whereWeWork')}</span><ChevronRight size={16} className="text-sand-200" /></button>
@@ -328,10 +328,10 @@ export default function Navbar() {
         </div>
 
         <div>
-          <span className="block text-xs font-black text-stone-400 uppercase tracking-widest mb-3">{t('nav.takeAction')}</span>
+          <span className="block text-xs font-black text-stone-600 uppercase tracking-widest mb-3">{t('nav.takeAction')}</span>
           <div className="space-y-4">
             <div>
-              <span className="block text-xs font-black text-leaf-500 uppercase tracking-wider mb-1.5">{t('nav.volunteer')}</span>
+              <span className="block text-xs font-black text-success-700 uppercase tracking-wider mb-1.5">{t('nav.volunteer')}</span>
               <div className="flex flex-col space-y-1">
                 <button onClick={() => { navigate('/placements'); setIsMobileMenuOpen(false); }} className="text-left py-2.5 text-sm font-semibold text-stone-600 hover:text-ocean-700 border-b border-sand-100">{t('nav.placements')}</button>
                 <button onClick={() => { navigate('/volunteer'); setIsMobileMenuOpen(false); }} className="text-left py-2.5 text-sm font-semibold text-stone-600 hover:text-ocean-700 border-b border-sand-100">{t('nav.becomeVolunteer')}</button>

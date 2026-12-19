@@ -1,5 +1,5 @@
 import React from 'react';
-import cleanEnergy from '../../assets/clean_energy.jpg';
+import communityCare from '../../assets/community_care.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -18,7 +18,7 @@ export default function Board() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.board.title')} description={t('seo.board.description')} path="/about/board" />
       <PageHero
-        image={cleanEnergy}
+        image={communityCare}
         eyebrow={t('nav.about')}
         title={t('board.title')}
         lede={t('board.lede')}

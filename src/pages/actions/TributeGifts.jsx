@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
+import giftHandover from '../../assets/gift_handover.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -24,7 +24,7 @@ export default function TributeGifts() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.tribute.title')} description={t('seo.tribute.description')} path="/tribute-gifts" />
       <PageHero
-        image={ugirlsGraduation}
+        image={giftHandover}
         eyebrow={t('tribute.eyebrow')}
         title={t('tribute.title')}
         lede={t('tribute.subtitle')}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import heroStudents from '../../assets/hero_students.jpg';
+import childrenGifts from '../../assets/children_gifts.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ export default function Fundraise() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.fundraise.title')} description={t('seo.fundraise.description')} path="/fundraise" />
       <PageHero
-        image={heroStudents}
+        image={childrenGifts}
         eyebrow={t('fundraise.eyebrow')}
         title={t('fundraise.title')}
         lede={t('fundraise.subtitle')}

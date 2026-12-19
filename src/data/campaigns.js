@@ -1,9 +1,9 @@
-import cleanEnergy from '../assets/clean_energy.jpg';
-import cleanWater from '../assets/clean_water.jpg';
-import ugirlsGraduation from '../assets/ugirls_graduation.jpg';
-import cleanEnergyCard from '../assets/clean_energy.card.webp';
-import cleanWaterCard from '../assets/clean_water.card.webp';
-import ugirlsGraduationCard from '../assets/ugirls_graduation.card.webp';
+import communityGroup from '../assets/community_group.jpg';
+import volunteerWater from '../assets/volunteer_water.jpg';
+import girlsGifts from '../assets/girls_gifts.jpg';
+import communityGroupCard from '../assets/community_group.card.webp';
+import volunteerWaterCard from '../assets/volunteer_water.card.webp';
+import girlsGiftsCard from '../assets/girls_gifts.card.webp';
 
 // Fundraising campaigns. `goal` and `raised` are USD and are updated by the
 // organization as donations come in (Stripe can sum by campaign metadata once
@@ -18,8 +18,8 @@ export const campaigns = [
     taglineKey: 'campaigns.solarTagline',
     goal: 40000,
     raised: 26500,
-    img: cleanEnergy,
-    imgCard: cleanEnergyCard,
+    img: communityGroup,
+    imgCard: communityGroupCard,
     bodyKeys: ['campaigns.solarBody1', 'campaigns.solarBody2', 'campaigns.solarBody3'],
   },
   {
@@ -28,8 +28,8 @@ export const campaigns = [
     taglineKey: 'campaigns.waterTagline',
     goal: 25000,
     raised: 18200,
-    img: cleanWater,
-    imgCard: cleanWaterCard,
+    img: volunteerWater,
+    imgCard: volunteerWaterCard,
     bodyKeys: ['campaigns.waterBody1', 'campaigns.waterBody2', 'campaigns.waterBody3'],
   },
   {
@@ -38,8 +38,8 @@ export const campaigns = [
     taglineKey: 'campaigns.stemTagline',
     goal: 60000,
     raised: 31750,
-    img: ugirlsGraduation,
-    imgCard: ugirlsGraduationCard,
+    img: girlsGifts,
+    imgCard: girlsGiftsCard,
     bodyKeys: ['campaigns.stemBody1', 'campaigns.stemBody2', 'campaigns.stemBody3'],
   },
 ];

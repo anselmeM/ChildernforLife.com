@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import sallyStory from '../../assets/sally_story.jpg';
+import childrenJoy from '../../assets/children_joy.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import CareerApplyForm from '../../components/CareerApplyForm';
@@ -20,7 +20,7 @@ export default function Careers() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.careers.title')} description={t('seo.careers.description')} path="/about/careers" />
       <PageHero
-        image={sallyStory}
+        image={childrenJoy}
         eyebrow={t('nav.about')}
         title={t('careers.title')}
         lede={t('careers.lede')}
@@ -42,7 +42,7 @@ export default function Careers() {
                   </div>
                   <button
                     onClick={() => applyFor(job.title)}
-                    className="bg-ocean-500 hover:bg-ocean-700 text-white px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-colors"
+                    className="bg-ocean-700 hover:bg-ocean-800 text-white px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-colors"
                   >
                     {t('careers.applyNow')}
                   </button>

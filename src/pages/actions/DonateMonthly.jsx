@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
+import childGift from '../../assets/child_gift.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ export default function DonateMonthly() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.monthly.title')} description={t('seo.monthly.description')} path="/donate/monthly" />
       <PageHero
-        image={monthlyGiving}
+        image={childGift}
         eyebrow={t('monthly.eyebrow')}
         title={t('monthly.title')}
         lede={t('monthly.subtitle')}
@@ -36,7 +36,7 @@ export default function DonateMonthly() {
                   className="text-left border-2 border-ocean-700/20 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all"
                 >
                   <div>
-                    <div className="text-2xl font-black text-ocean-700 mb-1">${s.amt}<span className="text-xs font-bold text-stone-400">{t('monthly.perMonth')}</span></div>
+                    <div className="text-2xl font-black text-ocean-700 mb-1">${s.amt}<span className="text-xs font-bold text-stone-600">{t('monthly.perMonth')}</span></div>
                     <div className="font-black text-sm text-ocean-900 mb-1">{s.title}</div>
                   </div>
                   <div className="text-stone-600 font-bold text-xs leading-relaxed">{s.text}</div>

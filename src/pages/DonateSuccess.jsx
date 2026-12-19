@@ -123,7 +123,7 @@ export default function DonateSuccess() {
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border ${
           isConfirmed ? 'bg-success-50 border-success-100' : 'bg-warning-50 border-warning-100'
         }`}>
-          <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-success-600' : 'text-warning-600'}`} />
+          <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-success-700' : 'text-warning-800'}`} />
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
         <p className="text-stone-600 mb-8 leading-relaxed font-bold" role="status" aria-live="polite">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import heroStudents from '../../assets/hero_students.jpg';
+import childBackpack from '../../assets/child_backpack.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -20,7 +20,7 @@ export default function Placements() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.placements.title')} description={t('seo.placements.description')} path="/placements" />
       <PageHero
-        image={heroStudents}
+        image={childBackpack}
         eyebrow={t('nav.takeAction')}
         title={t('placements.title')}
         lede={t('placements.lede')}
@@ -40,7 +40,7 @@ export default function Placements() {
                   <p className="text-ocean-700 font-bold text-sm mb-4">{p.loc}</p>
                   <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{p.desc}</p>
                 </div>
-                <button onClick={() => navigate('/volunteer')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider w-max">{t('placements.applyButton')}</button>
+                <button onClick={() => navigate('/volunteer')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider w-max">{t('placements.applyButton')}</button>
               </div>
             ))}
           </div>

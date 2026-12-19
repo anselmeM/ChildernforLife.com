@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import heroStudents from '../../assets/hero_students.jpg';
+import giftBags from '../../assets/gift_bags.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -21,7 +21,7 @@ export default function Accountability() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.accountability.title')} description={t('seo.accountability.description')} path="/accountability" />
       <PageHero
-        image={heroStudents}
+        image={giftBags}
         eyebrow={t('accountability.eyebrow')}
         title={t('accountability.title')}
         lede={t('accountability.lede')}
@@ -52,7 +52,7 @@ export default function Accountability() {
             {docs.map((doc, idx) => (
               <div key={idx} className="py-4 flex flex-wrap justify-between items-center gap-2 first:pt-0 last:pb-0">
                 <span className="font-bold text-ocean-900">{doc}</span>
-                <button onClick={() => navigate('/contact')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider">{t('accountability.requestCopy')}</button>
+                <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider">{t('accountability.requestCopy')}</button>
               </div>
             ))}
           </div>

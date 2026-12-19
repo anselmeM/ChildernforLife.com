@@ -26,7 +26,7 @@ export default function LanguageDropdown() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Language"
-        className="hover:text-ocean-500 transition-colors flex items-center cursor-pointer whitespace-nowrap"
+        className="hover:text-ocean-900 transition-colors flex items-center cursor-pointer whitespace-nowrap"
       >
         <span className="mr-1">🌐</span> {current.label}
         <ChevronDown size={13} className={`ml-0.5 text-ocean-700 stroke-[2.5] transition-transform ${open ? 'rotate-180' : ''}`} />

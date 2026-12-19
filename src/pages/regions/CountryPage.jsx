@@ -6,8 +6,8 @@ import { getCountry } from '../../data/countries';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
-import cusoEffectSoap from '../../assets/cuso_effect_soap.jpg';
-import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
+import childBackpack from '../../assets/child_backpack.jpg';
+import communityGifts from '../../assets/community_gifts.jpg';
 
 export default function CountryPage() {
   const navigate = useNavigate();
@@ -56,7 +56,7 @@ export default function CountryPage() {
                 <h2 className="text-center text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-6 lg:mb-8 mt-2">{t('country.effectHeading').replace('{name}', countryName)}</h2>
                 <div className="flex justify-center mb-8 relative z-10">
                   <div className="w-44 h-44 rounded-full overflow-hidden shadow-md border-4 border-white">
-                    <img loading="lazy" src={cusoEffectSoap} className="w-full h-full object-cover" alt={t('country.impactAlt')} />
+                    <img loading="lazy" src={childBackpack} className="w-full h-full object-cover" alt={t('country.impactAlt')} />
                   </div>
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function CountryPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-3">
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 leading-tight mb-4">{t('country.voicesTitle').replace('{name}', countryName)}</h2>
-              <p className="text-stone-400 font-bold text-[10px] uppercase tracking-widest mb-8">{t('country.voicesEyebrow')}</p>
+              <p className="text-stone-600 font-bold text-[10px] uppercase tracking-widest mb-8">{t('country.voicesEyebrow')}</p>
               <Link to="/impact-stories" className="inline-flex items-center text-ocean-700 font-black text-[10px] uppercase tracking-widest hover:underline">
                 {t('country.seeAllStories')}
               </Link>
@@ -209,7 +209,7 @@ export default function CountryPage() {
       {/* Force For Good Banner */}
       <section className="relative h-[400px] flex items-center">
         <div className="absolute inset-0 w-full h-full">
-          <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${ugirlsGraduation})` }}></div>
+          <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${communityGifts})` }}></div>
           <div className="absolute inset-0 bg-black/40"></div>
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -221,7 +221,7 @@ export default function CountryPage() {
             <button onClick={() => navigate('/donate')} className="bg-maize-400 hover:bg-maize-500 text-ocean-900 font-black py-3 px-8 rounded-full uppercase text-[10px] tracking-widest shadow-md transition-colors">
               {t('nav.donate')}
             </button>
-            <p className="text-stone-400 font-bold text-[9px] uppercase tracking-widest mt-6">{t('country.forceSmall')}</p>
+            <p className="text-stone-600 font-bold text-[9px] uppercase tracking-widest mt-6">{t('country.forceSmall')}</p>
           </div>
         </div>
       </section>
@@ -240,7 +240,7 @@ export default function CountryPage() {
               <button onClick={() => navigate('/donate/stocks')} className="text-ember-600 font-black uppercase text-[10px] tracking-widest hover:underline">{t('country.learnMore')}</button>
             </div>
             <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
-              <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-leaf-500">
+              <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-success-700">
                 <Leaf size={24} />
               </div>
               <h4 className="font-black text-ocean-900 text-base mb-3">{t('country.nextFundraiseTitle')}</h4>

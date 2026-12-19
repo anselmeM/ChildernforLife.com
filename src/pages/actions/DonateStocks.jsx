@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import sallyStory from '../../assets/sally_story.jpg';
+import giftBox from '../../assets/gift_box.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ export default function DonateStocks() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.stocks.title')} description={t('seo.stocks.description')} path="/donate/stocks" />
       <PageHero
-        image={sallyStory}
+        image={giftBox}
         eyebrow={t('nav.donate')}
         title={t('stocks.title')}
         lede={t('stocks.subtitle')}
@@ -30,7 +30,7 @@ export default function DonateStocks() {
               <li>{t('stocks.step3')}</li>
             </ol>
             <div className="pt-4">
-              <button onClick={() => navigate('/contact')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('stocks.requestForm')}</button>
+              <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('stocks.requestForm')}</button>
             </div>
           </div>
         </div>

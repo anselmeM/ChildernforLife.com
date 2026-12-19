@@ -102,7 +102,7 @@ export default function VolunteerApplyForm() {
 
       <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
         {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-success-600">
+          <span className="inline-flex items-center gap-1.5 text-success-700">
             <CheckCircle2 className="w-4 h-4" /> {t('volunteerForm.success')}
           </span>
         )}

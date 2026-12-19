@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import cleanEnergy from '../../assets/clean_energy.jpg';
+import suppliesArrival from '../../assets/supplies_arrival.jpg';
 import useContentItems from '../../hooks/useContentItems';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
@@ -44,7 +44,7 @@ export default function News() {
     <div className="bg-sand-50 min-h-screen">
       <PageSEO title={t('seo.news.title')} description={t('seo.news.description')} path="/news" />
       <PageHero
-        image={cleanEnergy}
+        image={suppliesArrival}
         title={t('news.title')}
         lede={t('news.lede')}
         overlayClassName="bg-ocean-700/60"
@@ -59,7 +59,7 @@ export default function News() {
               <span className="w-2.5 h-2.5 rounded-full bg-ember-600"></span>
             )}
           </button>
-          <button onClick={handleClearAll} className="hover:underline text-stone-400 focus:outline-none uppercase tracking-wider text-xs font-black">{t('news.clearAll')}</button>
+          <button onClick={handleClearAll} className="hover:underline text-stone-600 focus:outline-none uppercase tracking-wider text-xs font-black">{t('news.clearAll')}</button>
         </div>
 
         {isRefinerOpen && (
@@ -74,7 +74,7 @@ export default function News() {
                   <legend className="block text-[10.5px] font-black text-stone-600 uppercase tracking-widest mb-2">{t('news.filterLegend')}</legend>
                   <div role="group" className="flex flex-wrap gap-2">
                     {newsTags.map(tag => (
-                      <button key={tag} onClick={() => setSelectedTag(tag)} className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all border ${selectedTag === tag ? 'bg-ocean-700 border-ocean-700 text-white shadow-sm' : 'bg-white border-sand-200 text-stone-400 hover:border-ocean-700 hover:text-ocean-700'}`}>{tag === 'All' ? t('news.allTag') : tag}</button>
+                      <button key={tag} onClick={() => setSelectedTag(tag)} className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all border ${selectedTag === tag ? 'bg-ocean-700 border-ocean-700 text-white shadow-sm' : 'bg-white border-sand-200 text-stone-600 hover:border-ocean-700 hover:text-ocean-700'}`}>{tag === 'All' ? t('news.allTag') : tag}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -97,7 +97,7 @@ export default function News() {
                     <img loading="lazy" src={news.img} className="w-full h-48 object-cover" alt={news.title} />
                   </picture>
                   <div className="p-6">
-                    <div className="flex justify-between items-center text-[10px] font-black uppercase text-stone-400">
+                    <div className="flex justify-between items-center text-[10px] font-black uppercase text-stone-600">
                       <span className="text-ocean-700 bg-sand-100 px-2 py-0.5 rounded">{news.tag}</span>
                       <span>{news.date}</span>
                     </div>
@@ -105,7 +105,7 @@ export default function News() {
                   </div>
                 </div>
                 <div className="p-6 pt-0">
-                  <span className="text-xs font-bold text-stone-400 group-hover:text-ocean-700 transition-colors">{t('news.readArticle')}</span>
+                  <span className="text-xs font-bold text-stone-600 group-hover:text-ocean-700 transition-colors">{t('news.readArticle')}</span>
                 </div>
               </Link>
             ))}

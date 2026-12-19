@@ -1,5 +1,5 @@
 import React from 'react';
-import cleanWater from '../../assets/clean_water.jpg';
+import volunteersArrival from '../../assets/volunteers_arrival.jpg';
 import PageSEO from '../../components/PageSEO';
 import VolunteerApplyForm from '../../components/VolunteerApplyForm';
 import PageHero from '../../components/ui/PageHero';
@@ -14,7 +14,7 @@ export default function Volunteer() {
       <PageSEO title={t('seo.volunteer.title')} description={t('seo.volunteer.description')} path="/volunteer" />
 
       <PageHero
-        image={cleanWater}
+        image={volunteersArrival}
         eyebrow={t('nav.takeAction')}
         title={t('volunteer.title')}
         lede={t('volunteer.lede')}

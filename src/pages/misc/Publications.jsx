@@ -1,11 +1,17 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
-import ugirlsGraduation from '../../assets/ugirls_graduation.jpg';
-import sallyStory from '../../assets/sally_story.jpg';
-import heroStudents from '../../assets/hero_students.jpg';
-import cleanWater from '../../assets/clean_water.jpg';
-import cleanEnergy from '../../assets/clean_energy.jpg';
+import volunteerTeam from '../../assets/volunteer_team.jpg';
+import womanGift from '../../assets/woman_gift.jpg';
+import familyHug from '../../assets/family_hug.jpg';
+import communityGroup from '../../assets/community_group.jpg';
+import volunteerWater from '../../assets/volunteer_water.jpg';
+import outreachVisit from '../../assets/outreach_visit.jpg';
+import giftBags from '../../assets/gift_bags.jpg';
+import girlsGifts from '../../assets/girls_gifts.jpg';
+import childrenGifts from '../../assets/children_gifts.jpg';
+import childrenBags from '../../assets/children_bags.jpg';
+import volunteerOutdoors from '../../assets/volunteer_outdoors.jpg';
+import childGift from '../../assets/child_gift.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -15,29 +21,28 @@ export default function Publications() {
   const { t } = useI18n();
 
   const reports = [
-    { yr: '2024–25', img: sallyStory },
-    { yr: '2023–24', img: heroStudents },
-    { yr: '2022–23', img: cleanWater },
-    { yr: '2021–22', img: cleanEnergy },
-    { yr: '2020–21', img: monthlyGiving },
-    { yr: '2019–20', img: ugirlsGraduation },
+    { yr: '2024–25', img: familyHug },
+    { yr: '2023–24', img: communityGroup },
+    { yr: '2022–23', img: volunteerWater },
+    { yr: '2021–22', img: outreachVisit },
+    { yr: '2020–21', img: giftBags },
+    { yr: '2019–20', img: girlsGifts },
   ];
 
   const issues = [
-    { title: t('publications.issue1Title'), desc: t('publications.issue1Desc'), img: cleanEnergy },
-    { title: t('publications.issue2Title'), desc: t('publications.issue2Desc'), img: cleanWater },
-    { title: t('publications.issue3Title'), desc: t('publications.issue3Desc'), img: ugirlsGraduation },
-    { title: t('publications.issue4Title'), desc: t('publications.issue4Desc'), img: sallyStory },
+    { title: t('publications.issue1Title'), desc: t('publications.issue1Desc'), img: childrenGifts },
+    { title: t('publications.issue2Title'), desc: t('publications.issue2Desc'), img: childrenBags },
+    { title: t('publications.issue3Title'), desc: t('publications.issue3Desc'), img: volunteerOutdoors },
+    { title: t('publications.issue4Title'), desc: t('publications.issue4Desc'), img: childGift },
   ];
 
   return (
     <div className="bg-sand-50 min-h-screen">
       <PageSEO title={t('seo.publications.title')} description={t('seo.publications.description')} path="/publications" />
       <PageHero
-        image={monthlyGiving}
+        image={volunteerTeam}
         title={t('publications.title')}
         lede={t('publications.lede')}
-        overlayClassName="bg-leaf-500/60"
         back={{ to: '/', label: t('common.backToHome') }}
       />
 
@@ -45,12 +50,12 @@ export default function Publications() {
         <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-ocean-900 mb-6 lg:mb-8 border-l-4 border-leaf-500 pl-4">{t('publications.magazineHeading')}</h2>
         <div className="bg-white border border-sand-200 rounded-3xl p-8 shadow-sm flex flex-col md:flex-row gap-8 items-center max-w-4xl">
           <div className="w-full md:w-48 h-64 bg-sand-200 rounded-xl overflow-hidden shrink-0 shadow-md border-4 border-leaf-500">
-            <img loading="lazy" src={ugirlsGraduation} className="w-full h-full object-cover" alt={t('publications.magazineAlt')} />
+            <img loading="lazy" src={womanGift} className="w-full h-full object-cover" alt={t('publications.magazineAlt')} />
           </div>
           <div className="space-y-4">
             <h3 className="text-2xl font-black text-ocean-900">{t('publications.magazineTitle')}</h3>
             <p className="text-stone-600 font-semibold text-sm leading-relaxed">{t('publications.magazineDesc')}</p>
-            <button onClick={() => navigate('/contact')} className="bg-ocean-500 hover:bg-ocean-700 text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider">{t('publications.requestCopy')}</button>
+            <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider">{t('publications.requestCopy')}</button>
           </div>
         </div>
       </section>

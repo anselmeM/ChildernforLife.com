@@ -1,5 +1,5 @@
 import React from 'react';
-import heroStudents from '../../assets/hero_students.jpg';
+import outreachCrowd from '../../assets/outreach_crowd.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -17,7 +17,7 @@ export default function AtAGlance() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.glance.title')} description={t('seo.glance.description')} path="/regions/glance" />
       <PageHero
-        image={heroStudents}
+        image={outreachCrowd}
         eyebrow={t('nav.regions')}
         title={t('glance.title')}
         lede={t('regions.lede')}

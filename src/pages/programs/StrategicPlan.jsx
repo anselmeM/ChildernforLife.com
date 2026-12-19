@@ -1,5 +1,5 @@
 import React from 'react';
-import sallyStory from '../../assets/sally_story.jpg';
+import volunteersTree from '../../assets/volunteers_tree.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import { useI18n } from '../../i18n/useI18n';
@@ -17,7 +17,7 @@ export default function StrategicPlan() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.strategic.title')} description={t('seo.strategic.description')} path="/programs/strategic" />
       <PageHero
-        image={sallyStory}
+        image={volunteersTree}
         eyebrow={t('nav.whatWeDo')}
         title={t('programs.strategic.title')}
         lede={t('programs.strategic.subtitle')}

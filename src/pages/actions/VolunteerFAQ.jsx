@@ -1,5 +1,5 @@
 import React from 'react';
-import cleanEnergy from '../../assets/clean_energy.jpg';
+import elderGifts from '../../assets/elder_gifts.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import Section from '../../components/ui/Section';
@@ -33,7 +33,7 @@ export default function VolunteerFAQ() {
       />
 
       <PageHero
-        image={cleanEnergy}
+        image={elderGifts}
         eyebrow={t('nav.takeAction')}
         title={t('volunteerFaq.title')}
         lede={t('volunteerFaq.subtitle')}

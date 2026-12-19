@@ -68,8 +68,8 @@ export default function MatchingGiftForm() {
           <Briefcase className="w-4 h-4" />
         </span>
         <div>
-          <h4 className="text-[12.5px] uppercase font-black text-ocean-700 tracking-wider">{t('matching.title')}</h4>
-          <p className="text-stone-600 font-medium text-[11px] leading-relaxed mt-1">
+          <h3 className="text-[13px] uppercase font-bold text-ocean-700 tracking-wider">{t('matching.title')}</h3>
+          <p className="text-stone-600 font-medium text-[12px] leading-relaxed mt-1">
             {t('matching.intro')}
           </p>
         </div>
@@ -77,23 +77,23 @@ export default function MatchingGiftForm() {
 
       <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div>
-          <label htmlFor="matching-name" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('matching.nameLabel')}</label>
+          <label htmlFor="matching-name" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('matching.nameLabel')}</label>
           <input id="matching-name" name="employeeName" type="text" autoComplete="name" value={form.employeeName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-email" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('matching.emailLabel')}</label>
+          <label htmlFor="matching-email" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('matching.emailLabel')}</label>
           <input id="matching-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-company" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('matching.companyLabel')}</label>
+          <label htmlFor="matching-company" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('matching.companyLabel')}</label>
           <input id="matching-company" name="company" type="text" autoComplete="organization" value={form.company} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-amount" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
+          <label htmlFor="matching-amount" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
           <input id="matching-amount" name="amount" type="text" placeholder={t('forms.amountPlaceholder')} value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-note" className="block text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">{t('forms.noteOptional')}</label>
+          <label htmlFor="matching-note" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.noteOptional')}</label>
           <textarea id="matching-note" name="note" rows={2} value={form.note} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
 
@@ -107,7 +107,7 @@ export default function MatchingGiftForm() {
 
         <p role="status" aria-live="polite" className="text-[11px] font-bold min-h-4">
           {status === 'success' && (
-            <span className="inline-flex items-center gap-1 text-success-600">
+            <span className="inline-flex items-center gap-1 text-success-700">
               <CheckCircle2 className="w-3.5 h-3.5" /> {t('matching.success')}
             </span>
           )}
