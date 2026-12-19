@@ -39,16 +39,16 @@ export default function Supporters() {
           <div className="text-5xl sm:text-6xl font-bold text-ocean-700 mb-3">
             <CountUp value={totalRaised} suffix="" /> USD
           </div>
-          <p className="text-stone-600 font-semibold text-sm">{t('supporters.milestonesCaption')}</p>
+          <p className="text-stone-600 font-medium text-sm">{t('supporters.milestonesCaption')}</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-sand-200 mb-16">
           {impactStats.map((stat) => (
             <div key={stat.labelKey} className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ember-600 mb-2">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-ember-600 mb-2">
                 <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
               </div>
-              <div className="text-xs text-stone-600 font-bold uppercase tracking-wider px-4">{t(stat.labelKey)}</div>
+              <div className="text-eyebrow text-stone-600 font-semibold uppercase px-4">{t(stat.labelKey)}</div>
             </div>
           ))}
         </div>
@@ -60,21 +60,21 @@ export default function Supporters() {
               <div key={i} className="bg-white border border-sand-200 rounded-2xl p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-baseline justify-between mb-3">
                   <span className="text-2xl font-bold text-ocean-700">{`$${milestone.amount.toLocaleString(locale)}`}</span>
-                  <span className="text-xs font-bold text-stone-600 uppercase tracking-wider">{t(milestone.whenKey)}</span>
+                  <span className="text-eyebrow font-semibold text-stone-600 uppercase">{t(milestone.whenKey)}</span>
                 </div>
-                <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-2">{t(milestone.labelKey)}</p>
+                <p className="text-stone-600 font-medium text-sm leading-relaxed mb-2">{t(milestone.labelKey)}</p>
                 {linked ? (
-                  <Link to={`/campaigns/${linked.slug}`} className="text-xs font-bold text-ember-600 uppercase tracking-wider hover:underline">
+                  <Link to={`/campaigns/${linked.slug}`} className="text-eyebrow font-semibold text-ember-600 uppercase hover:underline">
                     {t(linked.nameKey)}
                   </Link>
                 ) : null}
-                <p className="text-xs text-stone-600 font-bold mt-2">{t(milestone.donorKey)}</p>
+                <p className="text-xs text-stone-600 font-medium mt-2">{t(milestone.donorKey)}</p>
               </div>
             );
           })}
         </div>
 
-        <p className="text-center text-xs text-stone-600 font-semibold mt-10">
+        <p className="text-center text-xs text-stone-600 font-medium mt-10">
           {t('supporters.privacyNote')}
         </p>
       </section>

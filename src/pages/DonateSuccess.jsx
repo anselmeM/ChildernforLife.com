@@ -103,8 +103,8 @@ export default function DonateSuccess() {
           <div className="w-20 h-20 bg-warning-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-warning-100">
             <ShieldCheck className="text-warning-600 w-10 h-10" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
-          <p className="text-stone-600 mb-8 leading-relaxed font-bold">{t('success.noSessionBody')}</p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
+          <p className="text-stone-600 mb-8 leading-relaxed font-medium">{t('success.noSessionBody')}</p>
           <button onClick={() => navigate('/')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
             {t('common.backToHome')}
           </button>
@@ -125,8 +125,8 @@ export default function DonateSuccess() {
         }`}>
           <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-success-700' : 'text-warning-800'}`} />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
-        <p className="text-stone-600 mb-8 leading-relaxed font-bold" role="status" aria-live="polite">
+        <h2 className="text-2xl sm:text-3xl font-bold text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
+        <p className="text-stone-600 mb-8 leading-relaxed font-medium" role="status" aria-live="polite">
           {t(copy.bodyKey)}
         </p>
         {portal.showManage && (

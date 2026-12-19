@@ -25,7 +25,7 @@ export default function BecomePartner() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2 className="text-2xl font-bold text-ocean-900">{t('partner.whyHeading')}</h2>
-              <ul className="space-y-4 text-stone-600 font-bold text-[14.5px] leading-relaxed">
+              <ul className="space-y-4 text-stone-600 font-medium text-body leading-relaxed">
                 <li className="flex items-start"><span className="text-ocean-700 mr-2">✔</span><span>{t('partner.bullet1')}</span></li>
                 <li className="flex items-start"><span className="text-ocean-700 mr-2">✔</span><span>{t('partner.bullet2')}</span></li>
                 <li className="flex items-start"><span className="text-ocean-700 mr-2">✔</span><span>{t('partner.bullet3')}</span></li>
@@ -33,15 +33,15 @@ export default function BecomePartner() {
             </div>
             <form onSubmit={(e) => { e.preventDefault(); alert(t('partner.successAlert')); navigate('/'); }} className="space-y-4 bg-sand-50 border border-sand-200 p-8 rounded-3xl">
               <div>
-                <label htmlFor="partner-company" className="block text-xs font-bold text-stone-600 uppercase mb-1">{t('partner.companyLabel')}</label>
+                <label htmlFor="partner-company" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('partner.companyLabel')}</label>
                 <input id="partner-company" required type="text" className="w-full border border-sand-200 rounded-lg px-4 py-2 font-semibold focus:outline-none focus:border-ocean-700" />
               </div>
               <div>
-                <label htmlFor="partner-contact" className="block text-xs font-bold text-stone-600 uppercase mb-1">{t('partner.contactNameLabel')}</label>
+                <label htmlFor="partner-contact" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('partner.contactNameLabel')}</label>
                 <input id="partner-contact" required type="text" className="w-full border border-sand-200 rounded-lg px-4 py-2 font-semibold focus:outline-none focus:border-ocean-700" />
               </div>
               <div>
-                <label htmlFor="partner-email" className="block text-xs font-bold text-stone-600 uppercase mb-1">{t('partner.contactEmailLabel')}</label>
+                <label htmlFor="partner-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('partner.contactEmailLabel')}</label>
                 <input id="partner-email" required type="email" className="w-full border border-sand-200 rounded-lg px-4 py-2 font-semibold focus:outline-none focus:border-ocean-700" />
               </div>
               <button type="submit" className="w-full bg-ocean-700 hover:bg-ocean-800 uppercase text-xs tracking-wider transition-colors shadow-sm mt-4">{t('partner.submitButton')}</button>

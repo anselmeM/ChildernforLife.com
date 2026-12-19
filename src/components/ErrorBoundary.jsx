@@ -25,8 +25,8 @@ export default class ErrorBoundary extends Component {
             <div className="w-16 h-16 bg-danger-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <span className="text-3xl">!</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">Something went wrong</h2>
-            <p className="text-stone-600 mb-8 leading-relaxed font-semibold">
+            <h2 className="text-2xl sm:text-3xl font-bold text-ocean-900 mb-4">Something went wrong</h2>
+            <p className="text-stone-600 mb-8 leading-relaxed font-medium">
               An unexpected error occurred. Please try refreshing the page.
             </p>
             <button

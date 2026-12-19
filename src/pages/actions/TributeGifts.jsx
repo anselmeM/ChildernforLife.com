@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import giftHandover from '../../assets/gift_handover.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Button from '../../components/ui/Button';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function TributeGifts() {
@@ -35,15 +36,15 @@ export default function TributeGifts() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed text-center">{t('tribute.intro')}</p>
           <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl">
             <div>
-              <label htmlFor="tribute-honoree" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('tribute.honoreeLabel')}</label>
+              <label htmlFor="tribute-honoree" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('tribute.honoreeLabel')}</label>
               <input id="tribute-honoree" name="honoree" required type="text" placeholder={t('tribute.honoreePlaceholder')} value={form.honoree} onChange={handleChange} className="w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700" />
             </div>
             <div>
-              <label htmlFor="tribute-recipient-name" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('tribute.notifyLabel')}</label>
+              <label htmlFor="tribute-recipient-name" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('tribute.notifyLabel')}</label>
               <input id="tribute-recipient-name" name="recipientName" required type="text" placeholder={t('tribute.recipientPlaceholder')} value={form.recipientName} onChange={handleChange} className="w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700 mb-3" />
               <input id="tribute-recipient-email" name="recipientEmail" required type="email" placeholder={t('tribute.emailPlaceholder')} aria-label={t('tribute.emailPlaceholder')} value={form.recipientEmail} onChange={handleChange} className="w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700" />
             </div>
-            <button type="submit" className="w-full bg-ember-600 text-white font-extrabold py-4 rounded-xl hover:bg-ember-700 uppercase text-sm tracking-wider transition-colors shadow-sm">{t('tribute.submit')}</button>
+            <Button type="submit" variant="primary" size="lg" className="w-full">{t('tribute.submit')}</Button>
           </form>
         </div>
       </section>

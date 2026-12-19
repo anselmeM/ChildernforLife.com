@@ -16,7 +16,7 @@ export default function NotFound() {
         </div>
         <h1 className="text-5xl font-bold text-ocean-900">404</h1>
         <h2 className="text-xl font-bold text-stone-600">{t('notFound.heading')}</h2>
-        <p className="text-stone-600 font-semibold leading-relaxed">
+        <p className="text-stone-600 font-medium leading-relaxed">
           {t('notFound.message')}
         </p>
         <button

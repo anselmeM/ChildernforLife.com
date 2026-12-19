@@ -36,7 +36,7 @@ export default function Careers() {
                 <div key={job.title} className="py-4 flex flex-wrap justify-between items-center gap-2 first:pt-0 last:pb-0">
                   <div>
                     <h3 className="font-lora font-bold text-ocean-900 text-base">{t(job.titleKey)}</h3>
-                    <p className="text-stone-600 font-semibold text-xs mt-1">
+                    <p className="text-stone-600 font-medium text-xs mt-1">
                       {job.loc === 'Remote' ? t('careers.remote') : job.loc} • {t(job.typeKey)}
                     </p>
                   </div>

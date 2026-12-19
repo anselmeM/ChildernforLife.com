@@ -222,7 +222,7 @@ export default function Home() {
           {TRUST_ITEMS.map(({ Icon, key }) => (
             <li key={key} className="flex items-start gap-2.5 text-ocean-900">
               <Icon className="w-4 h-4 mt-0.5 shrink-0 text-ember-600" aria-hidden="true" />
-              <span className="text-[12.5px] font-semibold leading-snug">{t(key)}</span>
+              <span className="text-meta font-semibold leading-snug">{t(key)}</span>
             </li>
           ))}
         </ul>
@@ -235,7 +235,7 @@ export default function Home() {
           <h2 className="display text-2xl sm:text-3xl lg:text-[44px] text-ocean-700 mb-4">
             {t('home.heroTitle')}
           </h2>
-          <p className="text-stone-600 text-lg leading-relaxed font-semibold max-w-3xl">
+          <p className="text-stone-600 text-lg leading-relaxed font-medium max-w-3xl">
             {t('home.welcomeBody')}
           </p>
         </div>
@@ -246,10 +246,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 scroll-animate">
           <div className="mb-10">
             <h2 className="display text-2xl sm:text-3xl lg:text-[40px] text-ocean-700 mb-3">{t('home.globalImpact')}</h2>
-            <p className="text-stone-600 max-w-3xl text-base font-semibold leading-relaxed">
+            <p className="text-stone-600 max-w-3xl text-base font-medium leading-relaxed">
               {t('home.globalImpactBody')}
             </p>
-            <h3 className="text-xl font-bold text-ocean-900 mt-8 uppercase tracking-wider">{t('home.impact2025')}</h3>
+            <h3 className="display text-2xl text-ocean-900 mt-8">{t('home.impact2025')}</h3>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 scroll-animate">
@@ -258,7 +258,7 @@ export default function Home() {
                 <div className="font-display text-5xl lg:text-6xl font-semibold text-ember-600 mb-3">
                   <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
                 </div>
-                <div className="text-[12px] text-stone-600 font-bold uppercase tracking-wider">{t(stat.labelKey)}</div>
+                <div className="text-meta text-stone-600 font-semibold uppercase tracking-wider">{t(stat.labelKey)}</div>
               </div>
             ))}
           </div>
@@ -278,7 +278,7 @@ export default function Home() {
             <h2 className="display text-2xl sm:text-3xl lg:text-5xl text-ocean-700">{t('home.whatsNew')}</h2>
 
             <div className="flex items-center space-x-4">
-              <span className="text-[14px] font-bold text-stone-600" aria-live="polite" aria-atomic="true">
+              <span className="text-sm font-semibold text-stone-600" aria-live="polite" aria-atomic="true">
                 {activeStory + 1} {t('home.of')} {stories.length}
               </span>
               <div className="flex space-x-3">
@@ -337,13 +337,11 @@ export default function Home() {
                   {/* Left Side: Content */}
                   <div className="flex-1 flex flex-col justify-between gap-6 py-1 md:py-2">
                     <div>
-                      <div className="text-ember-600 text-[12px] font-bold uppercase tracking-[0.2em] mb-4">
-                        {story.type}
-                      </div>
+                      <Eyebrow className="mb-4">{story.type}</Eyebrow>
                       <h3 className="display text-2xl sm:text-3xl md:text-[32px] text-ocean-900 mb-4">
                         {story.title}
                       </h3>
-                      <p className="text-stone-600 text-[15px] leading-relaxed font-medium">
+                      <p className="text-body text-stone-600 leading-relaxed font-medium">
                         {story.desc}
                       </p>
                     </div>
@@ -391,7 +389,7 @@ export default function Home() {
             <h2 className="display text-2xl sm:text-3xl lg:text-[44px] mb-4 drop-shadow-sm">
               {t('home.storyOfHope')}
             </h2>
-            <p className="text-sand-100 text-[16px] md:text-[17px] font-bold mb-8 leading-relaxed max-w-2xl">
+            <p className="text-lede text-sand-100 font-medium mb-8 leading-relaxed max-w-2xl">
               {t('home.storyOfHopeBody')}
             </p>
             <Button to="/stories/sallys-story-lighting-futures" variant="accent" size="lg">
@@ -407,7 +405,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto scroll-animate">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-ember-600">{t('home.gallery')}</span>
+              <Eyebrow>{t('home.gallery')}</Eyebrow>
               <h2 className="display text-2xl sm:text-3xl lg:text-[40px] text-ocean-700">{t('home.fromTheField')}</h2>
             </div>
             <Button to="/impact-stories" variant="quiet" size="sm" className="min-h-11">
@@ -427,7 +425,7 @@ export default function Home() {
                 alt={alt}
                 loading="lazy"
                 decoding="async"
-                className={`w-full h-full object-cover rounded-2xl shadow-sm ${i === 0 ? 'lg:col-span-2 lg:row-span-2' : i === 3 ? 'lg:col-span-2' : ''}`}
+                className={`w-full h-full object-cover rounded-card shadow-sm ${i === 0 ? 'lg:col-span-2 lg:row-span-2' : i === 3 ? 'lg:col-span-2' : ''}`}
               />
             ))}
           </div>
@@ -436,12 +434,12 @@ export default function Home() {
 
       {/* Protect Their Start. Power Their Future. CTA Banner */}
       <section className="py-12 bg-white px-4">
-        <div className="max-w-5xl mx-auto bg-gradient-to-br from-ocean-700 to-ocean-900 rounded-[36px] p-10 md:p-14 text-white shadow-xl relative overflow-hidden border border-ocean-700/20 scroll-animate">
+        <div className="max-w-5xl mx-auto bg-gradient-to-br from-ocean-700 to-ocean-900 rounded-feature p-10 md:p-14 text-white shadow-xl relative overflow-hidden border border-ocean-700/20 scroll-animate">
           <div className="absolute top-0 right-0 w-32 h-32 bg-maize-400/10 rounded-full blur-2xl"></div>
           <div className="relative z-10 space-y-6">
             <h2 className="display text-2xl sm:text-3xl lg:text-5xl">{t('home.ctaTitle')}</h2>
-            <p className="text-lg font-bold text-maize-400">{t('home.ctaSub')}</p>
-            <p className="text-sand-100 font-semibold text-xs leading-relaxed max-w-2xl">
+            <p className="text-lg font-semibold text-maize-400">{t('home.ctaSub')}</p>
+            <p className="text-body-sm text-sand-100 font-medium leading-relaxed max-w-2xl">
               {t('home.ctaBody')}
             </p>
             <div className="pt-4">
@@ -458,27 +456,27 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-4 scroll-animate">
           <div className="bg-white p-10 md:p-14 rounded-xl shadow-md border border-sand-100">
             
-            <h3 className="text-2xl font-extrabold text-ocean-700 mb-3 flex items-center">
+            <h3 className="display text-2xl text-ocean-700 mb-3 flex items-center">
               <Mail className="mr-3 text-ocean-700 w-6 h-6" /> {t('home.impactDelivered')}
             </h3>
-            <p className="text-stone-600 mb-10 font-bold text-sm">
+            <p className="text-stone-600 mb-10 font-medium text-sm">
               {t('home.impactDeliveredSub')}
             </p>
             
             <form className="space-y-6" onSubmit={handleSubscribe}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="newsletter-firstname" className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.firstNameRequired')}</label>
-                  <input id="newsletter-firstname" type="text" required value={formFirstName} onChange={(e) => setFormFirstName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
+                  <label htmlFor="newsletter-firstname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('home.firstNameRequired')}</label>
+                  <input id="newsletter-firstname" type="text" required value={formFirstName} onChange={(e) => setFormFirstName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-medium" />
                 </div>
                 <div>
-                  <label htmlFor="newsletter-lastname" className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.lastNameRequired')}</label>
-                  <input id="newsletter-lastname" type="text" required value={formLastName} onChange={(e) => setFormLastName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
+                  <label htmlFor="newsletter-lastname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('home.lastNameRequired')}</label>
+                  <input id="newsletter-lastname" type="text" required value={formLastName} onChange={(e) => setFormLastName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-medium" />
                 </div>
               </div>
               <div className="pt-2">
-                <label htmlFor="newsletter-email" className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
-                <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
+                <label htmlFor="newsletter-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('home.emailRequired')}</label>
+                <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-medium" />
               </div>
               {formStatus === 'sent' && <p role="status" className="text-success-700 font-bold text-sm">{t('home.subscribed')}</p>}
               {formStatus === 'error' && <p role="alert" className="text-danger-600 font-bold text-sm">{formError}</p>}

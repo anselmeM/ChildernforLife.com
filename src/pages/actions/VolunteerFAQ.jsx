@@ -50,7 +50,7 @@ export default function VolunteerFAQ() {
                 </span>
                 {faq.q}
               </dt>
-              <dd className="pl-6 text-[14.5px] font-semibold leading-relaxed text-stone-600">{faq.a}</dd>
+              <dd className="pl-6 text-body font-medium leading-relaxed text-stone-600">{faq.a}</dd>
             </div>
           ))}
         </dl>

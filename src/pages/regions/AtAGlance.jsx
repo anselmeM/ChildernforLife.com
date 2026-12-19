@@ -32,7 +32,7 @@ export default function AtAGlance() {
                 <div>
                   <h2 className="text-lg font-bold text-ocean-900 mb-2">{r.region}</h2>
                   <p className="text-ocean-700 font-bold text-xs mb-4">{r.countries}</p>
-                  <p className="text-stone-600 font-bold text-xs leading-relaxed">{r.desc}</p>
+                  <p className="text-stone-600 font-medium text-xs leading-relaxed">{r.desc}</p>
                 </div>
               </div>
             ))}

@@ -32,9 +32,9 @@ export default function Alumni() {
                   <img loading="lazy" src={al.img} className="w-full h-full object-cover" alt={al.name} />
                 </div>
                 <div>
-                  <p className="italic text-stone-600 font-semibold text-[14px] leading-relaxed mb-4">"{al.text}"</p>
+                  <p className="italic text-stone-600 font-medium text-sm leading-relaxed mb-4">"{al.text}"</p>
                   <h2 className="font-lora font-bold text-ocean-900 text-base">{al.name}</h2>
-                  <p className="text-ocean-700 font-bold text-xs">{al.role}</p>
+                  <p className="text-ocean-700 font-semibold text-xs">{al.role}</p>
                 </div>
               </div>
             ))}

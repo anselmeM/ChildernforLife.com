@@ -54,7 +54,7 @@ export default function Publications() {
           </div>
           <div className="space-y-4">
             <h3 className="text-2xl font-bold text-ocean-900">{t('publications.magazineTitle')}</h3>
-            <p className="text-stone-600 font-semibold text-sm leading-relaxed">{t('publications.magazineDesc')}</p>
+            <p className="text-stone-600 font-medium text-sm leading-relaxed">{t('publications.magazineDesc')}</p>
             <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">{t('publications.requestCopy')}</button>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function Publications() {
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
               </div>
               <h3 className="font-lora font-bold text-ocean-900 text-xs uppercase leading-snug">{t('publications.annualReport')}</h3>
-              <p className="text-ember-600 font-bold text-xs">{rep.yr}</p>
+              <p className="text-meta font-semibold text-ember-600">{rep.yr}</p>
             </div>
           ))}
         </div>
@@ -85,7 +85,7 @@ export default function Publications() {
                 <img loading="lazy" src={news.img} className="w-full h-full object-cover" alt={news.title} />
               </div>
               <h3 className="font-lora font-bold text-ocean-900 text-sm">{news.title}</h3>
-              <p className="text-stone-600 font-bold text-xs leading-normal mt-1 mb-4">{news.desc}</p>
+              <p className="text-stone-600 font-medium text-xs leading-normal mt-1 mb-4">{news.desc}</p>
               <button onClick={() => navigate('/contact')} className="text-ocean-700 hover:underline font-bold text-xs uppercase">{t('publications.requestIssue')}</button>
             </div>
           ))}

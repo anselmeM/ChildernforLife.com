@@ -23,8 +23,8 @@ export default function CryptoGiving() {
           <Bitcoin className="w-4 h-4" />
         </span>
         <div>
-          <h3 className="text-[13px] uppercase font-bold text-ocean-700 tracking-wider">Give Crypto</h3>
-          <p className="text-stone-600 font-medium text-[12px] leading-relaxed mt-1">
+          <h3 className="text-body-sm uppercase font-bold text-ocean-700 tracking-wider">Give Crypto</h3>
+          <p className="text-stone-600 font-medium text-meta leading-relaxed mt-1">
             {hasAddress
               ? `Send ${cryptoGiving.network} to the address below. Please email us after sending so we can confirm and thank you.`
               : 'We are setting up crypto donations. In the meantime, contact us to arrange a transfer.'}
@@ -45,12 +45,12 @@ export default function CryptoGiving() {
               {copied ? <Check className="w-4 h-4 text-success-700" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>
-          <p className="text-[12px] text-stone-600 font-medium">{copied ? 'Address copied!' : `Network: ${cryptoGiving.network}`}</p>
+          <p className="text-meta text-stone-600 font-medium">{copied ? 'Address copied!' : `Network: ${cryptoGiving.network}`}</p>
         </div>
       ) : (
         <a
           href="mailto:info@childrenforlife.com?subject=Crypto%20Donation"
-          className="inline-flex items-center gap-2 text-ocean-700 font-extrabold text-xs uppercase tracking-wider hover:underline"
+          className="inline-flex items-center gap-2 text-eyebrow font-semibold text-ocean-700 uppercase hover:underline"
         >
           <Mail className="w-4 h-4" /> Contact us about crypto giving
         </a>

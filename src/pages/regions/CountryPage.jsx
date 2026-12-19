@@ -5,6 +5,7 @@ import AfricaMap from '../../AfricaMap';
 import { getCountry } from '../../data/countries';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Button from '../../components/ui/Button';
 import { useI18n } from '../../i18n/useI18n';
 import childBackpack from '../../assets/child_backpack.jpg';
 import communityGifts from '../../assets/community_gifts.jpg';
@@ -49,8 +50,8 @@ export default function CountryPage() {
             <div className="bg-sand-50 rounded-[32px] lg:rounded-[40px] shadow-2xl pt-8 lg:pt-12 px-6 lg:px-10 pb-8 lg:pb-10 w-full max-w-[420px] min-h-0 lg:min-h-[780px] relative border border-white overflow-hidden flex flex-col justify-between">
               <div>
                 <div className="absolute top-8 left-8">
-                  <div className="w-6 h-6 rounded-full bg-maize-400/30 flex items-center justify-center">
-                    <div className="w-3 h-3 rounded-full bg-maize-400"></div>
+                  <div className="w-6 h-6 rounded-full bg-sun-500/20 flex items-center justify-center">
+                    <div className="w-3 h-3 rounded-full bg-sun-500"></div>
                   </div>
                 </div>
                 <h2 className="text-center text-xl sm:text-2xl lg:text-3xl font-bold text-ocean-900 mb-6 lg:mb-8 mt-2">{t('country.effectHeading').replace('{name}', countryName)}</h2>
@@ -92,12 +93,9 @@ export default function CountryPage() {
               </div>
 
               <div className="flex justify-center mt-6">
-                <button
-                  onClick={() => navigate('/donate')}
-                  className="bg-maize-400 hover:bg-maize-500 text-ocean-900 font-bold py-3.5 px-12 rounded-full uppercase text-xs tracking-widest shadow-md transition-colors w-full text-center"
-                >
+                <Button to="/donate" variant="primary" className="w-full">
                   {t('nav.donate')}
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -109,7 +107,7 @@ export default function CountryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ocean-900 mb-4">{t('country.solutionsTitle')}</h2>
-            <p className="text-stone-600 font-semibold text-sm leading-relaxed max-w-3xl mx-auto">
+            <p className="text-stone-600 font-medium text-sm leading-relaxed max-w-3xl mx-auto">
               {t('country.solutionsIntro').replace('{name}', countryName)}
             </p>
           </div>
@@ -147,7 +145,7 @@ export default function CountryPage() {
               </div>
               <div className="pl-2">
                 <h3 className="text-2xl font-bold text-ocean-900 leading-snug mb-4">{t(activeSolution.titleKey)}</h3>
-                <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{t(activeSolution.descKey)}</p>
+                <p className="text-stone-600 font-medium text-sm leading-relaxed mb-6">{t(activeSolution.descKey)}</p>
               </div>
             </div>
           </div>
@@ -158,7 +156,7 @@ export default function CountryPage() {
       <section className="bg-white py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="text-2xl font-bold text-ocean-900 mb-2">{t('country.partnershipTitle')}</h3>
-          <p className="text-stone-600 font-semibold text-xs mb-12">{t('country.partnershipText')}</p>
+          <p className="text-stone-600 font-medium text-xs mb-12">{t('country.partnershipText')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {Array.from({ length: 12 }).map((_, idx) => (
               <div key={idx} className="relative bg-white border border-sand-200 rounded-2xl aspect-[3/2] flex items-center justify-center p-6 shadow-sm transition-all">
@@ -181,24 +179,24 @@ export default function CountryPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-3">
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-ocean-900 leading-tight mb-4">{t('country.voicesTitle').replace('{name}', countryName)}</h2>
-              <p className="text-stone-600 font-bold text-xs uppercase tracking-widest mb-8">{t('country.voicesEyebrow')}</p>
-              <Link to="/impact-stories" className="inline-flex items-center text-ocean-700 font-bold text-xs uppercase tracking-widest hover:underline">
+              <p className="text-eyebrow font-semibold text-stone-600 uppercase mb-8">{t('country.voicesEyebrow')}</p>
+              <Link to="/impact-stories" className="inline-flex items-center text-eyebrow font-bold text-ocean-700 uppercase hover:underline">
                 {t('country.seeAllStories')}
               </Link>
             </div>
 
             <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-6">
               {data.voices.map((voice, idx) => (
-                <div key={idx} className={`${idx === 0 ? 'bg-sand-100' : 'bg-maize-400'} rounded-3xl p-10 relative`}>
+                <div key={idx} className={`${idx === 0 ? 'bg-sand-100' : 'bg-sun-500/15'} rounded-3xl p-10 relative`}>
                   <div className="flex items-center space-x-4 mb-6">
                     <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-sm">
                       <img loading="lazy" src={data.bg} className="w-full h-full object-cover" alt="" />
                     </div>
                   </div>
-                  <p className="font-bold text-ocean-900 text-xs leading-relaxed mb-8">
+                  <p className="font-medium text-ocean-900 text-sm leading-relaxed mb-8">
                     "{t(voice.textKey)}"
                   </p>
-                  <p className="font-bold text-xs text-ocean-700 uppercase tracking-widest">{t(voice.nameKey)}</p>
+                  <p className="text-eyebrow font-bold text-ocean-700 uppercase">{t(voice.nameKey)}</p>
                 </div>
               ))}
             </div>
@@ -214,14 +212,14 @@ export default function CountryPage() {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="bg-white rounded-3xl p-10 max-w-sm shadow-2xl text-center">
-            <h3 className="text-2xl font-bold text-ocean-900 mb-3">{t('country.forceTitle')}</h3>
-            <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-8 px-4">
+            <h3 className="display text-2xl text-ocean-900 mb-3">{t('country.forceTitle')}</h3>
+            <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8 px-4">
               {t('country.forceText')}
             </p>
-            <button onClick={() => navigate('/donate')} className="bg-maize-400 hover:bg-maize-500 text-ocean-900 font-bold py-3 px-8 rounded-full uppercase text-xs tracking-widest shadow-md transition-colors">
+            <Button to="/donate" variant="primary">
               {t('nav.donate')}
-            </button>
-            <p className="text-stone-600 font-bold text-xs uppercase tracking-widest mt-6">{t('country.forceSmall')}</p>
+            </Button>
+            <p className="text-eyebrow font-semibold text-stone-600 uppercase mt-6">{t('country.forceSmall')}</p>
           </div>
         </div>
       </section>
@@ -236,24 +234,24 @@ export default function CountryPage() {
                 <Heart size={24} />
               </div>
               <h4 className="font-bold text-ocean-900 text-base mb-3">{t('country.nextStocksTitle')}</h4>
-              <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-8">{t('country.nextStocksText')}</p>
-              <button onClick={() => navigate('/donate/stocks')} className="text-ember-600 font-bold uppercase text-xs tracking-widest hover:underline">{t('country.learnMore')}</button>
+              <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8">{t('country.nextStocksText')}</p>
+              <button onClick={() => navigate('/donate/stocks')} className="text-eyebrow font-bold text-ember-600 uppercase hover:underline">{t('country.learnMore')}</button>
             </div>
             <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-success-700">
                 <Leaf size={24} />
               </div>
               <h4 className="font-bold text-ocean-900 text-base mb-3">{t('country.nextFundraiseTitle')}</h4>
-              <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-8">{t('country.nextFundraiseText')}</p>
-              <button onClick={() => navigate('/fundraise')} className="text-ember-600 font-bold uppercase text-xs tracking-widest hover:underline">{t('country.startCampaign')}</button>
+              <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8">{t('country.nextFundraiseText')}</p>
+              <button onClick={() => navigate('/fundraise')} className="text-eyebrow font-bold text-ember-600 uppercase hover:underline">{t('country.startCampaign')}</button>
             </div>
             <div className="bg-sand-50 rounded-3xl p-10 flex flex-col items-center justify-between text-center hover:shadow-lg transition-shadow border border-sand-100">
               <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-ocean-700">
                 <ShieldCheck size={24} />
               </div>
               <h4 className="font-bold text-ocean-900 text-base mb-3">{t('country.nextLegacyTitle')}</h4>
-              <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-8">{t('country.nextLegacyText')}</p>
-              <button onClick={() => navigate('/leave-legacy')} className="text-ember-600 font-bold uppercase text-xs tracking-widest hover:underline">{t('country.learnMore')}</button>
+              <p className="text-stone-600 font-medium text-xs leading-relaxed mb-8">{t('country.nextLegacyText')}</p>
+              <button onClick={() => navigate('/leave-legacy')} className="text-eyebrow font-bold text-ember-600 uppercase hover:underline">{t('country.learnMore')}</button>
             </div>
           </div>
         </div>

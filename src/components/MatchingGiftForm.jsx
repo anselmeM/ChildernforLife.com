@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Briefcase, CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
+import Button from './ui/Button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -68,8 +69,8 @@ export default function MatchingGiftForm() {
           <Briefcase className="w-4 h-4" />
         </span>
         <div>
-          <h3 className="text-[13px] uppercase font-bold text-ocean-700 tracking-wider">{t('matching.title')}</h3>
-          <p className="text-stone-600 font-medium text-[12px] leading-relaxed mt-1">
+          <h3 className="text-body-sm uppercase font-bold text-ocean-700 tracking-wider">{t('matching.title')}</h3>
+          <p className="text-stone-600 font-medium text-meta leading-relaxed mt-1">
             {t('matching.intro')}
           </p>
         </div>
@@ -77,33 +78,29 @@ export default function MatchingGiftForm() {
 
       <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div>
-          <label htmlFor="matching-name" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('matching.nameLabel')}</label>
+          <label htmlFor="matching-name" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('matching.nameLabel')}</label>
           <input id="matching-name" name="employeeName" type="text" autoComplete="name" value={form.employeeName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-email" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('matching.emailLabel')}</label>
+          <label htmlFor="matching-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('matching.emailLabel')}</label>
           <input id="matching-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-company" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('matching.companyLabel')}</label>
+          <label htmlFor="matching-company" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('matching.companyLabel')}</label>
           <input id="matching-company" name="company" type="text" autoComplete="organization" value={form.company} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-amount" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
+          <label htmlFor="matching-amount" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('forms.amountOptional')}</label>
           <input id="matching-amount" name="amount" type="text" placeholder={t('forms.amountPlaceholder')} value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-note" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.noteOptional')}</label>
+          <label htmlFor="matching-note" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('forms.noteOptional')}</label>
           <textarea id="matching-note" name="note" rows={2} value={form.note} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
 
-        <button
-          type="submit"
-          disabled={status === 'submitting'}
-          className="w-full border border-ocean-700 text-ocean-700 font-extrabold text-xs py-3 rounded-xl hover:bg-ocean-700 hover:text-white transition-colors uppercase tracking-wider disabled:opacity-60"
-        >
+        <Button type="submit" variant="secondary" disabled={status === 'submitting'} className="w-full">
           {status === 'submitting' ? t('forms.submitting') : t('matching.submitButton')}
-        </button>
+        </Button>
 
         <p role="status" aria-live="polite" className="text-xs font-bold min-h-4">
           {status === 'success' && (

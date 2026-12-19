@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
+import Button from './ui/Button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -69,36 +70,32 @@ export default function VolunteerApplyForm() {
     <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-3xl shadow-sm" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="vol-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
+          <label htmlFor="vol-firstname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
           <input id="vol-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="vol-lastname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
+          <label htmlFor="vol-lastname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
           <input id="vol-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="vol-email" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
+        <label htmlFor="vol-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
         <input id="vol-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="vol-expertise" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('volunteerForm.expertiseLabel')}</label>
+        <label htmlFor="vol-expertise" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('volunteerForm.expertiseLabel')}</label>
         <select id="vol-expertise" name="expertise" value={form.expertise} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
           {EXPERTISE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.labelKey)}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="vol-reason" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('volunteerForm.reasonLabel')}</label>
+        <label htmlFor="vol-reason" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('volunteerForm.reasonLabel')}</label>
         <textarea id="vol-reason" name="reason" rows={4} value={form.reason} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="w-full bg-ember-600 text-white font-extrabold py-4 rounded-xl hover:bg-ember-700 uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" size="lg" disabled={status === 'submitting'} className="w-full">
         {status === 'submitting' ? t('forms.submitting') : t('forms.submitApplication')}
-      </button>
+      </Button>
 
       <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
         {status === 'success' && (

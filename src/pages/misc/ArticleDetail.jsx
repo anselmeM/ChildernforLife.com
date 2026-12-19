@@ -24,7 +24,7 @@ export default function ArticleDetail({ kind, backPath, pathPrefix }) {
         <PageSEO title={t('article.notFoundTitle')} description={t('article.notFoundDescription')} path={`${backPath}/${slug || ''}`} />
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-ocean-900 mb-4">{t('article.notFoundTitle')}</h1>
-          <p className="text-stone-600 font-semibold text-sm mb-8">{t('article.notFoundMessage')}</p>
+          <p className="text-stone-600 font-medium text-sm mb-8">{t('article.notFoundMessage')}</p>
           <button onClick={() => navigate(backPath)} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
             {t('article.backTo').replace('{label}', backLabel)}
           </button>
@@ -66,7 +66,7 @@ export default function ArticleDetail({ kind, backPath, pathPrefix }) {
         lede={article.excerpt || undefined}
         meta={
           <>
-            <span className="rounded bg-maize-400 px-2.5 py-1 text-black">{article.tag}</span>
+            <span className="rounded bg-sun-500/15 px-2.5 py-1 font-semibold text-ember-700">{article.tag}</span>
             {article.date ? <span className="text-white/85">{article.date}</span> : null}
           </>
         }
@@ -79,7 +79,7 @@ export default function ArticleDetail({ kind, backPath, pathPrefix }) {
 
         {related.length > 0 && (
           <section className="mt-14 border-t border-sand-100 pt-10">
-            <h2 className="text-xs font-bold text-ocean-700 uppercase tracking-widest mb-6">{t('article.related').replace('{label}', backLabel)}</h2>
+            <h2 className="text-eyebrow font-semibold text-ocean-700 uppercase mb-6">{t('article.related').replace('{label}', backLabel)}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {related.map((item) => (
                 <Link key={item.slug} to={`/${pathPrefix}/${item.slug}`} className="group block">

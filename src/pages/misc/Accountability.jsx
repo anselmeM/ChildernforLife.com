@@ -33,21 +33,21 @@ export default function Accountability() {
           {funds.map((item) => (
             <div key={item.pct} className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-6 text-center">
               <p className="text-3xl font-bold text-ocean-700">{item.pct}</p>
-              <p className="text-stone-600 font-bold text-xs leading-relaxed mt-2">{item.label}</p>
+              <p className="text-stone-600 font-medium text-xs leading-relaxed mt-2">{item.label}</p>
             </div>
           ))}
         </div>
         <div className="bg-sand-50 border border-sand-200 p-8 rounded-3xl space-y-4">
           <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('accountability.accreditationTitle')}</h2>
-          <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('accountability.accreditationText')}</p>
+          <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.accreditationText')}</p>
         </div>
         <div className="bg-sand-50 border border-sand-200 p-8 rounded-3xl space-y-4">
           <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('accountability.auditTitle')}</h2>
-          <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('accountability.auditText')}</p>
+          <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.auditText')}</p>
         </div>
         <div className="space-y-6">
           <h2 className="text-2xl font-bold text-ocean-900">{t('accountability.financialTitle')}</h2>
-          <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('accountability.financialText')}</p>
+          <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.financialText')}</p>
           <div className="divide-y divide-sand-200">
             {docs.map((doc, idx) => (
               <div key={idx} className="py-4 flex flex-wrap justify-between items-center gap-2 first:pt-0 last:pb-0">

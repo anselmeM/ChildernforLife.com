@@ -28,13 +28,13 @@ every `/70` overlay.
 | `ocean-800` | `#004a63` | |
 | `ocean-700` | `#005c7a` | primary teal — bands, headings, links |
 | `ocean-600` | `#0e7090` | footer background |
-| `ocean-500` | `#008cb3` | lightest teal — large/decorative only |
+| `ocean-500` | `#008cb3` | lightest teal — large/decorative only; never text or solid buttons |
 | `sun-500` | `#f37021` | **decorative accent only** — borders, tints, icon fills (2.94:1) |
-| `ember-600` | `#b8490a` | orange for text and solid buttons (5.26:1 on white) |
+| `ember-600` | `#b8490a` | orange for text and solid buttons on light surfaces (5.26:1 on white) |
 | `ember-700` | `#9c3d08` | hover state for ember surfaces |
-| `maize-400` | `#ffc72c` | sunny yellow — text on `ocean-700` bands only (4.79:1) |
+| `maize-400` | `#ffc72c` | sunny yellow — CTAs/highlights on dark ocean/photo surfaces; text on `ocean-700` bands (4.79:1) |
 | `maize-500` | `#eebb22` | hover for maize |
-| `leaf-500` | `#8bb43d` | green accent, decorative |
+| `leaf-500` | `#8bb43d` | volunteer identity only — background with `ocean-900` text; never text on light |
 | `sand-50` | `#faf6ef` | page background |
 | `sand-100` | `#f3ece0` | subtle surface / text on dark bands |
 | `sand-200` | `#e6dccb` | borders |
@@ -53,6 +53,23 @@ text. The accent is therefore split:
 - **`ember-600`** — anything a person has to read or click: button
   backgrounds (`bg-ember-600` + white text = 5.26:1), eyebrows, prices,
   numbers. Hover: `ember-700`.
+
+### Colour roles
+
+| Role | Tokens | Where it may appear |
+|---|---|---|
+| Structure & trust | `ocean-700/800/900`, `ocean-600` bands | headings, links, dark bands, `Button variant="ocean"` |
+| Primary action **on light** | `ember-600` (hover `ember-700`) | Donate/Donate Now CTAs in navbar, hero, Donate page and forms; progress bars; selected states |
+| Primary action / highlight **on dark** | `maize-400` (hover `maize-500`) | buttons on `ocean-600/700/900` or photo bands, footer CTA, eyebrows on dark |
+| Volunteer identity | `leaf-500` background + `ocean-900` text | Volunteer CTAs/nav entries only; never text on light, never generic decoration |
+| Semantic status | `success` / `danger` / `warning` | form feedback and checkout notices |
+
+Rules of thumb:
+- **Donate has one colour per surface:** `ember-600` on light, `maize-400`
+  on dark/photo bands. Never maize on white, never `ember-600` on `ocean-700`.
+- **`leaf-500` is volunteer-only.** For a readable green elsewhere use
+  `success-700`; never use leaf as small text on light surfaces.
+- `Button variant="accent"` (maize) is reserved for dark surfaces.
 
 ### Semantic state colours
 

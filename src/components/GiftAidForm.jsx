@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Receipt } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
+import Button from './ui/Button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -67,8 +68,8 @@ export default function GiftAidForm() {
           <Receipt className="w-4 h-4" />
         </span>
         <div>
-          <h3 className="text-[13px] uppercase font-bold text-ocean-700 tracking-wider">{t('giftAid.title')}</h3>
-          <p className="text-stone-600 font-medium text-[12px] leading-relaxed mt-1">
+          <h3 className="text-body-sm uppercase font-bold text-ocean-700 tracking-wider">{t('giftAid.title')}</h3>
+          <p className="text-stone-600 font-medium text-meta leading-relaxed mt-1">
             {t('giftAid.intro')}
           </p>
         </div>
@@ -76,31 +77,27 @@ export default function GiftAidForm() {
 
       <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div>
-          <label htmlFor="gift-name" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('giftAid.fullNameLabel')}</label>
+          <label htmlFor="gift-name" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('giftAid.fullNameLabel')}</label>
           <input id="gift-name" name="fullName" type="text" autoComplete="name" value={form.fullName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="gift-email" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('giftAid.emailLabel')}</label>
+          <label htmlFor="gift-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('giftAid.emailLabel')}</label>
           <input id="gift-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="gift-amount" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
+          <label htmlFor="gift-amount" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('forms.amountOptional')}</label>
           <input id="gift-amount" name="amount" type="text" placeholder={t('forms.amountPlaceholder')} value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <label className="flex items-start gap-2 cursor-pointer">
           <input id="gift-consent" name="consent" type="checkbox" checked={form.consent} onChange={handleChange} disabled={status === 'submitting'} className="mt-0.5" />
-          <span className="text-[12px] text-stone-600 font-medium leading-relaxed">
+          <span className="text-meta text-stone-600 font-medium leading-relaxed">
             {t('giftAid.consentText')}
           </span>
         </label>
 
-        <button
-          type="submit"
-          disabled={status === 'submitting'}
-          className="w-full border border-ocean-700 text-ocean-700 font-extrabold text-xs py-3 rounded-xl hover:bg-ocean-700 hover:text-white transition-colors uppercase tracking-wider disabled:opacity-60"
-        >
+        <Button type="submit" variant="secondary" disabled={status === 'submitting'} className="w-full">
           {status === 'submitting' ? t('forms.submitting') : t('giftAid.submitButton')}
-        </button>
+        </Button>
 
         <p role="status" aria-live="polite" className="text-xs font-bold min-h-4">
           {status === 'success' && (

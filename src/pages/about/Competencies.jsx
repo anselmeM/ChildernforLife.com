@@ -28,7 +28,7 @@ export default function Competencies() {
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-16">
-          <p className="text-stone-600 font-bold text-lg leading-relaxed max-w-3xl">{t('competencies.intro')}</p>
+          <p className="text-stone-600 font-medium text-lg leading-relaxed max-w-3xl">{t('competencies.intro')}</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {goals.map((goal, idx) => (
               <div key={idx} className={`border rounded-3xl p-8 flex items-start space-x-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden bg-white ${goal.num === '05' ? 'lg:col-span-2' : ''}`}>
@@ -42,7 +42,7 @@ export default function Competencies() {
                       </span>
                       <h2 className="text-lg font-bold text-ocean-900">{goal.title}</h2>
                     </div>
-                    <p className="text-stone-600 font-bold text-xs leading-relaxed max-w-xl">{goal.desc}</p>
+                    <p className="text-stone-600 font-medium text-xs leading-relaxed max-w-xl">{goal.desc}</p>
                   </div>
                 </div>
               </div>

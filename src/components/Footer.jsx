@@ -47,8 +47,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-20">
           
           <div>
-            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-white">{t('footer.takeAction')}</h2>
-            <ul className="space-y-4 text-[14.5px] font-bold text-sand-50">
+            <h2 className="font-lora font-bold mb-6 uppercase tracking-wider text-sm text-white">{t('footer.takeAction')}</h2>
+            <ul className="space-y-4 text-body font-medium text-sand-50">
               <li><button onClick={() => navigate('/volunteer')} className="hover:underline hover:text-white transition-all text-left">{t('footer.becomeVolunteer')}</button></li>
               <li><button onClick={() => navigate('/donate')} className="hover:underline hover:text-white transition-all text-left">{t('footer.donate')}</button></li>
               <li><button onClick={() => navigate('/about/careers')} className="hover:underline hover:text-white transition-all text-left">{t('footer.careers')}</button></li>
@@ -56,8 +56,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-white">{t('footer.stayInformed')}</h2>
-            <ul className="space-y-4 text-[14.5px] font-bold text-sand-50">
+            <h2 className="font-lora font-bold mb-6 uppercase tracking-wider text-sm text-white">{t('footer.stayInformed')}</h2>
+            <ul className="space-y-4 text-body font-medium text-sand-50">
               <li><button onClick={() => navigate('/programs/strategic')} className="hover:underline hover:text-white transition-all text-left">{t('footer.strategicPlan')}</button></li>
               <li><button onClick={() => navigate('/impact-stories')} className="hover:underline hover:text-white transition-all text-left">{t('footer.stories')}</button></li>
               <li><button onClick={() => navigate('/news')} className="hover:underline hover:text-white transition-all text-left">{t('footer.news')}</button></li>
@@ -67,13 +67,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-lora font-extrabold mb-6 uppercase tracking-wider text-[13.5px] text-white">{t('footer.connect')}</h2>
-            <ul className="space-y-4 text-[14.5px] font-bold text-sand-50 mb-8">
+            <h2 className="font-lora font-bold mb-6 uppercase tracking-wider text-sm text-white">{t('footer.connect')}</h2>
+            <ul className="space-y-4 text-body font-medium text-sand-50 mb-8">
               <li><button onClick={() => navigate('/contact')} className="hover:underline hover:text-white transition-all">{t('footer.contactUs')}</button></li>
               <li><button onClick={() => navigate('/about/team')} className="hover:underline hover:text-white transition-all text-left">{t('footer.meetLeadership')}</button></li>
               <li><button onClick={() => navigate('/publications')} className="hover:underline hover:text-white transition-all">{t('footer.mediaRoom')}</button></li>
             </ul>
-            <div className="text-[13px] text-sand-100 space-y-2 font-semibold">
+            <div className="text-body-sm text-sand-100 space-y-2 font-semibold">
               <p>9 Dagoni Street, Mbweni JKT</p>
               <p>Kinondoni District,</p>
               <p>Dar es Salaam, Tanzania</p>
@@ -95,7 +95,7 @@ export default function Footer() {
             <div className="flex items-center space-x-4">
               <button 
                 onClick={() => navigate('/donate')}
-                className="bg-maize-400 text-black font-extrabold px-8 py-4 rounded-full flex items-center hover:bg-maize-500 text-[13px] uppercase tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-md"
+                className="bg-maize-400 text-black font-bold px-8 py-4 rounded-full flex items-center hover:bg-maize-500 text-body-sm uppercase tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-md"
               >
                 <Heart className="w-5 h-5 mr-2.5 fill-black stroke-black" /> {t('footer.donateNow')}
               </button>
@@ -118,7 +118,7 @@ export default function Footer() {
         <NewsletterForm />
 
         {/* Bottom copyright section */}
-        <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-[13px] text-sand-100">
+        <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-body-sm text-sand-100">
           <div className="flex items-center space-x-3.5 mb-4 md:mb-0">
              <Leaf className="w-7 h-7 text-white/95" />
              <div>
@@ -131,7 +131,7 @@ export default function Footer() {
             <div className="text-center md:text-right space-y-2 font-bold text-sand-100">
               <p>© 2015-2026 by Children for Life. All rights reserved.</p>
               {/* Privacy/legal pages don't exist yet — plain text until they do */}
-              <p className="font-semibold text-sand-100">
+              <p className="font-medium text-sand-100">
                 <span>{t('footer.privacy')}</span> | <span>{t('footer.legal')}</span>
               </p>
             </div>

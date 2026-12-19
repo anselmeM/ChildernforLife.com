@@ -119,7 +119,7 @@ const Donate = () => {
         lede={t('donate.heroLede')}
         height="compact"
       >
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5 text-[12px] font-semibold text-sand-100">
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5 text-meta font-medium text-sand-100">
           <li className="inline-flex items-center gap-1.5">
             <Lock className="w-4 h-4 text-maize-400" aria-hidden="true" />
             {t('donate.secureCheckout')}
@@ -152,7 +152,7 @@ const Donate = () => {
                 <Heart className="w-4 h-4 fill-sun-500" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold text-ember-600 uppercase tracking-widest">{t('checkout.tributeGift')}</p>
+                <p className="text-eyebrow font-bold text-ember-600 uppercase">{t('checkout.tributeGift')}</p>
                 <p className="font-bold text-ocean-900 text-sm">{t('checkout.inHonorOf')} {tribute.honoree}</p>
                 {tribute.recipientName && <p className="text-stone-600 font-medium text-xs mt-0.5">{t('checkout.notificationCardTo')} {tribute.recipientName}</p>}
               </div>
@@ -166,7 +166,7 @@ const Donate = () => {
               <Heart className="w-4 h-4" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-bold text-ocean-700 uppercase tracking-widest">{t('checkout.directAssistance')}</p>
+              <p className="text-eyebrow font-bold text-ocean-700 uppercase">{t('checkout.directAssistance')}</p>
               <p className="font-bold text-ocean-900 text-sm">{SPONSORSHIP_LABEL_KEYS[designation] ? t(SPONSORSHIP_LABEL_KEYS[designation]) : designation}</p>
             </div>
           </div>
@@ -185,7 +185,7 @@ const Donate = () => {
                 <Heart className="w-4 h-4 fill-sun-500" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold text-ocean-700 uppercase tracking-widest">{t('checkout.supportingCampaign')}</p>
+                <p className="text-eyebrow font-bold text-ocean-700 uppercase">{t('checkout.supportingCampaign')}</p>
                 <p className="font-bold text-ocean-900 text-sm">
                   {t(campaign.nameKey)}
                   {campaign.goal - campaign.raised > 0 ? (
@@ -199,7 +199,7 @@ const Donate = () => {
             <button
               type="button"
               onClick={() => setSearchParams({}, { replace: true })}
-              className="inline-flex items-center gap-1 text-xs font-bold text-stone-600 uppercase tracking-wider hover:text-stone-900 shrink-0"
+              className="inline-flex items-center gap-1 text-eyebrow font-bold text-stone-600 uppercase hover:text-stone-900 shrink-0"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" /> {t('checkout.remove')}
             </button>
@@ -220,7 +220,7 @@ const Donate = () => {
               <p className="text-stone-600 font-medium text-base leading-relaxed max-w-3xl">
                 “Listening First, Acting Next” is CFL’s donation programme that supports children’s homes (orphanages and safe shelters) with what they need most based on their own priorities. We work with each home to agree on a practical support plan and then fund (or procure) essentials that keep children safe, healthy, learning, and thriving.
               </p>
-              <p className="text-stone-600 font-medium text-[13px] leading-relaxed max-w-3xl">
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed max-w-3xl">
                 You can support a home through one-off giving or monthly sponsorship. Monthly giving creates stability and allows homes to plan; one-off gifts help respond to urgent gaps (food stock-outs, repairs, back-to-school needs). Final allocations depend on each home's priorities (nutrition, health, education, protection).
               </p>
             </section>
@@ -230,7 +230,7 @@ const Donate = () => {
                 <h2 id="tier-heading" className="display text-2xl sm:text-3xl text-ocean-900">
                   {t('donate.choosePath')}
                 </h2>
-                <span className="text-xs font-bold text-stone-600 uppercase tracking-widest">{t('donate.selectTier')}</span>
+                <span className="text-eyebrow font-bold text-stone-600 uppercase">{t('donate.selectTier')}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -260,9 +260,9 @@ const Donate = () => {
                         <span className="text-ocean-700 font-bold text-lg">{tier.tzs}</span>
                         <span className="text-stone-600 font-semibold text-xs">({tier.usd})</span>
                       </div>
-                      <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">{tier.focus}</p>
+                      <p className="text-eyebrow font-bold text-ember-600 uppercase">{tier.focus}</p>
                     </div>
-                    <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed border-t border-sand-100 pt-3">
+                    <p className="text-stone-600 font-medium text-body-sm leading-relaxed border-t border-sand-100 pt-3">
                       {tier.desc}
                     </p>
                   </button>
@@ -273,7 +273,7 @@ const Donate = () => {
             {/* What your support funds description */}
             <div className="bg-white border border-sand-200 rounded-feature p-6 sm:p-8 space-y-3 shadow-sm">
               <h3 className="font-lora text-sm uppercase font-bold text-ocean-700 tracking-wider">What your support funds:</h3>
-              <p className="text-stone-600 font-medium text-[13px] leading-relaxed">
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Final allocations depend on each home’s priorities. Donations typically support: nutrition, health & wellbeing, education, protection & dignity (including menstrual health), and home readiness (small repairs, lighting, locks, water access). Costs vary by home size and location. CFL confirms needs through a short assessment and agrees on a budget with the home’s leadership before support is delivered.
               </p>
             </div>
@@ -287,14 +287,14 @@ const Donate = () => {
 
               {/* Frequency selector */}
               <fieldset className="space-y-2">
-                <legend className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('donate.sponsorshipType')}</legend>
+                <legend className="block text-eyebrow font-bold text-stone-600 uppercase mb-1">{t('donate.sponsorshipType')}</legend>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     role="radio"
                     aria-checked={frequency === 'monthly'}
                     onClick={() => setFrequency('monthly')}
-                    className={`py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                    className={`py-3 rounded-xl text-eyebrow font-bold uppercase transition-all ${
                       frequency === 'monthly'
                         ? 'bg-ocean-700 text-white shadow-sm'
                         : 'bg-sand-50 text-stone-600 hover:bg-sand-100'
@@ -307,7 +307,7 @@ const Donate = () => {
                     role="radio"
                     aria-checked={frequency === 'one-off'}
                     onClick={() => setFrequency('one-off')}
-                    className={`py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                    className={`py-3 rounded-xl text-eyebrow font-bold uppercase transition-all ${
                       frequency === 'one-off'
                         ? 'bg-ocean-700 text-white shadow-sm'
                         : 'bg-sand-50 text-stone-600 hover:bg-sand-100'
@@ -327,7 +327,7 @@ const Donate = () => {
 
                 {/* Custom Amount input */}
                 <div>
-                  <label htmlFor={CUSTOM_AMOUNT_ID} className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1.5">{t('donate.customTzs')}</label>
+                  <label htmlFor={CUSTOM_AMOUNT_ID} className="block text-eyebrow font-bold text-stone-600 uppercase mb-1.5">{t('donate.customTzs')}</label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-2.5 text-stone-600 font-bold text-xs" aria-hidden="true">TZS</span>
                     <input
@@ -348,7 +348,7 @@ const Donate = () => {
                     />
                   </div>
                   {customError && (
-                    <p id={CUSTOM_AMOUNT_ERROR_ID} role="alert" className="mt-1.5 text-[12px] font-semibold text-danger-600">
+                    <p id={CUSTOM_AMOUNT_ERROR_ID} role="alert" className="mt-1.5 text-meta font-semibold text-danger-600">
                       {customError}
                     </p>
                   )}
@@ -369,7 +369,7 @@ const Donate = () => {
                       ? 'Enter a valid TZS amount'
                       : `${t('donate.confirmGift')} ${displayAmountText}`}
                 </Button>
-                <p className="flex items-center justify-center gap-1.5 text-[12px] font-semibold text-stone-600">
+                <p className="flex items-center justify-center gap-1.5 text-meta font-medium text-stone-600">
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                   {t('donate.secureCheckout')}
                 </p>
@@ -379,10 +379,10 @@ const Donate = () => {
             {/* Transparency & updates widget */}
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-4">
               <h3 className="font-lora text-sm uppercase font-bold text-ocean-700 tracking-wider border-b border-sand-100 pb-2">Transparency & Updates</h3>
-              <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Every sponsor receives complete transparency regarding their donation's impact:
               </p>
-              <ul className="space-y-2.5 text-[12.5px] font-medium text-stone-600">
+              <ul className="space-y-2.5 text-body-sm font-medium text-stone-600">
                 <li className="flex items-start">
                   <span className="text-ember-600 mr-2" aria-hidden="true">•</span>
                   <span><strong className="font-bold text-ocean-900">Support Summary:</strong> Details what was paid for, when, and why.</span>
@@ -409,8 +409,8 @@ const Donate = () => {
             <GiftAidForm />
             <CryptoGiving />
             <div className="bg-white border border-sand-200 rounded-feature p-6 md:p-8 shadow-sm space-y-4">
-              <h3 className="text-[13px] uppercase font-bold text-ocean-700 tracking-wider">More ways to help</h3>
-              <div className="space-y-4 text-[13px] font-medium text-stone-600">
+              <h3 className="text-body-sm uppercase font-bold text-ocean-700 tracking-wider">More ways to help</h3>
+              <div className="space-y-4 text-body-sm font-medium text-stone-600">
                 <div>
                   <p className="font-bold text-ocean-900 mb-0.5">Partner With Us</p>
                   <p className="leading-relaxed">Collaborate with CFL to deliver specialized community programs or build local alliances.</p>
@@ -428,14 +428,14 @@ const Donate = () => {
         <section className="space-y-6">
           <div className="flex flex-wrap items-center gap-3 px-1">
             <h2 className="display text-2xl sm:text-3xl text-ocean-900">More Ways to Give</h2>
-            <span className="text-xs font-bold text-stone-600 uppercase tracking-widest">Beyond Support a Home</span>
+            <span className="text-eyebrow font-bold text-stone-600 uppercase">Beyond Support a Home</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <img src={childBackpack} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-card" />
               <h3 className="font-bold text-base text-ocean-900">Direct Assistance</h3>
-              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">US$20/month per child · US$600/month per class of 30</p>
-              <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
+              <p className="text-eyebrow font-bold text-ember-600 uppercase">US$20/month per child · US$600/month per class of 30</p>
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Nutritious food, essential education supplies and school fees for a sponsored child, with quarterly progress reports. Class sponsorship supports 30 scholars at once.
               </p>
               <Link to="/donate/monthly" className="inline-block text-xs font-bold uppercase tracking-wider text-ocean-700 hover:underline">Give monthly →</Link>
@@ -443,23 +443,23 @@ const Donate = () => {
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <img src={familyHug} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-card" />
               <h3 className="font-bold text-base text-ocean-900">Indirect Assistance</h3>
-              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">US$500 per household</p>
-              <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
+              <p className="text-eyebrow font-bold text-ember-600 uppercase">US$500 per household</p>
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Conditional and unconditional cash transfers to vulnerable households (three children, mother and father), tied to school attendance, health visits, nutrition and safe hygiene.
               </p>
             </div>
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <img src={suppliesArrival} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-card" />
               <h3 className="font-bold text-base text-ocean-900">Emergency Relief</h3>
-              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">Life-saving aid in crises</p>
-              <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
+              <p className="text-eyebrow font-bold text-ember-600 uppercase">Life-saving aid in crises</p>
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Medical aid, shelter, food and water for children affected by armed conflict, floods, famine, earthquakes and disease outbreaks.
               </p>
             </div>
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <h3 className="font-bold text-base text-ocean-900">Voluntary & Tangible Gifts</h3>
-              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">Any amount · Goods welcome</p>
-              <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
+              <p className="text-eyebrow font-bold text-ember-600 uppercase">Any amount · Goods welcome</p>
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed">
                 Any amount is welcome via the custom gift field above. Computers, school supplies and medical equipment are also welcome.
               </p>
               <Link to="/contact" className="inline-block text-xs font-bold uppercase tracking-wider text-ocean-700 hover:underline">Contact us →</Link>
@@ -467,7 +467,7 @@ const Donate = () => {
           </div>
           <details className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm">
             <summary className="cursor-pointer font-bold text-base text-ocean-700">Emergency relief: what a donation provides</summary>
-            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-[12.5px] font-medium text-stone-600">
+            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-body-sm font-medium text-stone-600">
               {[
                 'Tent, blanket, sleeping mat, tarp and rope for a family of 5 — US$45',
                 'Hygiene kit (wash, wipes, oral care, purification tablets) per person — US$20',

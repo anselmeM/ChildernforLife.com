@@ -30,13 +30,13 @@ export default function ImpactStories() {
                   <img loading="lazy" src={story.img} className="w-full h-52 object-cover" alt={story.title} />
                 </picture>
                 <div className="p-6">
-                  <span className="text-xs font-bold text-ocean-700 uppercase tracking-widest bg-sand-100 px-2.5 py-1 rounded">{story.tag}</span>
+                  <span className="text-eyebrow font-semibold text-ocean-700 uppercase bg-sand-100 px-2.5 py-1 rounded">{story.tag}</span>
                   <h2 className="text-xl font-bold text-ocean-900 mt-4 mb-2 group-hover:text-ocean-700 transition-colors">{story.title}</h2>
-                  <p className="text-stone-600 font-semibold text-xs leading-relaxed">{story.excerpt}</p>
+                  <p className="text-stone-600 font-medium text-xs leading-relaxed">{story.excerpt}</p>
                 </div>
               </div>
               <div className="p-6 pt-0">
-                <span className="text-ocean-700 font-bold text-xs uppercase tracking-wider group-hover:underline">{t('stories.readStory')}</span>
+                <span className="text-eyebrow font-semibold text-ocean-700 uppercase group-hover:underline">{t('stories.readStory')}</span>
               </div>
             </Link>
           ))}

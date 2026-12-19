@@ -66,12 +66,12 @@ export default function News() {
           <div className="bg-white border border-sand-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end">
               <div className="lg:col-span-1">
-                <label htmlFor="news-search" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-2">{t('news.searchLabel')}</label>
+                <label htmlFor="news-search" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('news.searchLabel')}</label>
                 <input id="news-search" type="text" placeholder={t('news.searchPlaceholder')} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full border border-sand-200 rounded-xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-ocean-700 bg-sand-50/50" />
               </div>
               <div className="lg:col-span-2">
                 <fieldset>
-                  <legend className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-2">{t('news.filterLegend')}</legend>
+                  <legend className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('news.filterLegend')}</legend>
                   <div role="group" className="flex flex-wrap gap-2">
                     {newsTags.map(tag => (
                       <button key={tag} onClick={() => setSelectedTag(tag)} className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all border ${selectedTag === tag ? 'bg-ocean-700 border-ocean-700 text-white shadow-sm' : 'bg-white border-sand-200 text-stone-600 hover:border-ocean-700 hover:text-ocean-700'}`}>{tag === 'All' ? t('news.allTag') : tag}</button>
@@ -86,7 +86,7 @@ export default function News() {
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {filteredNews.length === 0 ? (
-          <div className="bg-white border border-sand-200 rounded-3xl p-12 text-center text-stone-600 font-semibold shadow-sm max-w-md mx-auto">{t('news.emptyState')}</div>
+          <div className="bg-white border border-sand-200 rounded-3xl p-12 text-center text-stone-600 font-medium shadow-sm max-w-md mx-auto">{t('news.emptyState')}</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pagedNews.map((news) => (
@@ -138,8 +138,8 @@ export default function News() {
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
           </div>
           <h2 className="text-2xl font-bold text-ocean-900 mb-2">{t('news.shareTitle')}</h2>
-          <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-6">{t('news.shareText')}</p>
-          <a href="mailto:stories@childrenforlife.org" className="bg-ember-600 text-white font-extrabold px-8 py-3 rounded-full hover:bg-ember-700 uppercase text-xs tracking-wider shadow-sm transition-colors inline-block">{t('news.submitStory')}</a>
+          <p className="text-stone-600 font-medium text-xs leading-relaxed mb-6">{t('news.shareText')}</p>
+          <a href="mailto:stories@childrenforlife.org" className="bg-ember-600 text-white font-bold px-8 py-3 rounded-full hover:bg-ember-700 uppercase text-xs tracking-wider shadow-sm transition-colors inline-block">{t('news.submitStory')}</a>
         </div>
       </section>
     </div>

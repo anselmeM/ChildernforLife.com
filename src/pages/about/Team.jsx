@@ -38,8 +38,8 @@ export default function Team() {
                   key={item.roleKey}
                   className={`flex flex-col justify-between rounded-card border-2 p-6 shadow-sm transition-shadow hover:shadow-lift ${item.color}`}
                 >
-                  <h3 className="mb-3 text-[14.5px] font-extrabold uppercase tracking-wider text-ocean-900">{t(item.roleKey)}</h3>
-                  <p className="text-xs font-bold leading-relaxed text-stone-600">{t(item.descKey)}</p>
+                  <h3 className="mb-3 text-body font-bold uppercase tracking-wider text-ocean-900">{t(item.roleKey)}</h3>
+                  <p className="text-xs font-medium leading-relaxed text-stone-600">{t(item.descKey)}</p>
                 </div>
               ))}
             </div>
@@ -64,11 +64,11 @@ export default function Team() {
                 </div>
 
                 <Card tone="none" padding="tight" className="border-white/60 bg-white/65">
-                  <h4 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-ocean-900">{t('team.bioProfile')}</h4>
-                  <p className="text-xs font-bold leading-relaxed text-stone-600">{t(executiveDirector.bioShortKey)}</p>
+                  <h4 className="mb-2 text-meta font-bold uppercase tracking-wider text-ocean-900">{t('team.bioProfile')}</h4>
+                  <p className="text-xs font-medium leading-relaxed text-stone-600">{t(executiveDirector.bioShortKey)}</p>
                 </Card>
 
-                <p className="text-xs font-bold leading-relaxed text-stone-600">{t(executiveDirector.bioLongKey)}</p>
+                <p className="text-xs font-medium leading-relaxed text-stone-600">{t(executiveDirector.bioLongKey)}</p>
               </div>
             </div>
           </div>
@@ -77,10 +77,10 @@ export default function Team() {
             <SectionTitle title={t('team.staffTitle')} />
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <Card>
-                <h3 className="mb-4 text-xs font-extrabold uppercase tracking-wider text-ocean-700">{t('team.seniorManagement')}</h3>
+                <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-ocean-700">{t('team.seniorManagement')}</h3>
                 <ul className="space-y-2.5">
                   {seniorManagement.map((member) => (
-                    <li key={member.roleKey} className="flex items-start text-sm font-bold text-stone-600">
+                    <li key={member.roleKey} className="flex items-start text-sm font-medium text-stone-600">
                       <span className="mr-2 text-ember-600" aria-hidden="true">
                         •
                       </span>
@@ -91,10 +91,10 @@ export default function Team() {
               </Card>
 
               <Card>
-                <h3 className="mb-4 text-xs font-extrabold uppercase tracking-wider text-ocean-700">{t('team.officeStaff')}</h3>
+                <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-ocean-700">{t('team.officeStaff')}</h3>
                 <ul className="space-y-2.5">
                   {officeStaff.map((member) => (
-                    <li key={member.roleKey} className="flex items-start text-sm font-bold text-stone-600">
+                    <li key={member.roleKey} className="flex items-start text-sm font-medium text-stone-600">
                       <span className="mr-2 text-ember-600" aria-hidden="true">
                         •
                       </span>

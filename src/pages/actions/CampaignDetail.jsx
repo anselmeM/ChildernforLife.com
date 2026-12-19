@@ -18,7 +18,7 @@ export default function CampaignDetail() {
         <PageSEO title={t('campaignDetail.notFoundTitle')} description={t('campaignDetail.notFoundDescription')} path={`/campaigns/${slug || ''}`} />
         <div className="text-center max-w-md">
           <h1 className="text-2xl font-bold text-ocean-900 mb-4">{t('campaignDetail.notFoundTitle')}</h1>
-          <p className="text-stone-600 font-semibold text-sm mb-8">{t('campaignDetail.notFoundMessage')}</p>
+          <p className="text-stone-600 font-medium text-sm mb-8">{t('campaignDetail.notFoundMessage')}</p>
           <button onClick={() => navigate('/campaigns')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
             {t('campaignDetail.backToCampaigns')}
           </button>
@@ -55,11 +55,11 @@ export default function CampaignDetail() {
           <ProgressBar raised={campaign.raised} goal={campaign.goal} />
           <Link
             to={`/donate?campaign=${campaign.slug}`}
-            className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ember-600 text-white font-extrabold text-sm px-8 py-4 rounded-xl hover:bg-ember-700 transition-colors shadow-sm uppercase tracking-wider"
+            className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ember-600 text-white font-bold text-sm px-8 py-4 rounded-xl hover:bg-ember-700 transition-colors shadow-sm uppercase tracking-wider"
           >
             <Heart className="w-4 h-4 fill-white" /> {t('campaignDetail.donateButton')}
           </Link>
-          <p className="mt-3 text-xs text-stone-600 font-semibold">
+          <p className="mt-3 text-xs text-stone-600 font-medium">
             {t('campaignDetail.donateNote')}
           </p>
         </div>

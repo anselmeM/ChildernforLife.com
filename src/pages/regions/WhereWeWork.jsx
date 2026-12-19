@@ -26,18 +26,18 @@ export default function WhereWeWork() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white rounded-2xl p-6 border border-sand-100 shadow-sm">
                 <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.eastAfrica')}</h3>
-                <p className="text-stone-600 font-bold text-xs leading-relaxed">{t('where.eastCountries')}</p>
-                <p className="text-stone-600 font-semibold text-xs mt-2">{t('where.eastFocus')}</p>
+                <p className="text-stone-600 font-medium text-xs leading-relaxed">{t('where.eastCountries')}</p>
+                <p className="text-stone-600 font-medium text-xs mt-2">{t('where.eastFocus')}</p>
               </div>
               <div className="bg-white rounded-2xl p-6 border border-sand-100 shadow-sm">
                 <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.westAfrica')}</h3>
-                <p className="text-stone-600 font-bold text-xs leading-relaxed">{t('where.westCountries')}</p>
-                <p className="text-stone-600 font-semibold text-xs mt-2">{t('where.westFocus')}</p>
+                <p className="text-stone-600 font-medium text-xs leading-relaxed">{t('where.westCountries')}</p>
+                <p className="text-stone-600 font-medium text-xs mt-2">{t('where.westFocus')}</p>
               </div>
               <div className="bg-white rounded-2xl p-6 border border-sand-100 shadow-sm">
                 <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.centralAfrica')}</h3>
-                <p className="text-stone-600 font-bold text-xs leading-relaxed">{t('where.centralCountries')}</p>
-                <p className="text-stone-600 font-semibold text-xs mt-2">{t('where.centralFocus')}</p>
+                <p className="text-stone-600 font-medium text-xs leading-relaxed">{t('where.centralCountries')}</p>
+                <p className="text-stone-600 font-medium text-xs mt-2">{t('where.centralFocus')}</p>
               </div>
             </div>
           </div>

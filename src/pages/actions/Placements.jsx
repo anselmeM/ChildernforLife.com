@@ -38,7 +38,7 @@ export default function Placements() {
                     <span className="bg-sand-100 text-ocean-700 text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wider">{p.dur}</span>
                   </div>
                   <p className="text-ocean-700 font-bold text-sm mb-4">{p.loc}</p>
-                  <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{p.desc}</p>
+                  <p className="text-stone-600 font-medium text-sm leading-relaxed mb-6">{p.desc}</p>
                 </div>
                 <button onClick={() => navigate('/volunteer')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider w-max">{t('placements.applyButton')}</button>
               </div>

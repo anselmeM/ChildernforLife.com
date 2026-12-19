@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { OPENINGS, POSITION_OPTIONS } from '../data/openings';
 import { useI18n } from '../i18n/useI18n';
+import Button from './ui/Button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -69,36 +70,32 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
       <h3 className="text-xl font-bold text-ocean-900">{t('career.title')}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="career-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
+          <label htmlFor="career-firstname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
           <input id="career-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="career-lastname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
+          <label htmlFor="career-lastname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
           <input id="career-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="career-email" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
+        <label htmlFor="career-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
         <input id="career-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="career-position" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('career.positionLabel')}</label>
+        <label htmlFor="career-position" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('career.positionLabel')}</label>
         <select id="career-position" name="position" value={form.position} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
           {positionOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="career-note" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('career.coverNote')}</label>
+        <label htmlFor="career-note" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('career.coverNote')}</label>
         <textarea id="career-note" name="note" rows={4} value={form.note} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="w-full bg-ocean-700 hover:bg-ocean-800 text-white font-extrabold py-4 rounded-xl uppercase text-sm tracking-wider shadow-sm transition-colors disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" size="lg" disabled={status === 'submitting'} className="w-full">
         {status === 'submitting' ? t('forms.submitting') : t('forms.submitApplication')}
-      </button>
+      </Button>
 
       <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
         {status === 'success' && (

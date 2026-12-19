@@ -30,7 +30,7 @@ export default function Fundraise() {
             ].map((f, i) => (
               <div key={i} className="border border-sand-200 bg-sand-50 rounded-2xl p-8 hover:shadow-md transition-shadow">
                 <h2 className="text-lg font-bold text-ocean-900 mb-3">{f.title}</h2>
-                <p className="text-stone-600 font-bold text-xs leading-relaxed mb-6">{f.desc}</p>
+                <p className="text-stone-600 font-medium text-xs leading-relaxed mb-6">{f.desc}</p>
                 <button onClick={() => navigate('/contact')} className="text-ocean-700 font-bold text-xs uppercase hover:underline">{t('fundraise.start')}</button>
               </div>
             ))}
