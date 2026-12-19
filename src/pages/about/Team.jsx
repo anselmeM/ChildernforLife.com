@@ -52,7 +52,7 @@ export default function Team() {
                 <div className="h-40 w-40 overflow-hidden rounded-full border-4 border-white bg-ocean-700 shadow-lg">
                   <img src={executiveDirector.photo} alt={executiveDirector.name} className="h-full w-full object-cover" />
                 </div>
-                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white bg-ocean-700 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-maize-400">
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white bg-ocean-700 px-3 py-1 text-xs font-bold uppercase tracking-widest text-maize-400">
                   {t(executiveDirector.yearsExpKey)}
                 </span>
               </div>
@@ -64,7 +64,7 @@ export default function Team() {
                 </div>
 
                 <Card tone="none" padding="tight" className="border-white/60 bg-white/65">
-                  <h4 className="mb-2 text-[12px] font-black uppercase tracking-wider text-ocean-900">{t('team.bioProfile')}</h4>
+                  <h4 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-ocean-900">{t('team.bioProfile')}</h4>
                   <p className="text-xs font-bold leading-relaxed text-stone-600">{t(executiveDirector.bioShortKey)}</p>
                 </Card>
 

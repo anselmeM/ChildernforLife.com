@@ -10,7 +10,7 @@ export default function Eyebrow({ children, onDark = false, className = '' }) {
 
   return (
     <span
-      className={`block text-[11px] font-black uppercase tracking-[0.2em] ${
+      className={`block text-eyebrow font-bold uppercase ${
         onDark ? 'text-maize-400' : 'text-ember-600'
       } ${className}`}
     >

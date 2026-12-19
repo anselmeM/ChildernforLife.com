@@ -35,7 +35,7 @@ export default function CryptoGiving() {
       {hasAddress ? (
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-3">
-            <span className="font-mono text-[11px] text-stone-600 break-all select-all">{cryptoGiving.address}</span>
+            <span className="font-mono text-xs text-stone-600 break-all select-all">{cryptoGiving.address}</span>
             <button
               type="button"
               onClick={copyAddress}

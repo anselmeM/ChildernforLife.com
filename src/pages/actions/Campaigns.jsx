@@ -37,7 +37,7 @@ export default function Campaigns() {
                   </picture>
                 </Link>
                 <div className="p-6">
-                  <h2 className="text-lg font-black text-ocean-900 mb-1">
+                  <h2 className="text-lg font-bold text-ocean-900 mb-1">
                     <Link to={`/campaigns/${campaign.slug}`} className="hover:text-ocean-700 transition-colors">{t(campaign.nameKey)}</Link>
                   </h2>
                   <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-5">{t(campaign.taglineKey)}</p>

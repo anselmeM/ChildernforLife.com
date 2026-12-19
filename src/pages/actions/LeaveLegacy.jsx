@@ -23,11 +23,11 @@ export default function LeaveLegacy() {
         <div className="max-w-3xl mx-auto space-y-8">
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('legacy.intro')}</p>
           <div className="border border-sand-200 bg-sand-50 p-8 rounded-3xl">
-            <h2 className="text-xl font-black text-ocean-900 mb-4">{t('legacy.whyTitle')}</h2>
+            <h2 className="text-xl font-bold text-ocean-900 mb-4">{t('legacy.whyTitle')}</h2>
             <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed mb-4">{t('legacy.whyP1')}</p>
             <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('legacy.whyP2')}</p>
             <div className="pt-6">
-              <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-wider inline-block">{t('legacy.contactTeam')}</button>
+              <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider inline-block">{t('legacy.contactTeam')}</button>
             </div>
           </div>
         </div>

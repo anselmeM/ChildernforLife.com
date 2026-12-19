@@ -407,7 +407,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto scroll-animate">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-ember-600">{t('home.gallery')}</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-ember-600">{t('home.gallery')}</span>
               <h2 className="display text-2xl sm:text-3xl lg:text-[40px] text-ocean-700">{t('home.fromTheField')}</h2>
             </div>
             <Button to="/impact-stories" variant="quiet" size="sm" className="min-h-11">
@@ -468,16 +468,16 @@ export default function Home() {
             <form className="space-y-6" onSubmit={handleSubscribe}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="newsletter-firstname" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.firstNameRequired')}</label>
+                  <label htmlFor="newsletter-firstname" className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.firstNameRequired')}</label>
                   <input id="newsletter-firstname" type="text" required value={formFirstName} onChange={(e) => setFormFirstName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
                 </div>
                 <div>
-                  <label htmlFor="newsletter-lastname" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.lastNameRequired')}</label>
+                  <label htmlFor="newsletter-lastname" className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.lastNameRequired')}</label>
                   <input id="newsletter-lastname" type="text" required value={formLastName} onChange={(e) => setFormLastName(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
                 </div>
               </div>
               <div className="pt-2">
-                <label htmlFor="newsletter-email" className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
+                <label htmlFor="newsletter-email" className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">{t('home.emailRequired')}</label>
                 <input id="newsletter-email" type="email" required value={formEmail} onChange={(e) => setFormEmail(e.target.value)} className="w-full border-b border-sand-200 py-2.5 focus:outline-none focus:border-ocean-700 bg-transparent text-ocean-900 font-semibold" />
               </div>
               {formStatus === 'sent' && <p role="status" className="text-success-700 font-bold text-sm">{t('home.subscribed')}</p>}

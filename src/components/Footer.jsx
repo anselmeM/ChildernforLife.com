@@ -105,7 +105,7 @@ export default function Footer() {
             </div>
             
             <div className="flex items-center space-x-3 mt-2">
-               <div className="px-4 py-2 bg-white/10 rounded-lg border border-white/20 flex items-center space-x-2 text-[11px] uppercase font-black tracking-widest text-sand-50 shadow-sm">
+               <div className="px-4 py-2 bg-white/10 rounded-lg border border-white/20 flex items-center space-x-2 text-xs uppercase font-bold tracking-widest text-sand-50 shadow-sm">
                   <ShieldCheck className="w-5 h-5 text-white" />
                   <span>{t('footer.accredited')}</span>
                </div>

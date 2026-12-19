@@ -14,7 +14,7 @@ export default function NotFound() {
         <div className="w-20 h-20 bg-ocean-700/10 rounded-full flex items-center justify-center mx-auto">
           <Search size={32} className="text-ocean-700" />
         </div>
-        <h1 className="text-5xl font-black text-ocean-900">404</h1>
+        <h1 className="text-5xl font-bold text-ocean-900">404</h1>
         <h2 className="text-xl font-bold text-stone-600">{t('notFound.heading')}</h2>
         <p className="text-stone-600 font-semibold leading-relaxed">
           {t('notFound.message')}

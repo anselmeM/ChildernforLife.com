@@ -29,7 +29,7 @@ export default function StrategicPlan() {
           <div className="space-y-6">
             {pillars.map((p, i) => (
               <div key={i} className="border-b border-sand-200 pb-6">
-                <h2 className="text-xl font-black text-ocean-900 mb-2">{p.title}</h2>
+                <h2 className="text-xl font-bold text-ocean-900 mb-2">{p.title}</h2>
                 <p className="text-stone-600 font-semibold text-[14.5px] leading-relaxed">{p.desc}</p>
               </div>
             ))}

@@ -27,7 +27,7 @@ export default function ClimateAction() {
               <img loading="lazy" src={volunteerDelivery} alt={t('programs.climate.imageAlt')} className="rounded-2xl shadow-md w-full h-auto" />
             </div>
             <div className="space-y-6">
-              <h2 className="text-2xl font-black text-ocean-900">{t('programs.climate.h2')}</h2>
+              <h2 className="text-2xl font-bold text-ocean-900">{t('programs.climate.h2')}</h2>
               <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('programs.climate.p1')}</p>
               <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('programs.climate.p2')}</p>
             </div>

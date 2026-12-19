@@ -79,15 +79,33 @@ same way (values match Tailwind's green/red/yellow exactly):
 ## Type
 
 Serif is the voice; sans is the interface (deliberately inverted from the
-usual pairing — at the 11–14px sizes this layout uses, serif body copy is
-hard to read).
+usual pairing — serif body copy is hard to read at UI sizes).
 
+**Families**
 - **Lora** (`font-display` / `font-lora`, and the `h1/h2/h3` default):
-  headings, pull quotes. Loaded 400–700, so `font-black` on a heading
-  clamps to 700 — it doesn't faux-bold.
+  headings, pull quotes. Loaded 400–700; use `.display` (600) or `font-bold`
+  (700). `font-black` is banned by the guardrail, so headings never faux-bold
+  or shout.
 - **Cause** (body/UI default): everything else.
 - `.display` utility (`src/index.css`): Lora 600, 1.05 leading, −0.02em
   tracking. Use it for page/section headings instead of re-stating sizes.
+
+**Scale** (`tailwind.config.js` `fontSize` tokens — no text below 12px)
+- `text-eyebrow` — 12px / 1rem line-height / 0.14em tracking; uppercase labels.
+- `text-meta` — 12px / 1.125rem; metadata, helper text, captions.
+- `text-body-sm` — 13px / 1.5; dense card descriptions and fine print.
+- `text-body` — 15px / 1.6; standard reading copy.
+- `text-lede` — 17px / 1.65; intro paragraphs under headings.
+- Larger headings keep responsive sizes (or `.display` + `clamp()` for heroes).
+
+**Weights**
+- Body / long-form copy: `font-medium` (500) — don't bold paragraphs by default.
+- Labels, nav, buttons: `font-semibold` (600) or `font-bold` (700).
+- Headings: Lora 600 (`.display`) or 700 (`font-bold`).
+- 800–900 is reserved for hero display / giant stat numerals via `.display`
+  or explicit display styles; `font-black` is forbidden everywhere in `src/`.
+- **Uppercase** is for buttons, eyebrows, and short tags only — normal-case
+  longer labels, sentences, and nav descriptions.
 
 ## Shape & elevation
 
@@ -104,16 +122,17 @@ hard to read).
 Prefer these over re-stating utility strings. If a page needs a variant that
 doesn't exist, extend the primitive — don't fork the markup.
 
-- **`Button`** — `primary` (ember), `accent` (maize), `secondary` (outline
-  ocean), `ocean` (solid ocean-700, the teal action fill), `quiet` (text),
-  `onDark` (glass); sizes `sm/md/lg`. Renders a
-  `Link` with `to`, an `<a>` with `href`, else a `<button>`; other props
-  forward.
+- **`Button`** — `primary` (ember), `accent` (maize, **dark surfaces only**),
+  `secondary` (outline ocean), `ocean` (solid ocean-700, the teal action
+  fill), `quiet` (text), `onDark` (glass); sizes `sm/md/lg` (minimum 12px,
+  weight 700). Renders a `Link` with `to`, an `<a>` with `href`, else a
+  `<button>`; other props forward.
 - **`Section`** — vertical band: `tone` (`shell`/`sand`/`mist`/`ocean`),
   `width` (`content`/`wide`/`narrow`), `spacing` (`default`/`tight`).
 - **`SectionTitle`** — eyebrow + heading + lede as one unit, `align` and
   `onDark` options.
-- **`Eyebrow`** — the small uppercase label. Ember on light, maize on dark.
+- **`Eyebrow`** — the small uppercase label (12px / 700 / 0.14em). Ember on
+  light, maize on dark.
 - **`Card`** — 16px radius, sand border, `shadow-sm`; tones `shell`/`sand`/
   `ocean`/`none`.
 - **`PageHero`** — the inner-page photo header.
@@ -141,6 +160,11 @@ with CTAs, not a page header.
 4. **`bg-fixed`** — the parallax attachment was removed site-wide (it
    repainted the photo every scroll frame and iOS ignores it). `PageHero`
    is the way to get a photo header.
+5. **`font-black`** — weight 900 flattens hierarchy; use `font-bold` (700),
+   `font-semibold` (600), or `.display` (Lora 600). See the weight rules above.
+6. **Arbitrary text below 12px** (e.g. `text-[9px]`, `text-[11px]`) — use
+   the semantic scale (`text-xs` / `text-meta` / `text-eyebrow`). 12px is the
+   legibility floor for labels and meta.
 
 ### Allowlisted exceptions
 

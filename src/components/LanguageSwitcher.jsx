@@ -14,7 +14,7 @@ export default function LanguageSwitcher({ className = '' }) {
             type="button"
             onClick={() => setLanguage(lang.code)}
             aria-pressed={active}
-            className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-colors ${
+            className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
               active ? 'bg-ocean-700 text-white' : 'text-stone-600 hover:text-ocean-700'
             }`}
           >

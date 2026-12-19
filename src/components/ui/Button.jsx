@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 // therefore never appears here. `ocean` (ocean-700 + white, 7.47:1) is the
 // teal action fill — ocean-500 + white was below AA at button text sizes.
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-extrabold uppercase tracking-wider transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60';
+  'inline-flex items-center justify-center gap-2 rounded-xl font-bold uppercase tracking-wider transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60';
 
 const VARIANTS = {
   primary: 'bg-ember-600 text-white shadow-sm hover:bg-ember-700',
@@ -18,7 +18,7 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: 'px-4 py-2.5 text-[11px]',
+  sm: 'px-4 py-2.5 text-xs',
   md: 'px-6 py-3.5 text-xs',
   lg: 'px-8 py-4 text-sm',
 };

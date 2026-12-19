@@ -152,7 +152,7 @@ const Donate = () => {
                 <Heart className="w-4 h-4 fill-sun-500" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold text-ember-600 uppercase tracking-widest">{t('checkout.tributeGift')}</p>
+                <p className="text-xs font-bold text-ember-600 uppercase tracking-widest">{t('checkout.tributeGift')}</p>
                 <p className="font-bold text-ocean-900 text-sm">{t('checkout.inHonorOf')} {tribute.honoree}</p>
                 {tribute.recipientName && <p className="text-stone-600 font-medium text-xs mt-0.5">{t('checkout.notificationCardTo')} {tribute.recipientName}</p>}
               </div>
@@ -166,7 +166,7 @@ const Donate = () => {
               <Heart className="w-4 h-4" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-[11px] font-bold text-ocean-700 uppercase tracking-widest">{t('checkout.directAssistance')}</p>
+              <p className="text-xs font-bold text-ocean-700 uppercase tracking-widest">{t('checkout.directAssistance')}</p>
               <p className="font-bold text-ocean-900 text-sm">{SPONSORSHIP_LABEL_KEYS[designation] ? t(SPONSORSHIP_LABEL_KEYS[designation]) : designation}</p>
             </div>
           </div>
@@ -185,7 +185,7 @@ const Donate = () => {
                 <Heart className="w-4 h-4 fill-sun-500" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold text-ocean-700 uppercase tracking-widest">{t('checkout.supportingCampaign')}</p>
+                <p className="text-xs font-bold text-ocean-700 uppercase tracking-widest">{t('checkout.supportingCampaign')}</p>
                 <p className="font-bold text-ocean-900 text-sm">
                   {t(campaign.nameKey)}
                   {campaign.goal - campaign.raised > 0 ? (
@@ -199,7 +199,7 @@ const Donate = () => {
             <button
               type="button"
               onClick={() => setSearchParams({}, { replace: true })}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-stone-600 uppercase tracking-wider hover:text-stone-900 shrink-0"
+              className="inline-flex items-center gap-1 text-xs font-bold text-stone-600 uppercase tracking-wider hover:text-stone-900 shrink-0"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" /> {t('checkout.remove')}
             </button>
@@ -230,7 +230,7 @@ const Donate = () => {
                 <h2 id="tier-heading" className="display text-2xl sm:text-3xl text-ocean-900">
                   {t('donate.choosePath')}
                 </h2>
-                <span className="text-[11px] font-bold text-stone-600 uppercase tracking-widest">{t('donate.selectTier')}</span>
+                <span className="text-xs font-bold text-stone-600 uppercase tracking-widest">{t('donate.selectTier')}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -253,14 +253,14 @@ const Donate = () => {
                       <div className="flex justify-between items-start gap-2">
                         <h3 className="font-lora font-bold text-ocean-900 text-base">{tier.name}</h3>
                         {isTierSelected(tier.id) && (
-                          <span aria-hidden="true" className="w-5 h-5 rounded-full bg-ember-600 flex items-center justify-center text-white text-[11px] font-bold shrink-0">✓</span>
+                          <span aria-hidden="true" className="w-5 h-5 rounded-full bg-ember-600 flex items-center justify-center text-white text-xs font-bold shrink-0">✓</span>
                         )}
                       </div>
                       <div className="flex flex-wrap items-baseline gap-x-1.5">
-                        <span className="text-ocean-700 font-black text-lg">{tier.tzs}</span>
-                        <span className="text-stone-600 font-semibold text-[11px]">({tier.usd})</span>
+                        <span className="text-ocean-700 font-bold text-lg">{tier.tzs}</span>
+                        <span className="text-stone-600 font-semibold text-xs">({tier.usd})</span>
                       </div>
-                      <p className="text-ember-600 font-bold text-[11px] uppercase tracking-wider">{tier.focus}</p>
+                      <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">{tier.focus}</p>
                     </div>
                     <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed border-t border-sand-100 pt-3">
                       {tier.desc}
@@ -287,14 +287,14 @@ const Donate = () => {
 
               {/* Frequency selector */}
               <fieldset className="space-y-2">
-                <legend className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('donate.sponsorshipType')}</legend>
+                <legend className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('donate.sponsorshipType')}</legend>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     role="radio"
                     aria-checked={frequency === 'monthly'}
                     onClick={() => setFrequency('monthly')}
-                    className={`py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                    className={`py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
                       frequency === 'monthly'
                         ? 'bg-ocean-700 text-white shadow-sm'
                         : 'bg-sand-50 text-stone-600 hover:bg-sand-100'
@@ -307,7 +307,7 @@ const Donate = () => {
                     role="radio"
                     aria-checked={frequency === 'one-off'}
                     onClick={() => setFrequency('one-off')}
-                    className={`py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                    className={`py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
                       frequency === 'one-off'
                         ? 'bg-ocean-700 text-white shadow-sm'
                         : 'bg-sand-50 text-stone-600 hover:bg-sand-100'
@@ -322,12 +322,12 @@ const Donate = () => {
               <div className="space-y-3.5 bg-sand-50 rounded-card p-4 border border-sand-200">
                 <div className="flex justify-between items-center gap-3 text-xs font-bold">
                   <span className="text-stone-600">{t('donate.totalGift')}</span>
-                  <span className="text-ocean-700 font-black text-sm text-right">{displayAmountText}</span>
+                  <span className="text-ocean-700 font-bold text-sm text-right">{displayAmountText}</span>
                 </div>
 
                 {/* Custom Amount input */}
                 <div>
-                  <label htmlFor={CUSTOM_AMOUNT_ID} className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1.5">{t('donate.customTzs')}</label>
+                  <label htmlFor={CUSTOM_AMOUNT_ID} className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1.5">{t('donate.customTzs')}</label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-2.5 text-stone-600 font-bold text-xs" aria-hidden="true">TZS</span>
                     <input
@@ -428,22 +428,22 @@ const Donate = () => {
         <section className="space-y-6">
           <div className="flex flex-wrap items-center gap-3 px-1">
             <h2 className="display text-2xl sm:text-3xl text-ocean-900">More Ways to Give</h2>
-            <span className="text-[11px] font-bold text-stone-600 uppercase tracking-widest">Beyond Support a Home</span>
+            <span className="text-xs font-bold text-stone-600 uppercase tracking-widest">Beyond Support a Home</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <img src={childBackpack} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-card" />
               <h3 className="font-bold text-base text-ocean-900">Direct Assistance</h3>
-              <p className="text-ember-600 font-bold text-[11px] uppercase tracking-wider">US$20/month per child · US$600/month per class of 30</p>
+              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">US$20/month per child · US$600/month per class of 30</p>
               <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
                 Nutritious food, essential education supplies and school fees for a sponsored child, with quarterly progress reports. Class sponsorship supports 30 scholars at once.
               </p>
-              <Link to="/donate/monthly" className="inline-block text-[11px] font-bold uppercase tracking-wider text-ocean-700 hover:underline">Give monthly →</Link>
+              <Link to="/donate/monthly" className="inline-block text-xs font-bold uppercase tracking-wider text-ocean-700 hover:underline">Give monthly →</Link>
             </div>
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <img src={familyHug} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-card" />
               <h3 className="font-bold text-base text-ocean-900">Indirect Assistance</h3>
-              <p className="text-ember-600 font-bold text-[11px] uppercase tracking-wider">US$500 per household</p>
+              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">US$500 per household</p>
               <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
                 Conditional and unconditional cash transfers to vulnerable households (three children, mother and father), tied to school attendance, health visits, nutrition and safe hygiene.
               </p>
@@ -451,18 +451,18 @@ const Donate = () => {
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <img src={suppliesArrival} alt="" loading="lazy" decoding="async" className="w-full h-32 object-cover rounded-card" />
               <h3 className="font-bold text-base text-ocean-900">Emergency Relief</h3>
-              <p className="text-ember-600 font-bold text-[11px] uppercase tracking-wider">Life-saving aid in crises</p>
+              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">Life-saving aid in crises</p>
               <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
                 Medical aid, shelter, food and water for children affected by armed conflict, floods, famine, earthquakes and disease outbreaks.
               </p>
             </div>
             <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-3">
               <h3 className="font-bold text-base text-ocean-900">Voluntary & Tangible Gifts</h3>
-              <p className="text-ember-600 font-bold text-[11px] uppercase tracking-wider">Any amount · Goods welcome</p>
+              <p className="text-ember-600 font-bold text-xs uppercase tracking-wider">Any amount · Goods welcome</p>
               <p className="text-stone-600 font-medium text-[12.5px] leading-relaxed">
                 Any amount is welcome via the custom gift field above. Computers, school supplies and medical equipment are also welcome.
               </p>
-              <Link to="/contact" className="inline-block text-[11px] font-bold uppercase tracking-wider text-ocean-700 hover:underline">Contact us →</Link>
+              <Link to="/contact" className="inline-block text-xs font-bold uppercase tracking-wider text-ocean-700 hover:underline">Contact us →</Link>
             </div>
           </div>
           <details className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm">

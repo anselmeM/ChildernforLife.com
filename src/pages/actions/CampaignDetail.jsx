@@ -17,7 +17,7 @@ export default function CampaignDetail() {
       <div className="min-h-[70vh] bg-white flex items-center justify-center px-4">
         <PageSEO title={t('campaignDetail.notFoundTitle')} description={t('campaignDetail.notFoundDescription')} path={`/campaigns/${slug || ''}`} />
         <div className="text-center max-w-md">
-          <h1 className="text-2xl font-black text-ocean-900 mb-4">{t('campaignDetail.notFoundTitle')}</h1>
+          <h1 className="text-2xl font-bold text-ocean-900 mb-4">{t('campaignDetail.notFoundTitle')}</h1>
           <p className="text-stone-600 font-semibold text-sm mb-8">{t('campaignDetail.notFoundMessage')}</p>
           <button onClick={() => navigate('/campaigns')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
             {t('campaignDetail.backToCampaigns')}
@@ -59,7 +59,7 @@ export default function CampaignDetail() {
           >
             <Heart className="w-4 h-4 fill-white" /> {t('campaignDetail.donateButton')}
           </Link>
-          <p className="mt-3 text-[11px] text-stone-600 font-semibold">
+          <p className="mt-3 text-xs text-stone-600 font-semibold">
             {t('campaignDetail.donateNote')}
           </p>
         </div>

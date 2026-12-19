@@ -30,7 +30,7 @@ export default function Board() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {members.map((b) => (
               <div key={b.name} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 shadow-sm">
-                <h2 className="font-lora font-black text-ocean-900 text-lg mb-1">{b.name}</h2>
+                <h2 className="font-lora font-bold text-ocean-900 text-lg mb-1">{b.name}</h2>
                 <p className="text-ocean-700 font-bold text-xs uppercase mb-3">{b.role}</p>
                 <p className="text-stone-600 font-semibold text-xs leading-relaxed">{b.desc}</p>
               </div>

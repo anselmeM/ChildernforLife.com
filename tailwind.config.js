@@ -16,6 +16,15 @@ export default {
         cause: ['Cause', 'sans-serif'],
         lora: ['Lora', 'serif'],
       },
+      // Semantic type scale. Arbitrary text below 12px is banned by
+      // scripts/check-design-tokens.mjs — use these steps instead.
+      fontSize: {
+        eyebrow: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.14em' }],
+        meta: ['0.75rem', { lineHeight: '1.125rem' }],
+        'body-sm': ['0.8125rem', { lineHeight: '1.5' }],
+        body: ['0.9375rem', { lineHeight: '1.6' }],
+        lede: ['1.0625rem', { lineHeight: '1.65' }],
+      },
       // Design tokens live in src/index.css as RGB channels; `<alpha-value>`
       // keeps opacity modifiers (`bg-ocean-700/10`) working.
       colors: {

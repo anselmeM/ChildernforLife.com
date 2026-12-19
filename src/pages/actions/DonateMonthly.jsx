@@ -23,7 +23,7 @@ export default function DonateMonthly() {
         <div className="max-w-2xl mx-auto text-center space-y-8">
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('monthly.intro')}</p>
           <div className="text-left space-y-3">
-            <h2 className="text-[11px] font-black text-ocean-700 uppercase tracking-widest text-center">{t('monthly.sponsorshipHeading')}</h2>
+            <h2 className="text-xs font-bold text-ocean-700 uppercase tracking-widest text-center">{t('monthly.sponsorshipHeading')}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { amt: 20, designation: 'child-sponsorship', title: t('monthly.childTitle'), text: t('monthly.childDesc') },
@@ -36,8 +36,8 @@ export default function DonateMonthly() {
                   className="text-left border-2 border-ocean-700/20 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all"
                 >
                   <div>
-                    <div className="text-2xl font-black text-ocean-700 mb-1">${s.amt}<span className="text-xs font-bold text-stone-600">{t('monthly.perMonth')}</span></div>
-                    <div className="font-black text-sm text-ocean-900 mb-1">{s.title}</div>
+                    <div className="text-2xl font-bold text-ocean-700 mb-1">${s.amt}<span className="text-xs font-bold text-stone-600">{t('monthly.perMonth')}</span></div>
+                    <div className="font-bold text-sm text-ocean-900 mb-1">{s.title}</div>
                   </div>
                   <div className="text-stone-600 font-bold text-xs leading-relaxed">{s.text}</div>
                 </button>
@@ -51,7 +51,7 @@ export default function DonateMonthly() {
               { amt: 75, text: t('monthly.water') }
             ].map((m, i) => (
               <div key={i} className="border-2 border-sand-200 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all cursor-pointer" onClick={() => navigate('/donate', { state: { amountUsd: m.amt, frequency: 'monthly' } })}>
-                <div className="text-2xl font-black text-ocean-700 mb-2">${m.amt}</div>
+                <div className="text-2xl font-bold text-ocean-700 mb-2">${m.amt}</div>
                 <div className="text-stone-600 font-bold text-xs leading-relaxed">{m.text}</div>
               </div>
             ))}

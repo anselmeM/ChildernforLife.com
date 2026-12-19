@@ -30,7 +30,7 @@ export default function Careers() {
         <div className="space-y-12">
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('careers.intro')}</p>
           <div className="bg-sand-50 border border-sand-200 rounded-3xl p-8 space-y-6">
-            <h2 className="text-xl font-black text-ocean-900 mb-2">{t('careers.openingsHeading')}</h2>
+            <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('careers.openingsHeading')}</h2>
             <div className="divide-y divide-sand-200">
               {OPENINGS.map((job) => (
                 <div key={job.title} className="py-4 flex flex-wrap justify-between items-center gap-2 first:pt-0 last:pb-0">
@@ -42,7 +42,7 @@ export default function Careers() {
                   </div>
                   <button
                     onClick={() => applyFor(job.title)}
-                    className="bg-ocean-700 hover:bg-ocean-800 text-white px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-colors"
+                    className="bg-ocean-700 hover:bg-ocean-800 text-white px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
                   >
                     {t('careers.applyNow')}
                   </button>

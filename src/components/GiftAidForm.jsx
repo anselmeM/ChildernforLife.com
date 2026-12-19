@@ -76,15 +76,15 @@ export default function GiftAidForm() {
 
       <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div>
-          <label htmlFor="gift-name" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('giftAid.fullNameLabel')}</label>
+          <label htmlFor="gift-name" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('giftAid.fullNameLabel')}</label>
           <input id="gift-name" name="fullName" type="text" autoComplete="name" value={form.fullName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="gift-email" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('giftAid.emailLabel')}</label>
+          <label htmlFor="gift-email" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('giftAid.emailLabel')}</label>
           <input id="gift-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="gift-amount" className="block text-[11px] font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
+          <label htmlFor="gift-amount" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-1">{t('forms.amountOptional')}</label>
           <input id="gift-amount" name="amount" type="text" placeholder={t('forms.amountPlaceholder')} value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <label className="flex items-start gap-2 cursor-pointer">
@@ -102,7 +102,7 @@ export default function GiftAidForm() {
           {status === 'submitting' ? t('forms.submitting') : t('giftAid.submitButton')}
         </button>
 
-        <p role="status" aria-live="polite" className="text-[11px] font-bold min-h-4">
+        <p role="status" aria-live="polite" className="text-xs font-bold min-h-4">
           {status === 'success' && (
             <span className="inline-flex items-center gap-1 text-success-700">
               <CheckCircle2 className="w-3.5 h-3.5" /> {t('giftAid.success')}

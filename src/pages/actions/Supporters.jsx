@@ -33,10 +33,10 @@ export default function Supporters() {
 
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-sand-50 border border-ocean-700/15 rounded-3xl p-8 md:p-12 text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-ember-600 text-[11px] font-black tracking-widest uppercase bg-sun-500/15 px-3 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-ember-600 text-xs font-bold tracking-widest uppercase bg-sun-500/15 px-3 py-1.5 rounded-full mb-4">
             <Heart className="w-3.5 h-3.5 fill-sun-500" /> {t('supporters.thankYou')}
           </div>
-          <div className="text-5xl sm:text-6xl font-black text-ocean-700 mb-3">
+          <div className="text-5xl sm:text-6xl font-bold text-ocean-700 mb-3">
             <CountUp value={totalRaised} suffix="" /> USD
           </div>
           <p className="text-stone-600 font-semibold text-sm">{t('supporters.milestonesCaption')}</p>
@@ -48,7 +48,7 @@ export default function Supporters() {
               <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ember-600 mb-2">
                 <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
               </div>
-              <div className="text-[11px] text-stone-600 font-bold uppercase tracking-wider px-4">{t(stat.labelKey)}</div>
+              <div className="text-xs text-stone-600 font-bold uppercase tracking-wider px-4">{t(stat.labelKey)}</div>
             </div>
           ))}
         </div>
@@ -59,16 +59,16 @@ export default function Supporters() {
             return (
               <div key={i} className="bg-white border border-sand-200 rounded-2xl p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-baseline justify-between mb-3">
-                  <span className="text-2xl font-black text-ocean-700">{`$${milestone.amount.toLocaleString(locale)}`}</span>
-                  <span className="text-[11px] font-black text-stone-600 uppercase tracking-wider">{t(milestone.whenKey)}</span>
+                  <span className="text-2xl font-bold text-ocean-700">{`$${milestone.amount.toLocaleString(locale)}`}</span>
+                  <span className="text-xs font-bold text-stone-600 uppercase tracking-wider">{t(milestone.whenKey)}</span>
                 </div>
                 <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-2">{t(milestone.labelKey)}</p>
                 {linked ? (
-                  <Link to={`/campaigns/${linked.slug}`} className="text-[11px] font-black text-ember-600 uppercase tracking-wider hover:underline">
+                  <Link to={`/campaigns/${linked.slug}`} className="text-xs font-bold text-ember-600 uppercase tracking-wider hover:underline">
                     {t(linked.nameKey)}
                   </Link>
                 ) : null}
-                <p className="text-[11px] text-stone-600 font-bold mt-2">{t(milestone.donorKey)}</p>
+                <p className="text-xs text-stone-600 font-bold mt-2">{t(milestone.donorKey)}</p>
               </div>
             );
           })}

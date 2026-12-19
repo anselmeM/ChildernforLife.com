@@ -22,7 +22,7 @@ export default function SectionTitle({ eyebrow, title, lede, align = 'left', onD
 
       {lede ? (
         <p
-          className={`mt-4 max-w-2xl text-base font-semibold leading-relaxed ${
+          className={`mt-4 max-w-2xl text-base font-medium leading-relaxed ${
             onDark ? 'text-sand-100' : 'text-stone-600'
           } ${align === 'center' ? 'mx-auto' : ''}`}
         >

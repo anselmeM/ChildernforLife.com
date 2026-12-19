@@ -24,7 +24,7 @@ export default function BecomePartner() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed text-center max-w-2xl mx-auto">{t('partner.intro')}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h2 className="text-2xl font-black text-ocean-900">{t('partner.whyHeading')}</h2>
+              <h2 className="text-2xl font-bold text-ocean-900">{t('partner.whyHeading')}</h2>
               <ul className="space-y-4 text-stone-600 font-bold text-[14.5px] leading-relaxed">
                 <li className="flex items-start"><span className="text-ocean-700 mr-2">✔</span><span>{t('partner.bullet1')}</span></li>
                 <li className="flex items-start"><span className="text-ocean-700 mr-2">✔</span><span>{t('partner.bullet2')}</span></li>

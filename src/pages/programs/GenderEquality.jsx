@@ -22,7 +22,7 @@ export default function GenderEquality() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('programs.gender.intro')}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h2 className="text-2xl font-black text-ocean-900">{t('programs.gender.h2')}</h2>
+              <h2 className="text-2xl font-bold text-ocean-900">{t('programs.gender.h2')}</h2>
               <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('programs.gender.p1')}</p>
               <p className="text-stone-600 font-bold text-[14.5px] leading-relaxed">{t('programs.gender.p2')}</p>
             </div>

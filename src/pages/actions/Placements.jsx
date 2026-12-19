@@ -34,13 +34,13 @@ export default function Placements() {
               <div key={i} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 hover:shadow-md transition-shadow flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start mb-4">
-                    <h2 className="text-xl font-black text-ocean-900">{p.title}</h2>
-                    <span className="bg-sand-100 text-ocean-700 text-[11px] font-black px-2.5 py-1 rounded uppercase tracking-wider">{p.dur}</span>
+                    <h2 className="text-xl font-bold text-ocean-900">{p.title}</h2>
+                    <span className="bg-sand-100 text-ocean-700 text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wider">{p.dur}</span>
                   </div>
                   <p className="text-ocean-700 font-bold text-sm mb-4">{p.loc}</p>
                   <p className="text-stone-600 font-semibold text-sm leading-relaxed mb-6">{p.desc}</p>
                 </div>
-                <button onClick={() => navigate('/volunteer')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider w-max">{t('placements.applyButton')}</button>
+                <button onClick={() => navigate('/volunteer')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider w-max">{t('placements.applyButton')}</button>
               </div>
             ))}
           </div>

@@ -44,7 +44,7 @@ export default function VolunteerFAQ() {
         <dl className="space-y-6">
           {faqs.map((faq) => (
             <div key={faq.q} className="border-b border-sand-200 pb-6">
-              <dt className="mb-3 flex items-center text-lg font-black text-ocean-900">
+              <dt className="mb-3 flex items-center text-lg font-bold text-ocean-900">
                 <span className="mr-2 text-ocean-700" aria-hidden="true">
                   Q:
                 </span>

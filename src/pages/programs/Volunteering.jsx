@@ -29,13 +29,13 @@ export default function Volunteering() {
               { title: t('programs.volunteering.card3Title'), desc: t('programs.volunteering.card3Desc') }
             ].map((item, i) => (
               <div key={i} className="bg-sand-50 border border-sand-200 rounded-2xl p-8 shadow-sm">
-                <h2 className="text-lg font-black text-ocean-900 mb-3">{item.title}</h2>
+                <h2 className="text-lg font-bold text-ocean-900 mb-3">{item.title}</h2>
                 <p className="text-stone-600 font-bold text-xs leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
           <div className="pt-6 text-center">
-            <button onClick={() => navigate('/placements')} className="bg-ember-600 hover:bg-ember-700 text-white px-8 py-3.5 rounded-full text-xs font-black uppercase tracking-wider shadow-md">{t('programs.volunteering.placementsCta')}</button>
+            <button onClick={() => navigate('/placements')} className="bg-ember-600 hover:bg-ember-700 text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">{t('programs.volunteering.placementsCta')}</button>
           </div>
         </div>
       </section>

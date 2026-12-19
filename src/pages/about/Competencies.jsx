@@ -32,15 +32,15 @@ export default function Competencies() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {goals.map((goal, idx) => (
               <div key={idx} className={`border rounded-3xl p-8 flex items-start space-x-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden bg-white ${goal.num === '05' ? 'lg:col-span-2' : ''}`}>
-                <div className="absolute right-4 bottom-[-10px] text-8xl font-black text-sand-200/50 select-none z-0">{goal.num}</div>
+                <div className="absolute right-4 bottom-[-10px] text-8xl font-bold text-sand-200/50 select-none z-0">{goal.num}</div>
                 <div className="relative z-10 flex flex-col sm:flex-row items-start sm:space-x-6 w-full">
                   <div className={`p-4 rounded-2xl ${goal.bg.split(' ')[0]} border ${goal.bg.split(' ')[1]} mb-4 sm:mb-0 flex-shrink-0`}>{goal.icon}</div>
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3.5">
-                      <span className="text-ember-600 text-[11px] font-black tracking-widest uppercase bg-sun-500/15 px-3 py-1 rounded-full">
+                      <span className="text-ember-600 text-xs font-bold tracking-widest uppercase bg-sun-500/15 px-3 py-1 rounded-full">
                         {t('competencies.goal')} {goal.num}
                       </span>
-                      <h2 className="text-lg font-black text-ocean-900">{goal.title}</h2>
+                      <h2 className="text-lg font-bold text-ocean-900">{goal.title}</h2>
                     </div>
                     <p className="text-stone-600 font-bold text-xs leading-relaxed max-w-xl">{goal.desc}</p>
                   </div>

@@ -33,7 +33,7 @@ export default function Alumni() {
                 </div>
                 <div>
                   <p className="italic text-stone-600 font-semibold text-[14px] leading-relaxed mb-4">"{al.text}"</p>
-                  <h2 className="font-lora font-black text-ocean-900 text-base">{al.name}</h2>
+                  <h2 className="font-lora font-bold text-ocean-900 text-base">{al.name}</h2>
                   <p className="text-ocean-700 font-bold text-xs">{al.role}</p>
                 </div>
               </div>

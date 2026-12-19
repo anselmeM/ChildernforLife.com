@@ -53,28 +53,28 @@ export default function News() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-4">
         <div className="bg-white border border-sand-200 rounded-2xl p-5 flex justify-between items-center text-sm font-bold text-ocean-700 shadow-sm">
-          <button onClick={() => setIsRefinerOpen(!isRefinerOpen)} className="hover:underline flex items-center space-x-1.5 focus:outline-none uppercase tracking-wider text-xs font-black">
+          <button onClick={() => setIsRefinerOpen(!isRefinerOpen)} className="hover:underline flex items-center space-x-1.5 focus:outline-none uppercase tracking-wider text-xs font-bold">
             <span>{isRefinerOpen ? t('news.hideOptions') : t('news.refineSearch')}</span>
             {(searchQuery !== '' || selectedTag !== 'All') && (
               <span className="w-2.5 h-2.5 rounded-full bg-ember-600"></span>
             )}
           </button>
-          <button onClick={handleClearAll} className="hover:underline text-stone-600 focus:outline-none uppercase tracking-wider text-xs font-black">{t('news.clearAll')}</button>
+          <button onClick={handleClearAll} className="hover:underline text-stone-600 focus:outline-none uppercase tracking-wider text-xs font-bold">{t('news.clearAll')}</button>
         </div>
 
         {isRefinerOpen && (
           <div className="bg-white border border-sand-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end">
               <div className="lg:col-span-1">
-                <label htmlFor="news-search" className="block text-[10.5px] font-black text-stone-600 uppercase tracking-widest mb-2">{t('news.searchLabel')}</label>
+                <label htmlFor="news-search" className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-2">{t('news.searchLabel')}</label>
                 <input id="news-search" type="text" placeholder={t('news.searchPlaceholder')} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full border border-sand-200 rounded-xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-ocean-700 bg-sand-50/50" />
               </div>
               <div className="lg:col-span-2">
                 <fieldset>
-                  <legend className="block text-[10.5px] font-black text-stone-600 uppercase tracking-widest mb-2">{t('news.filterLegend')}</legend>
+                  <legend className="block text-xs font-bold text-stone-600 uppercase tracking-widest mb-2">{t('news.filterLegend')}</legend>
                   <div role="group" className="flex flex-wrap gap-2">
                     {newsTags.map(tag => (
-                      <button key={tag} onClick={() => setSelectedTag(tag)} className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all border ${selectedTag === tag ? 'bg-ocean-700 border-ocean-700 text-white shadow-sm' : 'bg-white border-sand-200 text-stone-600 hover:border-ocean-700 hover:text-ocean-700'}`}>{tag === 'All' ? t('news.allTag') : tag}</button>
+                      <button key={tag} onClick={() => setSelectedTag(tag)} className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all border ${selectedTag === tag ? 'bg-ocean-700 border-ocean-700 text-white shadow-sm' : 'bg-white border-sand-200 text-stone-600 hover:border-ocean-700 hover:text-ocean-700'}`}>{tag === 'All' ? t('news.allTag') : tag}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -97,11 +97,11 @@ export default function News() {
                     <img loading="lazy" src={news.img} className="w-full h-48 object-cover" alt={news.title} />
                   </picture>
                   <div className="p-6">
-                    <div className="flex justify-between items-center text-[10px] font-black uppercase text-stone-600">
+                    <div className="flex justify-between items-center text-xs font-bold uppercase text-stone-600">
                       <span className="text-ocean-700 bg-sand-100 px-2 py-0.5 rounded">{news.tag}</span>
                       <span>{news.date}</span>
                     </div>
-                    <h2 className="text-base font-black text-ocean-900 mt-3 leading-snug group-hover:text-ocean-700 transition-colors">{news.title}</h2>
+                    <h2 className="text-base font-bold text-ocean-900 mt-3 leading-snug group-hover:text-ocean-700 transition-colors">{news.title}</h2>
                   </div>
                 </div>
                 <div className="p-6 pt-0">
@@ -111,7 +111,7 @@ export default function News() {
             ))}
           </div>
         )}
-        <div className="flex items-center justify-center space-x-6 mt-12 text-sm font-black text-ocean-700">
+        <div className="flex items-center justify-center space-x-6 mt-12 text-sm font-bold text-ocean-700">
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={currentPage <= 1}
@@ -137,7 +137,7 @@ export default function News() {
           <div className="w-16 h-16 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-4 text-ocean-700">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
           </div>
-          <h2 className="text-2xl font-black text-ocean-900 mb-2">{t('news.shareTitle')}</h2>
+          <h2 className="text-2xl font-bold text-ocean-900 mb-2">{t('news.shareTitle')}</h2>
           <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-6">{t('news.shareText')}</p>
           <a href="mailto:stories@childrenforlife.org" className="bg-ember-600 text-white font-extrabold px-8 py-3 rounded-full hover:bg-ember-700 uppercase text-xs tracking-wider shadow-sm transition-colors inline-block">{t('news.submitStory')}</a>
         </div>

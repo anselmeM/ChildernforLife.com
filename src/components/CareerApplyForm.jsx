@@ -66,7 +66,7 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 rounded-3xl p-8 shadow-sm" noValidate>
-      <h3 className="text-xl font-black text-ocean-900">{t('career.title')}</h3>
+      <h3 className="text-xl font-bold text-ocean-900">{t('career.title')}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="career-firstname" className="block text-xs font-bold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>

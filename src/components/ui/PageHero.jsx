@@ -71,7 +71,7 @@ export default function PageHero({
         {back ? (
           <Link
             to={back.to}
-            className="mb-5 inline-flex items-center text-[11px] font-black uppercase tracking-[0.2em] text-maize-400 transition-colors hover:text-maize-500"
+            className="mb-5 inline-flex items-center text-eyebrow font-bold uppercase text-maize-400 transition-colors hover:text-maize-500"
           >
             <ChevronLeft size={16} className="mr-1 stroke-[3]" aria-hidden="true" />
             {back.label}
@@ -79,14 +79,14 @@ export default function PageHero({
         ) : null}
 
         <div className="max-w-3xl text-white">
-          {meta ? <div className="mb-3 flex items-center gap-3 text-[11px] font-black uppercase tracking-widest">{meta}</div> : null}
+          {meta ? <div className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-widest">{meta}</div> : null}
           {eyebrow ? (
             <Eyebrow onDark className="mb-3">
               {eyebrow}
             </Eyebrow>
           ) : null}
           <h1 className={`display mb-3 ${titleClassName}`}>{title}</h1>
-          {lede ? <p className="max-w-2xl text-base font-semibold leading-relaxed text-sand-100 md:text-lg">{lede}</p> : null}
+          {lede ? <p className="max-w-2xl text-base font-medium leading-relaxed text-sand-100 md:text-lg">{lede}</p> : null}
           {children}
         </div>
       </div>

@@ -22,20 +22,20 @@ export default function WhereWeWork() {
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('where.intro1')}</p>
           <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('where.intro2')}</p>
           <div className="bg-sand-50 border border-sand-200 rounded-3xl p-8 space-y-6">
-            <h2 className="text-xl font-black text-ocean-900">{t('where.presenceTitle')}</h2>
+            <h2 className="text-xl font-bold text-ocean-900">{t('where.presenceTitle')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white rounded-2xl p-6 border border-sand-100 shadow-sm">
-                <h3 className="font-lora font-black text-ocean-700 text-base mb-2">{t('where.eastAfrica')}</h3>
+                <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.eastAfrica')}</h3>
                 <p className="text-stone-600 font-bold text-xs leading-relaxed">{t('where.eastCountries')}</p>
                 <p className="text-stone-600 font-semibold text-xs mt-2">{t('where.eastFocus')}</p>
               </div>
               <div className="bg-white rounded-2xl p-6 border border-sand-100 shadow-sm">
-                <h3 className="font-lora font-black text-ocean-700 text-base mb-2">{t('where.westAfrica')}</h3>
+                <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.westAfrica')}</h3>
                 <p className="text-stone-600 font-bold text-xs leading-relaxed">{t('where.westCountries')}</p>
                 <p className="text-stone-600 font-semibold text-xs mt-2">{t('where.westFocus')}</p>
               </div>
               <div className="bg-white rounded-2xl p-6 border border-sand-100 shadow-sm">
-                <h3 className="font-lora font-black text-ocean-700 text-base mb-2">{t('where.centralAfrica')}</h3>
+                <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.centralAfrica')}</h3>
                 <p className="text-stone-600 font-bold text-xs leading-relaxed">{t('where.centralCountries')}</p>
                 <p className="text-stone-600 font-semibold text-xs mt-2">{t('where.centralFocus')}</p>
               </div>
