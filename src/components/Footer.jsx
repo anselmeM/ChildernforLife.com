@@ -35,7 +35,7 @@ const YoutubeIcon = (props) => (
 );
 
 const headingClass = 'font-lora text-lg font-semibold text-white mb-4';
-const linkClass = 'text-sm text-sand-100 hover:text-white hover:underline underline-offset-4 transition-colors';
+const linkClass = 'text-sm text-sand-100 underline decoration-transparent underline-offset-4 transition-colors hover:text-white hover:decoration-sand-50';
 
 export default function Footer() {
   const { t } = useI18n();

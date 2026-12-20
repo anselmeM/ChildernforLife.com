@@ -69,7 +69,7 @@ export default function News() {
         </div>
 
         {isRefinerOpen && (
-          <div className="border border-sand-200 rounded-panel p-6 space-y-6">
+          <div className="motion-menu border border-sand-200 rounded-panel p-6 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end">
               <div>
                 <label htmlFor="news-search" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('news.searchLabel')}</label>

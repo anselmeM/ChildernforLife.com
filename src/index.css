@@ -60,6 +60,10 @@
   --warning-200: 254 240 138;
   --warning-600: 202 138 4;
   --warning-800: 133 77 14;
+  /* Restrained motion tokens: short, eased, and disabled under reduced-motion. */
+  --motion-fast: 160ms;
+  --motion-base: 220ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -86,6 +90,67 @@ h1, h2, h3 {
   }
 }
 
+/* Motion: editorial entrances and state fades, never photo zoom or bounce. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes status-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.motion-page {
+  animation: page-enter 420ms var(--motion-ease) both;
+}
+.motion-menu {
+  animation: menu-enter 140ms var(--motion-ease) both;
+}
+.motion-status,
+[role="status"] > span,
+[role="alert"] {
+  animation: status-enter 180ms ease-out both;
+}
+.motion-press {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: ease;
+}
+.motion-press:active:not(:disabled) {
+  opacity: 0.82;
+}
+
+/* Form controls inherit quiet colour transitions so focus states feel calm. */
+input,
+textarea,
+select {
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
 /* Visible keyboard focus for all interactive elements. Ember-600 (5.26:1
    on shell) replaces sun-500 here: sun at 2.94:1 falls below the 3:1
    non-text contrast minimum. The pale halo keeps the ring legible where
@@ -101,8 +166,10 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

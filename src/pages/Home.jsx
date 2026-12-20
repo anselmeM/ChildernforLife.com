@@ -71,7 +71,7 @@ export default function Home() {
       <section className="bg-sand-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-5">
+            <div className="motion-page lg:col-span-5">
               <h1 className="display text-4xl sm:text-5xl lg:text-6xl text-ocean-900 mb-5">
                 {t('home.heroTitle')}
               </h1>

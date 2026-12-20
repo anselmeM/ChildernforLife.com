@@ -98,7 +98,7 @@ export default function DonateSuccess() {
     return (
       <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
         <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-        <div className="max-w-md w-full bg-white p-10 rounded-panel text-center border border-sand-200">
+        <div className="motion-page max-w-md w-full bg-white p-10 rounded-panel text-center border border-sand-200">
           <h2 className="display text-2xl sm:text-3xl text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
           <p className="text-stone-600 mb-8 leading-relaxed font-medium">{t('success.noSessionBody')}</p>
           <Button to="/" variant="primary">{t('common.backToHome')}</Button>
@@ -112,7 +112,7 @@ export default function DonateSuccess() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
       <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-      <div className="max-w-md w-full bg-white p-10 rounded-panel text-center border border-sand-200">
+      <div className="motion-page max-w-md w-full bg-white p-10 rounded-panel text-center border border-sand-200">
         <h2 className="display text-2xl sm:text-3xl text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
         <p className="text-stone-600 mb-8 leading-relaxed font-medium" role="status" aria-live="polite">
           {t(copy.bodyKey)}
