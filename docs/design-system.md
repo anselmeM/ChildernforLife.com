@@ -1,8 +1,10 @@
-# Design system — "Indian Ocean Editorial"
+# Design system — "Indian Ocean Editorial / Paper & Ink"
 
-One palette, two type voices, six primitives. This page is the reference for
-anyone adding or changing UI. The short version: **colours come from tokens,
-headings are serif, body text is sans, and orange text is ember — never sun.**
+Warm paper, ocean-900 ink, one terracotta accent, two type voices, flat
+hairline surfaces. This page is the reference for anyone adding or changing
+UI. The short version: **tokens only; paper and ink first; ember is the single
+accent; buttons and labels are sentence case; no gradients, shadows, pills or
+decorative icon badges in new work.**
 
 ## Where things live
 
@@ -10,7 +12,7 @@ headings are serif, body text is sans, and orange text is ember — never sun.**
 |---|---|
 | Colour values (RGB channels) | `:root` in `src/index.css` |
 | Colour/radius/shadow scales | `tailwind.config.js` |
-| Primitives | `src/components/ui/` (`Button`, `Section`, `SectionTitle`, `Eyebrow`, `Card`, `PageHero`) |
+| Primitives | `src/components/ui/` (`Button`, `Section`, `SectionTitle`, `Eyebrow`, `Card`, `PageHero`, `Figure`) |
 | Guardrail | `scripts/check-design-tokens.mjs` — `npm run check:design`, enforced in CI |
 
 Colours are stored as space-separated RGB channels (`--ocean-700: 0 92 122`)
@@ -58,18 +60,18 @@ text. The accent is therefore split:
 
 | Role | Tokens | Where it may appear |
 |---|---|---|
-| Structure & trust | `ocean-700/800/900`, `ocean-600` bands | headings, links, dark bands, `Button variant="ocean"` |
-| Primary action **on light** | `ember-600` (hover `ember-700`) | Donate/Donate Now CTAs in navbar, hero, Donate page and forms; progress bars; selected states |
-| Primary action / highlight **on dark** | `maize-400` (hover `maize-500`) | buttons on `ocean-600/700/900` or photo bands, footer CTA, eyebrows on dark |
-| Volunteer identity | `leaf-500` background + `ocean-900` text | Volunteer CTAs/nav entries only; never text on light, never generic decoration |
+| Paper & ink structure | `sand-50`/white paper, `ocean-900/800` ink, `ocean-700` links | page backgrounds, headings, body copy, flat ink bands, footer |
+| Single accent **on light** | `ember-600` (hover `ember-700`) | Donate/form actions, text links, small labels, focus ring |
+| Paper action **on dark** | `sand-50` background + `ocean-900` text (`Button variant="accent"`) | CTA buttons on `ocean-900` or photo bands |
+| Legacy (retiring) | `maize-400`, `leaf-500`, `sun-500` | still present in un-migrated inner pages; **do not add new uses** |
 | Semantic status | `success` / `danger` / `warning` | form feedback and checkout notices |
 
 Rules of thumb:
-- **Donate has one colour per surface:** `ember-600` on light, `maize-400`
-  on dark/photo bands. Never maize on white, never `ember-600` on `ocean-700`.
-- **`leaf-500` is volunteer-only.** For a readable green elsewhere use
-  `success-700`; never use leaf as small text on light surfaces.
-- `Button variant="accent"` (maize) is reserved for dark surfaces.
+- **One accent:** `ember-600` on light surfaces; on dark ink bands the CTA is
+  paper (`sand-50`) with ink text. No maize or leaf in new UI.
+- **Flat surfaces:** paper/white with 1px hairlines. No gradients in JSX, no
+  shadows, no backdrop blur, no 24px padded panels.
+- Never use `sun-500` as text; never put white text on `ocean-500`.
 
 ### Semantic state colours
 
@@ -108,64 +110,69 @@ usual pairing — serif body copy is hard to read at UI sizes).
   tracking. Use it for page/section headings instead of re-stating sizes.
 
 **Scale** (`tailwind.config.js` `fontSize` tokens — no text below 12px)
-- `text-eyebrow` — 12px / 1rem line-height / 0.14em tracking; uppercase labels.
-- `text-meta` — 12px / 1.125rem; metadata, helper text, captions.
-- `text-body-sm` — 13px / 1.5; dense card descriptions and fine print.
-- `text-body` — 15px / 1.6; standard reading copy.
-- `text-lede` — 17px / 1.65; intro paragraphs under headings.
+- `text-eyebrow` — 12px / 1.25rem; sentence-case kicker/label, no tracking.
+- `text-meta` — 12px / 1.125rem; metadata, dates, captions.
+- `text-body-sm` — 14px / 1.55; captions, fine print.
+- `text-body` — 16px / 1.65; standard reading copy.
+- `text-lede` — 18px / 1.65; intro paragraphs under headings.
 - Larger headings keep responsive sizes (or `.display` + `clamp()` for heroes).
 
 **Weights**
 - Body / long-form copy: `font-medium` (500) — don't bold paragraphs by default.
-- Labels, nav, buttons: `font-semibold` (600) or `font-bold` (700).
-- Headings: Lora 600 (`.display`) or 700 (`font-bold`).
-- 800–900 is reserved for hero display / giant stat numerals via `.display`
-  or explicit display styles; `font-black` is forbidden everywhere in `src/`.
-- **Uppercase** is for buttons, eyebrows, and short tags only — normal-case
-  longer labels, sentences, and nav descriptions.
+- Labels, nav, buttons: `font-semibold` (600).
+- Headings: Lora 600 (`.display`); avoid heavier than 700.
+- `font-black` (900) is forbidden everywhere in `src/`.
+- **Sentence case everywhere:** no uppercase/wide-tracked labels, buttons or
+  eyebrows in new UI. Legacy uppercase labels are removed as pages migrate.
 
 ## Shape & elevation
 
 | Token | Value |
 |---|---|
-| `rounded-card` | 16px — cards |
-| `rounded-feature` | 24px — feature panels |
-| `rounded-full` | pills, avatars |
-| `shadow-lift` | the one elevation step (`shadow-sm` for resting cards) |
+| `rounded-control` | 4px — buttons, inputs, small controls |
+| `rounded-panel` / `rounded-card` | 10px — flat bordered panels |
+| `rounded-feature` | 12px — legacy alias (being retired) |
+| `rounded-full` | status dots, avatars, progress bars only |
+| `shadow-lift` | removed — depth is a 1px border, never a shadow |
 | `max-w-content` | 1200px — standard content measure |
+
+**Photography:** sharp edges (no rounded photo cards), natural color, visible
+captions/credits via `Figure`. No teal-duotone overlays; flat photo scrims
+only where text sits on an image.
 
 ## Primitives (`src/components/ui/`)
 
 Prefer these over re-stating utility strings. If a page needs a variant that
 doesn't exist, extend the primitive — don't fork the markup.
 
-- **`Button`** — `primary` (ember), `accent` (maize, **dark surfaces only**),
-  `secondary` (outline ocean), `ocean` (solid ocean-700, the teal action
-  fill), `volunteer` (leaf-500 + ocean-900, **Volunteer CTAs only**),
-  `quiet` (text), `onDark` (glass); sizes `sm/md/lg` (minimum 12px, weight
-  700). Renders a `Link` with `to`, an `<a>` with `href`, else a `<button>`;
-  other props forward.
+- **`Button`** — flat, sentence-case, `rounded-control`, weight 600:
+  `primary` (ember), `accent` (paper on dark ink/photo bands), `secondary`
+  (1px ink outline), `ocean` (solid teal), `quiet` (underlined text link),
+  `onDark` (light outline). Sizes `sm/md/lg` (minimum 12px). Renders a `Link`
+  with `to`, an `<a>` with `href`, else a `<button>`; other props forward.
 - **`Section`** — vertical band: `tone` (`shell`/`sand`/`mist`/`ocean`),
   `width` (`content`/`wide`/`narrow`), `spacing` (`default`/`tight`).
 - **`SectionTitle`** — eyebrow + heading + lede as one unit, `align` and
   `onDark` options.
-- **`Eyebrow`** — the small uppercase label (12px / 700 / 0.14em). Ember on
-  light, maize on dark.
-- **`Card`** — 16px radius, sand border, `shadow-sm`; tones `shell`/`sand`/
-  `ocean`/`none`.
+- **`Eyebrow`** — sentence-case small label (12px / 600). Ember-700 on light,
+  sand-100 on dark — never uppercase.
+- **`Card`** — 10px flat border (`border-sand-200`), no shadow; tones
+  `shell`/`sand`/`ocean`/`none`.
+- **`Figure`** — sharp-edged natural-ratio photo with optional caption/credit
+  (`src/components/ui/Figure.jsx`).
 - **`PageHero`** — the inner-page photo header.
-  - `image` (omit for solid `ocean-700`), `eyebrow`, `title`, `lede`, `back`
+  - `image` (omit for solid `ocean-900`), `eyebrow`, `title`, `lede`, `back`
   - `height`: `compact` / `default` / `tall`
   - `align="bottom"` for detail/country pages; `width="narrow"` for the
     `max-w-4xl` measure; `meta` for a tag/date row above the title;
     `titleClassName` replaces title sizing (country pages use `text-7xl`)
-  - `overlayClassName` defaults to `bg-ocean-900/65`
+  - `overlayClassName` defaults to flat `bg-ocean-900/70`
   - Heights are `min-h`, so long translations grow the hero instead of
     clipping. The photo is a real `<img loading="eager" fetchPriority="high">`,
     not a CSS background.
 
-Home's hero is intentionally **not** `PageHero` — it's a full-bleed showcase
-with CTAs, not a page header.
+Home's hero is a **split editorial layout** (paper text column + natural
+photo with caption) — intentionally not `PageHero`.
 
 ## Rules the guardrail enforces
 
@@ -183,6 +190,12 @@ with CTAs, not a page header.
 6. **Arbitrary text below 12px** (e.g. `text-[9px]`, `text-[11px]`) — use
    the semantic scale (`text-xs` / `text-meta` / `text-eyebrow`). 12px is the
    legibility floor for labels and meta.
+
+**Paper & Ink rules for new components** (enforced by the guardrail after
+the inner-page rollout completes): ban `bg-gradient-to-*`, `backdrop-blur`,
+`blur-*`, `shadow-*`, `transition-all`, `hover:scale-*`, pill radii on
+controls, and uppercase label classes. Prefer hairlines, whitespace and
+sentence-case text.
 
 ### Allowlisted exceptions
 
@@ -205,7 +218,10 @@ with the reason. Don't work around the check with string concatenation.
 
 ## Known remnants
 
+- **Inner pages are still on the legacy layer** (pills, shadows, uppercase
+  labels, maize/leaf accents) until the Paper & Ink rollout reaches them;
+  Navbar, Footer and Home are migrated.
 - `CountryPage`'s mid-page "Force For Good" banner still uses a CSS
   background image (it's a banner, not a page hero — convert if touched).
-- Arbitrary font sizes (`text-[11px]`, `text-[14.5px]`) are widespread and
-  allowed; only arbitrary *colours* are guarded.
+- Arbitrary display font sizes for headings (e.g. `text-[44px]`) are allowed;
+  only arbitrary *colours* and sub-12px text are guarded.

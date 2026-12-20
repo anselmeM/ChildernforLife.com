@@ -41,7 +41,7 @@ describe('App', () => {
         <AppRoutes />
       </MemoryRouter></HelmetProvider>
     );
-    expect(await screen.findByText('LATEST NEWS', {}, { timeout: 15000 })).toBeInTheDocument();
+    expect(await screen.findByText('Latest news', {}, { timeout: 15000 })).toBeInTheDocument();
   });
 
   it('renders a news article at /news/:slug', async () => {

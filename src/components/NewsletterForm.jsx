@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { CheckCircle2, Mail, Send } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import { NEWSLETTER_EMAIL_RE, subscribeToNewsletter } from '../lib/newsletter';
 import Button from './ui/Button';
@@ -37,13 +36,13 @@ export default function NewsletterForm() {
   const isInvalid = status === 'error';
 
   return (
-    <div className="bg-white/5 border border-white/10 rounded-feature p-8 md:p-10 mb-12 text-center">
-      <h3 className="text-2xl font-bold text-white mb-2">{t('footer.newsletterTitle')}</h3>
-      <p className="text-sand-100 text-sm font-medium mb-6 max-w-md mx-auto">
+    <div className="border-t border-sand-50/15 pt-10 pb-2 mb-12">
+      <h3 className="font-lora text-2xl font-semibold text-white mb-2">{t('footer.newsletterTitle')}</h3>
+      <p className="text-sm text-sand-100 mb-6 max-w-md">
         {t('footer.newsletterSub')}
       </p>
 
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg" noValidate>
         <label htmlFor="newsletter-email" className="sr-only">{t('footer.emailLabel')}</label>
         <input
           id="newsletter-email"
@@ -58,24 +57,21 @@ export default function NewsletterForm() {
           }}
           disabled={status === 'submitting'}
           aria-invalid={isInvalid}
-          className="flex-1 min-w-0 px-5 py-3.5 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-sand-100/80 focus:outline-none focus:ring-2 focus:ring-maize-400 focus:border-transparent disabled:opacity-60"
+          className="flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-transparent border border-sand-50/30 text-white placeholder:text-sand-100/60 focus:outline-none focus:border-sand-50 disabled:opacity-60"
         />
         <Button
           type="submit"
-          variant="accent"
+          variant="primary"
           disabled={status === 'submitting' || !email.trim()}
           className="shrink-0"
         >
-          {status === 'submitting' ? <Mail className="w-4 h-4 animate-pulse" aria-hidden="true" /> : <Send className="w-4 h-4" aria-hidden="true" />}
           {status === 'submitting' ? t('footer.subscribing') : t('footer.subscribe')}
         </Button>
       </form>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold min-h-5">
+      <p role="status" aria-live="polite" className="mt-3 text-sm min-h-5">
         {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-success-300">
-            <CheckCircle2 className="w-4 h-4" /> {t('footer.thanks')}
-          </span>
+          <span className="text-success-300">{t('footer.thanks')}</span>
         )}
         {status === 'error' && <span className="text-danger-300">{errorMessage}</span>}
       </p>

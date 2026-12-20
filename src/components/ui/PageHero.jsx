@@ -37,7 +37,7 @@ export default function PageHero({
   height = 'default',
   align = 'center',
   width = 'wide',
-  overlayClassName = 'bg-ocean-900/65',
+  overlayClassName = 'bg-ocean-900/70',
   className = '',
   children,
 }) {
@@ -71,22 +71,22 @@ export default function PageHero({
         {back ? (
           <Link
             to={back.to}
-            className="mb-5 inline-flex items-center text-eyebrow font-bold uppercase text-maize-400 transition-colors hover:text-maize-500"
+            className="mb-5 inline-flex items-center gap-1 text-xs font-medium text-sand-50 transition-colors hover:text-white"
           >
-            <ChevronLeft size={16} className="mr-1 stroke-[3]" aria-hidden="true" />
+            <ChevronLeft size={15} className="stroke-[2]" aria-hidden="true" />
             {back.label}
           </Link>
         ) : null}
 
         <div className="max-w-3xl text-white">
-          {meta ? <div className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-widest">{meta}</div> : null}
+          {meta ? <div className="mb-3 flex items-center gap-3 text-meta text-sand-100">{meta}</div> : null}
           {eyebrow ? (
             <Eyebrow onDark className="mb-3">
               {eyebrow}
             </Eyebrow>
           ) : null}
           <h1 className={`display mb-3 ${titleClassName}`}>{title}</h1>
-          {lede ? <p className="max-w-2xl text-base font-medium leading-relaxed text-sand-100 md:text-lg">{lede}</p> : null}
+          {lede ? <p className="max-w-2xl text-body font-medium leading-relaxed text-sand-100 sm:text-lede">{lede}</p> : null}
           {children}
         </div>
       </div>

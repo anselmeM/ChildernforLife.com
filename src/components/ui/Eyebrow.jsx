@@ -1,17 +1,16 @@
 import React from 'react';
 
 /**
- * The small uppercase label that sits above a heading.
- * On dark bands it uses maize-400 (4.79:1 on ocean-700); on light it uses
- * ember-600 (5.26:1) so the accent stays legible.
+ * Small editorial label above a heading. Sentence case only — no uppercase
+ * or wide tracking. Terracotta on paper, sand on dark bands.
  */
 export default function Eyebrow({ children, onDark = false, className = '' }) {
   if (!children) return null;
 
   return (
     <span
-      className={`block text-eyebrow font-bold uppercase ${
-        onDark ? 'text-maize-400' : 'text-ember-600'
+      className={`block text-eyebrow font-semibold ${
+        onDark ? 'text-sand-100' : 'text-ember-700'
       } ${className}`}
     >
       {children}

@@ -1,14 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Heart, ChevronDown, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import LanguageDropdown from './LanguageDropdown';
 import LanguageSwitcher from './LanguageSwitcher';
 import Button from './ui/Button';
 
-// Primary desktop navigation: four grouped menus instead of a two-row header.
-// Each menu opens on hover or click, closes on Escape/outside click or after
-// navigating, and keeps every link as a real <Link> for keyboard/middle-click.
+// Primary desktop navigation: four grouped menus in a single flat header row.
 const MENU_CONFIG = [
   {
     id: 'what',
@@ -171,7 +169,6 @@ export default function Navbar() {
     closeTimer.current = setTimeout(() => setOpenDropdown(null), 140);
   };
 
-  // Keyboard + outside-click dismissal for desktop menus and mobile drawer.
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -193,7 +190,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Lock page scroll while the mobile drawer is open.
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -201,16 +197,10 @@ export default function Navbar() {
 
   const closeMobile = () => setIsMobileMenuOpen(false);
 
-  const desktopVolunteerIcon = (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
-      <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3l.7.8M22 12.5a10 10 0 0 1-18.8 4.2l-.7-.8" />
-    </svg>
-  );
-
   return (
     <nav
       ref={navRef}
-      className="bg-white sticky top-0 z-50 border-b border-sand-200 shadow-sm"
+      className="bg-sand-50 sticky top-0 z-50 border-b border-sand-200"
       role="navigation"
       aria-label={t('nav.main')}
     >
@@ -219,7 +209,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0" aria-label="Children for Life — Home">
-            <span className="text-2xl sm:text-3xl font-bold text-ocean-700 tracking-tight">Children</span>
+            <span className="text-2xl sm:text-3xl font-bold text-ocean-900 tracking-tight">Children</span>
             <span className="text-base sm:text-lg xl:text-xl font-light text-stone-600 ml-1 sm:ml-2">for Life</span>
           </Link>
 
@@ -239,8 +229,8 @@ export default function Navbar() {
                     aria-haspopup="true"
                     aria-expanded={isOpen}
                     onClick={() => openMenu(menu.id)}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
-                      isOpen ? 'bg-sand-100 text-ocean-700' : 'text-ocean-900 hover:bg-sand-100 hover:text-ocean-700'
+                    className={`flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-medium transition-colors ${
+                      isOpen ? 'text-ember-700' : 'text-ocean-900 hover:text-ember-700'
                     }`}
                   >
                     {t(menu.labelKey)}
@@ -249,13 +239,13 @@ export default function Navbar() {
 
                   {isOpen && (
                     <div
-                      className={`absolute top-full mt-1 ${menu.align === 'right' ? 'right-0' : 'left-0'} ${menu.width} bg-white border border-sand-200 rounded-card shadow-lift p-5 z-50`}
+                      className={`absolute top-full mt-1 ${menu.align === 'right' ? 'right-0' : 'left-0'} ${menu.width} bg-white border border-sand-200 rounded-panel p-5 z-50`}
                     >
                       <div className="grid grid-cols-2 gap-x-5 gap-y-1">
                         {menu.columns.map((column, idx) => (
                           <div key={column.headingKey ?? idx} className={menu.columns.length === 1 ? 'col-span-2' : ''}>
                             {column.headingKey && (
-                              <div className="px-3 pb-1 text-eyebrow font-semibold uppercase text-stone-600">
+                              <div className="px-2.5 pb-1 text-xs font-semibold text-stone-600">
                                 {t(column.headingKey)}
                               </div>
                             )}
@@ -265,7 +255,7 @@ export default function Navbar() {
                                   key={link.to}
                                   to={link.to}
                                   onClick={() => setOpenDropdown(null)}
-                                  className="rounded-lg px-3 py-2 text-sm font-medium text-ocean-900 hover:bg-sand-50 hover:text-ocean-700 transition-colors"
+                                  className="rounded-control px-2.5 py-2 text-sm font-medium text-ocean-900 hover:bg-sand-50 hover:text-ember-700 transition-colors"
                                 >
                                   {t(link.labelKey)}
                                 </Link>
@@ -283,39 +273,32 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden xl:block text-sm font-semibold text-ocean-700">
+            <div className="hidden xl:block">
               <LanguageDropdown />
             </div>
 
             <div className="hidden xl:flex items-center gap-2">
-              <Button
-                to="/volunteer"
-                variant="volunteer"
-                aria-label={t('nav.volunteer')}
-                title={t('nav.volunteer')}
-              >
-                {desktopVolunteerIcon}
+              <Button to="/volunteer" variant="secondary" size="lg" className="whitespace-nowrap">
+                {t('nav.volunteer')}
               </Button>
               <Button to="/donate" variant="primary" size="lg" className="whitespace-nowrap">
-                <Heart className="w-5 h-5" aria-hidden="true" />
                 {t('nav.donate')}
               </Button>
             </div>
 
             {/* Mobile / tablet CTA buttons */}
             <div className="xl:hidden flex items-center gap-2">
-              <Button to="/donate" variant="primary" className="px-4 py-2 whitespace-nowrap">
-                <Heart className="w-3.5 h-3.5" aria-hidden="true" />
+              <Button to="/donate" variant="primary" size="sm" className="whitespace-nowrap">
                 {t('nav.donate')}
               </Button>
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-stone-600 p-2"
+                className="text-ocean-900 p-2"
                 aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
                 aria-expanded={isMobileMenuOpen}
               >
-                {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
               </button>
             </div>
           </div>
@@ -324,21 +307,21 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`xl:hidden fixed inset-0 top-16 bg-black/50 z-40 transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        className={`xl:hidden fixed inset-0 top-16 bg-ocean-900/50 z-40 transition-opacity duration-200 ${isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         onClick={closeMobile}
         aria-hidden="true"
       />
 
       {/* Mobile Menu Panel — inert when closed so it's not reachable by keyboard/Tab */}
       <div
-        className={`xl:hidden fixed top-16 right-0 h-[calc(100vh-64px)] w-full sm:max-w-sm bg-white z-50 shadow-2xl overflow-y-auto transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`xl:hidden fixed top-16 right-0 h-[calc(100vh-64px)] w-full sm:max-w-sm bg-sand-50 z-50 overflow-y-auto border-l border-sand-200 transition-transform duration-200 ease-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
         inert={!isMobileMenuOpen}
         aria-hidden={!isMobileMenuOpen}
       >
         <div className="px-6 pt-5 pb-10 space-y-4">
           {MOBILE_SECTIONS.map((section) => (
             <details key={section.id} className="group border-b border-sand-200 pb-2">
-              <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-bold uppercase tracking-wide text-ocean-900 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-semibold text-ocean-900 [&::-webkit-details-marker]:hidden">
                 <span>{t(section.labelKey)}</span>
                 <ChevronDown size={18} className="text-stone-600 transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
@@ -348,10 +331,10 @@ export default function Navbar() {
                     key={link.to}
                     to={link.to}
                     onClick={closeMobile}
-                    className="flex items-center justify-between py-2.5 text-base font-medium text-stone-600 hover:text-ocean-700"
+                    className="flex items-center justify-between rounded-control px-1 py-2.5 text-sm font-medium text-stone-600 hover:text-ember-700"
                   >
                     <span>{t(link.labelKey)}</span>
-                    <ChevronRight size={16} className="text-sand-200 shrink-0" aria-hidden="true" />
+                    <ChevronRight size={15} className="text-stone-400 shrink-0" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
@@ -360,13 +343,13 @@ export default function Navbar() {
 
           {/* Take Action group */}
           <details className="group border-b border-sand-200 pb-2">
-            <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-bold uppercase tracking-wide text-ocean-900 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-semibold text-ocean-900 [&::-webkit-details-marker]:hidden">
               <span>{t('nav.takeAction')}</span>
               <ChevronDown size={18} className="text-stone-600 transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
             <div className="space-y-4 pb-2 pt-1">
               <div>
-                <span className="block text-eyebrow font-semibold text-success-700 uppercase mb-1">{t('nav.volunteer')}</span>
+                <span className="block text-xs font-semibold text-stone-600 mb-1">{t('nav.volunteer')}</span>
                 <div className="flex flex-col">
                   {[
                     { to: '/placements', labelKey: 'nav.placements' },
@@ -378,7 +361,7 @@ export default function Navbar() {
                       key={link.to}
                       to={link.to}
                       onClick={closeMobile}
-                      className="py-2 text-sm font-medium text-stone-600 hover:text-ocean-700"
+                      className="py-2 text-sm font-medium text-stone-600 hover:text-ember-700"
                     >
                       {t(link.labelKey)}
                     </Link>
@@ -386,7 +369,7 @@ export default function Navbar() {
                 </div>
               </div>
               <div>
-                <span className="block text-eyebrow font-semibold text-ember-600 uppercase mb-1">{t('nav.donate')}</span>
+                <span className="block text-xs font-semibold text-stone-600 mb-1">{t('nav.donate')}</span>
                 <div className="flex flex-col">
                   {[
                     { to: '/donate', labelKey: 'nav.oneTimeGift' },
@@ -401,7 +384,7 @@ export default function Navbar() {
                       key={link.to}
                       to={link.to}
                       onClick={closeMobile}
-                      className="py-2 text-sm font-medium text-stone-600 hover:text-ocean-700"
+                      className="py-2 text-sm font-medium text-stone-600 hover:text-ember-700"
                     >
                       {t(link.labelKey)}
                     </Link>
@@ -411,9 +394,9 @@ export default function Navbar() {
             </div>
           </details>
 
-          <div className="pt-3 flex flex-col space-y-3">
+          <div className="pt-3 flex flex-col gap-3">
             <LanguageSwitcher className="justify-center" />
-            <Button to="/volunteer" variant="volunteer" className="w-full" onClick={closeMobile}>
+            <Button to="/volunteer" variant="secondary" className="w-full" onClick={closeMobile}>
               {t('nav.becomeVolunteer')}
             </Button>
             <Button to="/donate" variant="primary" className="w-full" onClick={closeMobile}>
