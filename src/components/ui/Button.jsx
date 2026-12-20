@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 // pill shapes. `primary` (ember) is the action on light surfaces; `accent`
 // is the paper button for dark ink/photo bands; `secondary` is an ink outline.
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-60';
+  'motion-press inline-flex items-center justify-center gap-2 rounded-control font-semibold disabled:pointer-events-none disabled:opacity-60';
 
 const VARIANTS = {
   primary: 'bg-ember-600 text-white hover:bg-ember-700',

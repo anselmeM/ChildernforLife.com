@@ -47,7 +47,7 @@ export default function Contact() {
 
       <section className="py-12 sm:py-20 lg:py-24 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         {status === 'sent' ? (
-          <div className="bg-success-50 border border-success-200 rounded-panel p-10 text-center space-y-4">
+          <div className="motion-status bg-success-50 border border-success-200 rounded-panel p-10 text-center space-y-4">
             <h2 className="display text-2xl text-ocean-900">{t('contact.sentTitle')}</h2>
             <p className="text-stone-600 font-medium">{t('contact.sentBody')}</p>
             <Button to="/" variant="secondary" className="mt-4">

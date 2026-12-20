@@ -245,7 +245,7 @@ const Donate = () => {
                         {isTierSelected(tier.id) && (
                           <span
                             aria-hidden="true"
-                            className="w-5 h-5 rounded-control bg-ember-600 flex items-center justify-center text-white text-xs font-semibold shrink-0"
+                            className="motion-status w-5 h-5 rounded-control bg-ember-600 flex items-center justify-center text-white text-xs font-semibold shrink-0"
                           >
                             ✓
                           </span>

@@ -78,7 +78,7 @@ export default function PageHero({
           </Link>
         ) : null}
 
-        <div className="max-w-3xl text-white">
+        <div className="motion-page max-w-3xl text-white">
           {meta ? <div className="mb-3 flex items-center gap-3 text-meta text-sand-100">{meta}</div> : null}
           {eyebrow ? (
             <Eyebrow onDark className="mb-3">

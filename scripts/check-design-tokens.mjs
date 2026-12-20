@@ -34,6 +34,7 @@ const SHADOW = /\b(?:drop-)?shadow(?:-(?:sm|md|lg|xl|2xl|inner|none|\[[^\]]+\]))
 const TRANSITION_ALL = /\btransition-all\b/;
 const HOVER_SCALE = /\b(?:group-)?hover:(?:scale|-?translate)-[^\s"'`]+/;
 const UPPERCASE = /\buppercase\b/;
+const BANNED_MOTION = /\banimate-(?:bounce|ping|pulse)\b/;
 const LEGACY_RADIUS = /\brounded-(?:lg|xl|2xl|3xl|feature)\b/;
 const PILL = /\brounded-full\b/;
 const PILL_ALLOWED = /\banimate-spin\b|\bw-2\b.*\bh-2\b|\boverflow-hidden\b/;
@@ -111,6 +112,9 @@ for (const file of walk('src')) {
     if (UPPERCASE.test(code)) {
       report(file, lineNo, 'banned label style', 'uppercase — labels are sentence case');
     }
+    if (BANNED_MOTION.test(code)) {
+      report(file, lineNo, 'banned motion', 'animate-bounce/ping/pulse — use restrained motion classes');
+    }
     if (LEGACY_RADIUS.test(code)) {
       report(file, lineNo, 'legacy radius', 'rounded-lg/xl/2xl/3xl/feature — use rounded-control or rounded-panel');
     }
@@ -129,4 +133,4 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log('Design-token guardrail: clean (tokens only, flat Paper & Ink utilities, sentence-case labels, no shadows/gradients/blur/pills).');
+console.log('Design-token guardrail: clean (tokens only, flat Paper & Ink utilities, sentence-case labels, restrained motion, no shadows/gradients/blur/pills).');

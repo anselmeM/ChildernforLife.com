@@ -30,12 +30,12 @@ export default function LanguageDropdown() {
         className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ocean-900 hover:text-ember-700 transition-colors"
       >
         {current.label}
-        <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        <ChevronDown size={14} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
 
       <div
         role="menu"
-        className={`absolute right-0 mt-2 w-[150px] bg-white border border-sand-200 rounded-panel p-1.5 flex-col z-50 text-left ${open ? 'flex' : 'hidden'}`}
+        className={`motion-menu absolute right-0 mt-2 w-[150px] bg-white border border-sand-200 rounded-panel p-1.5 flex-col z-50 text-left ${open ? 'flex' : 'hidden'}`}
       >
         {LANGUAGES.map((lang) => (
           <button

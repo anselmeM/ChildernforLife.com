@@ -135,16 +135,33 @@ usual pairing — serif body copy is hard to read at UI sizes).
 captions/credits via `Figure`. No teal-duotone overlays; flat photo scrims
 only where text sits on an image.
 
+## Motion
+
+Motion is restrained and supports hierarchy, never attention:
+
+- `motion-page` — hero/title text settles 6px upward with a short fade (420ms);
+  never applied to photos or LCP images.
+- `motion-menu` — desktop navigation/language menus and the news filter panel
+  fade/drop 4px in 140ms.
+- `motion-status` and direct status/alert children — confirmations, validation
+  errors and selection ticks settle with a 180ms fade.
+- `motion-press` — `Button` uses a 160ms colour transition plus a subtle
+  active opacity press; inputs transition border/background/colour on focus.
+- Links and controls use named colour transitions (`transition-colors`), never
+  hover scale/translate. All durations collapse to `0.01ms` under
+  `prefers-reduced-motion: reduce` (including delays).
+
 ## Primitives (`src/components/ui/`)
 
 Prefer these over re-stating utility strings. If a page needs a variant that
 doesn't exist, extend the primitive — don't fork the markup.
 
-- **`Button`** — flat, sentence-case, `rounded-control`, weight 600:
-  `primary` (ember), `accent` (paper on dark ink/photo bands), `secondary`
-  (1px ink outline), `ocean` (solid teal), `quiet` (underlined text link),
-  `onDark` (light outline). Sizes `sm/md/lg` (minimum 12px). Renders a `Link`
-  with `to`, an `<a>` with `href`, else a `<button>`; other props forward.
+- **`Button`** — flat, sentence-case, `rounded-control`, weight 600, with
+  `motion-press` feedback: `primary` (ember), `accent` (paper on dark
+  ink/photo bands), `secondary` (1px ink outline), `ocean` (solid teal),
+  `quiet` (underlined text link), `onDark` (light outline). Sizes `sm/md/lg`
+  (minimum 12px). Renders a `Link` with `to`, an `<a>` with `href`, else a
+  `<button>`; other props forward.
 - **`Section`** — vertical band: `tone` (`shell`/`sand`/`mist`/`ocean`),
   `width` (`content`/`wide`/`narrow`), `spacing` (`default`/`tight`).
 - **`SectionTitle`** — eyebrow + heading + lede as one unit, `align` and
@@ -200,6 +217,8 @@ photo with caption) — intentionally not `PageHero`.
     sentence case with no wide tracking.
 11. **Retired brand tokens** — utility classes using `sun-*`, `maize-*` or
     `leaf-*` are banned in `src/`.
+12. **Loud motion** — `animate-bounce`, `animate-ping` and `animate-pulse` are
+    banned; use the restrained motion classes above and respect reduced motion.
 
 ### Allowlisted exceptions
 

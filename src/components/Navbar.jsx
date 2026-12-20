@@ -234,12 +234,12 @@ export default function Navbar() {
                     }`}
                   >
                     {t(menu.labelKey)}
-                    <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
 
                   {isOpen && (
                     <div
-                      className={`absolute top-full mt-1 ${menu.align === 'right' ? 'right-0' : 'left-0'} ${menu.width} bg-white border border-sand-200 rounded-panel p-5 z-50`}
+                      className={`motion-menu absolute top-full mt-1 ${menu.align === 'right' ? 'right-0' : 'left-0'} ${menu.width} bg-white border border-sand-200 rounded-panel p-5 z-50`}
                     >
                       <div className="grid grid-cols-2 gap-x-5 gap-y-1">
                         {menu.columns.map((column, idx) => (
@@ -323,7 +323,7 @@ export default function Navbar() {
             <details key={section.id} className="group border-b border-sand-200 pb-2">
               <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-semibold text-ocean-900 [&::-webkit-details-marker]:hidden">
                 <span>{t(section.labelKey)}</span>
-                <ChevronDown size={18} className="text-stone-600 transition-transform group-open:rotate-180" aria-hidden="true" />
+                <ChevronDown size={18} className="text-stone-600 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </summary>
               <div className="flex flex-col pb-2">
                 {section.links.map((link) => (
@@ -345,7 +345,7 @@ export default function Navbar() {
           <details className="group border-b border-sand-200 pb-2">
             <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-sm font-semibold text-ocean-900 [&::-webkit-details-marker]:hidden">
               <span>{t('nav.takeAction')}</span>
-              <ChevronDown size={18} className="text-stone-600 transition-transform group-open:rotate-180" aria-hidden="true" />
+              <ChevronDown size={18} className="text-stone-600 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
             </summary>
             <div className="space-y-4 pb-2 pt-1">
               <div>
