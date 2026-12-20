@@ -1,21 +1,14 @@
 import { useState } from 'react';
+import { expertiseAreas } from '../../shared/catalogues.js';
 import { useI18n } from '../i18n/useI18n';
 import Button from './ui/Button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Values stay the canonical English strings the API expects; labels localise.
-const EXPERTISE_OPTIONS = [
-  { value: 'Education & Literacy', labelKey: 'volunteerForm.expertise1' },
-  { value: 'Healthcare & Sanitation (WASH)', labelKey: 'volunteerForm.expertise2' },
-  { value: 'Renewable Energy & Technology', labelKey: 'volunteerForm.expertise3' },
-  { value: 'Sustainable Agriculture', labelKey: 'volunteerForm.expertise4' },
-  { value: 'Other / Administration', labelKey: 'volunteerForm.expertise5' },
-];
-
+// Option values are stable Expertise ids; display labels localise.
 export default function VolunteerApplyForm() {
   const { t } = useI18n();
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', expertise: EXPERTISE_OPTIONS[0].value, reason: '' });
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', expertise: expertiseAreas[0].id, reason: '' });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -52,7 +45,7 @@ export default function VolunteerApplyForm() {
 
       if (res.ok) {
         setStatus('success');
-        setForm({ firstName: '', lastName: '', email: '', expertise: EXPERTISE_OPTIONS[0].value, reason: '' });
+        setForm({ firstName: '', lastName: '', email: '', expertise: expertiseAreas[0].id, reason: '' });
       } else {
         setStatus('error');
         setErrorMessage(data.error || t('forms.errorSubmit'));
@@ -84,7 +77,7 @@ export default function VolunteerApplyForm() {
       <div>
         <label htmlFor="vol-expertise" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('volunteerForm.expertiseLabel')}</label>
         <select id="vol-expertise" name="expertise" value={form.expertise} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
-          {EXPERTISE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.labelKey)}</option>)}
+          {expertiseAreas.map((option) => <option key={option.id} value={option.id}>{t(option.labelKey)}</option>)}
         </select>
       </div>
       <div>

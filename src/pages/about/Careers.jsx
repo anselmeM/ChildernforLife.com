@@ -4,16 +4,16 @@ import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
 import Button from '../../components/ui/Button';
 import CareerApplyForm from '../../components/CareerApplyForm';
-import { OPENINGS, POSITION_OPTIONS } from '../../data/openings';
+import { openings, positions } from '../../../shared/catalogues.js';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function Careers() {
   const { t } = useI18n();
-  const [position, setPosition] = useState(POSITION_OPTIONS[POSITION_OPTIONS.length - 1]);
+  const [position, setPosition] = useState(positions[positions.length - 1].id);
   const formRef = useRef(null);
 
-  const applyFor = (title) => {
-    setPosition(title);
+  const applyFor = (id) => {
+    setPosition(id);
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -35,15 +35,15 @@ export default function Careers() {
           <div className="bg-sand-50 border border-sand-200 rounded-panel p-6 sm:p-8 space-y-6">
             <h2 className="display text-2xl text-ocean-900">{t('careers.openingsHeading')}</h2>
             <div className="divide-y divide-sand-200">
-              {OPENINGS.map((job) => (
-                <div key={job.title} className="py-4 flex flex-wrap justify-between items-center gap-4 first:pt-0 last:pb-0">
+              {openings.map((job) => (
+                <div key={job.id} className="py-4 flex flex-wrap justify-between items-center gap-4 first:pt-0 last:pb-0">
                   <div>
                     <h3 className="font-lora text-lg font-semibold text-ocean-900">{t(job.titleKey)}</h3>
                     <p className="text-meta text-stone-600 mt-1">
-                      {job.loc === 'Remote' ? t('careers.remote') : job.loc} • {t(job.typeKey)}
+                      {job.location === 'Remote' ? t('careers.remote') : job.location} • {t(job.typeKey)}
                     </p>
                   </div>
-                  <Button type="button" variant="primary" size="sm" onClick={() => applyFor(job.title)}>
+                  <Button type="button" variant="primary" size="sm" onClick={() => applyFor(job.id)}>
                     {t('careers.applyNow')}
                   </Button>
                 </div>

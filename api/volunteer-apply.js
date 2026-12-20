@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { rejectIfRateLimited } from './lib/rateLimit.js';
+import { expertiseById } from '../shared/catalogues.js';
 
 if (!process.env.RESEND_API_KEY) {
   throw new Error('Missing required environment variable: RESEND_API_KEY');
@@ -11,14 +12,6 @@ const TO_EMAIL = 'info@childrenforlife.com';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_LENGTH = 200;
 const MAX_REASON_LENGTH = 2000;
-
-const EXPERTISE_OPTIONS = [
-  'Education & Literacy',
-  'Healthcare & Sanitation (WASH)',
-  'Renewable Energy & Technology',
-  'Sustainable Agriculture',
-  'Other / Administration',
-];
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -48,7 +41,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
 
-    const expertiseValue = EXPERTISE_OPTIONS.includes(expertise) ? expertise : '';
+    const expertiseValue = typeof expertise === 'string' ? expertiseById(expertise) : undefined;
     if (!expertiseValue) {
       return res.status(400).json({ error: 'Please choose an area of expertise.' });
     }
@@ -64,7 +57,7 @@ export default async function handler(req, res) {
         <h2>New Volunteer Application</h2>
         <p><strong>Name:</strong> ${escapeHtml(firstName.trim())} ${escapeHtml(lastName.trim())}</p>
         <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
-        <p><strong>Area of expertise:</strong> ${escapeHtml(expertiseValue)}</p>
+        <p><strong>Area of expertise:</strong> ${escapeHtml(expertiseValue.name)}</p>
         ${reasonText ? `<p><strong>Why they want to volunteer:</strong></p><p>${escapeHtml(reasonText).replace(/\n/g, '<br>')}</p>` : ''}
         <hr>
         <p style="color:#888;font-size:12px;">Sent from the childrenforlife.com volunteer page</p>

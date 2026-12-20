@@ -1,6 +1,14 @@
 import Stripe from 'stripe';
 import { resolveOrigin } from './lib/origin.js';
 import { rejectIfRateLimited } from './lib/rateLimit.js';
+import {
+  DONATION_CURRENCY,
+  VALIDATION_REASONS,
+  campaignBySlug,
+  designationById,
+  giftFrequencies,
+  quoteDonation,
+} from '../shared/catalogues.js';
 
 const requiredVars = ['STRIPE_SECRET_KEY'];
 const missing = requiredVars.filter(v => !process.env[v]);
@@ -11,44 +19,20 @@ if (missing.length) {
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-// Donation bounds: at least $1.00, at most $100,000 per transaction.
-const MIN_AMOUNT_CENTS = 100;
-const MAX_AMOUNT_CENTS = 10_000_000;
-
-// The currency is decided here, not by the client. Donations are priced in TZS
-// and charged in USD; a client-supplied currency could otherwise be a
-// zero-decimal one (e.g. JPY), silently reinterpreting unit_amount.
-const CURRENCY = 'usd';
-
-// Only these product names may appear on Stripe's hosted page. Previously any
-// client string was accepted, so anyone could mint a legitimate-looking Stripe
-// payment page on this account with attacker-chosen text ("Children for Life
-// Emergency Food Fund"). The names come from the donate page's tier list; the
-// parity assertion in src/test/api/checkout.test.js fails CI if they drift.
-const ALLOWED_TIER_NAMES = new Set([
-  'Starter Support',
-  'Core Care',
-  'Strong Foundation',
-  'Whole Home Sponsor',
-  'Custom Donation',
-]);
-const MAX_TIER_NAME_LENGTH = 120;
-const MAX_TIER_DESC_LENGTH = 500;
-
-// Keep in sync with src/data/campaigns.js slugs. Only known campaigns are
-// accepted as metadata — never trust arbitrary client values here.
-const ALLOWED_CAMPAIGNS = new Set([
-  'solar-powered-futures',
-  'clean-water-schools',
-  'girls-stem-scholarships',
-]);
-
-// Sponsorship designations the donate page can send. The label becomes the
-// Stripe product name, so arbitrary client text never reaches the checkout page.
-const ALLOWED_DESIGNATIONS = new Map([
-  ['child-sponsorship', 'Child Sponsorship'],
-  ['class-sponsorship', 'Class Sponsorship (30 students)'],
-]);
+function checkoutErrorMessage(reason) {
+  switch (reason) {
+    case VALIDATION_REASONS.UNKNOWN_TIER:
+      return 'Unknown donation tier.';
+    case VALIDATION_REASONS.INVALID_FREQUENCY:
+      return 'Please choose a monthly or one-off gift.';
+    case VALIDATION_REASONS.UNKNOWN_CAMPAIGN:
+      return 'Unknown campaign.';
+    case VALIDATION_REASONS.UNKNOWN_DESIGNATION:
+      return 'Unknown designation.';
+    default:
+      return 'Donation amount must be between $1 and $100,000.';
+  }
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -58,39 +42,44 @@ export default async function handler(req, res) {
   if (rejectIfRateLimited(req, res)) return;
 
   try {
-    const { amount, currency, frequency, tierName, tierDesc, campaign, tribute, designation: rawDesignation } = req.body || {};
-    const amountInCents = Math.round(Number(amount));
-
-    if (!Number.isFinite(amountInCents) || amountInCents < MIN_AMOUNT_CENTS || amountInCents > MAX_AMOUNT_CENTS) {
-      return res.status(400).json({ error: 'Donation amount must be between $1 and $100,000.' });
+    const body = req.body || {};
+    const legacyFields = ['amount', 'currency', 'tierName', 'tierDesc'];
+    if (legacyFields.some((key) => Object.prototype.hasOwnProperty.call(body, key))) {
+      return res.status(400).json({ error: 'Unsupported checkout payload.' });
     }
 
-    if (currency !== undefined && String(currency).toLowerCase() !== CURRENCY) {
-      return res.status(400).json({ error: 'Unsupported currency.' });
+    const { tierId, customTzs, frequency, campaign, designation: rawDesignation, tribute } = body;
+
+    if (typeof frequency !== 'string' || !giftFrequencies.includes(frequency)) {
+      return res.status(400).json({ error: checkoutErrorMessage(VALIDATION_REASONS.INVALID_FREQUENCY) });
     }
 
+    const quote = quoteDonation({ tierId, customTzs });
+    if (!quote.ok) {
+      return res.status(400).json({ error: checkoutErrorMessage(quote.reason) });
+    }
+
+    let campaignSlug = '';
+    if (campaign !== undefined && campaign !== null && campaign !== '') {
+      if (typeof campaign !== 'string' || !campaignBySlug(campaign)) {
+        return res.status(400).json({ error: checkoutErrorMessage(VALIDATION_REASONS.UNKNOWN_CAMPAIGN) });
+      }
+      campaignSlug = campaign;
+    }
+
+    let designationId = '';
+    if (rawDesignation !== undefined && rawDesignation !== null && rawDesignation !== '') {
+      if (typeof rawDesignation !== 'string' || !designationById(rawDesignation)) {
+        return res.status(400).json({ error: checkoutErrorMessage(VALIDATION_REASONS.UNKNOWN_DESIGNATION) });
+      }
+      designationId = rawDesignation;
+    }
+
+    const designation = designationId ? designationById(designationId) : null;
     const isSubscription = frequency === 'monthly';
-    const requestedName = typeof tierName === 'string' ? tierName.trim() : '';
-
-    if (requestedName && !ALLOWED_TIER_NAMES.has(requestedName)) {
-      return res.status(400).json({ error: 'Unknown donation tier.' });
-    }
-
-    // Never fall back to client text: the server picks its own default.
-    const designation =
-      typeof rawDesignation === 'string' && ALLOWED_DESIGNATIONS.has(rawDesignation) ? rawDesignation : '';
-    const productName =
-      (designation && ALLOWED_DESIGNATIONS.get(designation)) ||
-      requestedName ||
-      (isSubscription ? 'Monthly Donation' : 'One-Time Donation');
-    const productDescription =
-      typeof tierDesc === 'string' ? tierDesc.trim().slice(0, MAX_TIER_DESC_LENGTH) : '';
-
-    if (productName.length > MAX_TIER_NAME_LENGTH) {
-      return res.status(400).json({ error: 'Unknown donation tier.' });
-    }
-
-    const campaignSlug = typeof campaign === 'string' && ALLOWED_CAMPAIGNS.has(campaign) ? campaign : '';
+    const productName = designation?.label || quote.tier.name;
+    const productDescription = quote.tier.focus;
+    const amountInCents = quote.amountInCents;
     const campaignPrefix = campaignSlug ? `${campaignSlug} · ` : '';
 
     // Tribute details are free text from the client — sanitize (strings only,
@@ -112,7 +101,7 @@ export default async function handler(req, res) {
     const sessionMetadata = {
       source: 'childrenforlife.com',
       ...(campaignSlug ? { campaign: campaignSlug } : {}),
-      ...(designation ? { designation } : {}),
+      ...(designationId ? { designation: designationId } : {}),
       ...tributeMeta,
     };
 
@@ -126,7 +115,7 @@ export default async function handler(req, res) {
         line_items: [
           {
             price_data: {
-              currency: CURRENCY,
+              currency: DONATION_CURRENCY,
               product_data: {
                 name: `${campaignPrefix}${productName}`,
                 description: productDescription,
@@ -150,7 +139,7 @@ export default async function handler(req, res) {
       line_items: [
         {
           price_data: {
-            currency: CURRENCY,
+            currency: DONATION_CURRENCY,
             product_data: {
               name: `${campaignPrefix}${productName}`,
               description: productDescription,

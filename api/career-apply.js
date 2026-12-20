@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { rejectIfRateLimited } from './lib/rateLimit.js';
+import { positionById } from '../shared/catalogues.js';
 
 if (!process.env.RESEND_API_KEY) {
   throw new Error('Missing required environment variable: RESEND_API_KEY');
@@ -11,14 +12,6 @@ const TO_EMAIL = 'info@childrenforlife.com';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_LENGTH = 200;
 const MAX_NOTE_LENGTH = 2000;
-
-// Keep in sync with the openings listed on the Careers page.
-const POSITION_OPTIONS = [
-  'Senior Program Manager (WASH)',
-  'Monitoring & Evaluation (M&E) Specialist',
-  'Communications & Media Relations Officer',
-  'General application',
-];
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -48,7 +41,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
 
-    const positionValue = POSITION_OPTIONS.includes(position) ? position : '';
+    const positionValue = typeof position === 'string' ? positionById(position) : undefined;
     if (!positionValue) {
       return res.status(400).json({ error: 'Please choose a position.' });
     }
@@ -59,12 +52,12 @@ export default async function handler(req, res) {
       from: 'Children for Life <contact@childrenforlife.com>',
       to: [TO_EMAIL],
       replyTo: email.trim(),
-      subject: `Job Application: ${positionValue}`,
+      subject: `Job Application: ${positionValue.title}`,
       html: `
         <h2>New Job Application</h2>
         <p><strong>Name:</strong> ${escapeHtml(firstName.trim())} ${escapeHtml(lastName.trim())}</p>
         <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
-        <p><strong>Position:</strong> ${escapeHtml(positionValue)}</p>
+        <p><strong>Position:</strong> ${escapeHtml(positionValue.title)}</p>
         ${noteText ? `<p><strong>Cover note:</strong></p><p>${escapeHtml(noteText).replace(/\n/g, '<br>')}</p>` : ''}
         <hr>
         <p style="color:#888;font-size:12px;">Sent from the childrenforlife.com careers page</p>
