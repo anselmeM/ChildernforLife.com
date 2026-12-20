@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/volunteers_tree-Ba3nnHFM.jpg`;export{e as t};

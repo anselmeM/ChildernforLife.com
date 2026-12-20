@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/children_bags-D9ivSpp6.jpg`;export{e as t};

@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/community_gifts-DGA2Zohj.jpg`;export{e as t};

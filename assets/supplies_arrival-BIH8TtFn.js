@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/supplies_arrival-DEk2RCU2.jpg`;export{e as t};

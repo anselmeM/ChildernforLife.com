@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/volunteer_water-EmvTEz8a.jpg`;export{e as t};

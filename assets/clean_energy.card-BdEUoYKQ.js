@@ -1,1 +1,0 @@
-var e=`/ChildernforLife.com/assets/clean_energy.card-DBdR4Zx_.webp`;export{e as t};

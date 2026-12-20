@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/girls_gifts-C9NegOp6.jpg`;export{e as t};

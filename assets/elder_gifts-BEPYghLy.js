@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/elder_gifts-Bh4G-mWN.jpg`;export{e as t};

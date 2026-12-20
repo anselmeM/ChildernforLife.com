@@ -1,1 +1,0 @@
-import{n as e,x as t}from"./index-BRtjt5v8.js";t();var n=e();function r({children:e,onDark:t=!1,className:r=``}){return e?(0,n.jsx)(`span`,{className:`block text-[11px] font-black uppercase tracking-[0.2em] ${t?`text-maize-400`:`text-ember-600`} ${r}`,children:e}):null}export{r as t};

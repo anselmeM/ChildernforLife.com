@@ -1,0 +1,1 @@
+var e=`/ChildernforLife.com/assets/volunteer_outdoors-DeHtQGzd.jpg`;export{e as t};
