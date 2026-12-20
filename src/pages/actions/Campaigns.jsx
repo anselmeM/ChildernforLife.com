@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
-import ProgressBar from '../../components/ProgressBar';
+import Button from '../../components/ui/Button';
 import { campaigns } from '../../data/campaigns';
 import { useI18n } from '../../i18n/useI18n';
 
@@ -21,44 +20,42 @@ export default function Campaigns() {
         eyebrow={t('nav.takeAction')}
         title={t('campaigns.title')}
         lede={t('campaigns.lede')}
-        overlayClassName="bg-ocean-700/70"
         back={{ to: '/', label: t('common.backToHome') }}
       />
 
       <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {campaigns.map((campaign) => (
-            <div key={campaign.slug} className="bg-white border border-sand-200 rounded-card overflow-hidden hover:shadow-lg transition-shadow flex flex-col justify-between">
+            <article key={campaign.slug} className="bg-white border border-sand-200 rounded-panel overflow-hidden flex flex-col justify-between">
               <div>
-                <Link to={`/campaigns/${campaign.slug}`}>
-                  <picture>
-                    <source srcSet={campaign.imgCard} type="image/webp" />
-                    <img loading="lazy" src={campaign.img} alt={t(campaign.nameKey)} className="w-full h-48 object-cover" />
-                  </picture>
+                <Link to={`/campaigns/${campaign.slug}`} className="block">
+                  <img
+                    loading="lazy"
+                    src={campaign.imgCard || campaign.img}
+                    alt={t(campaign.nameKey)}
+                    className="w-full aspect-[4/3] object-cover"
+                  />
                 </Link>
                 <div className="p-6">
-                  <h2 className="text-lg font-bold text-ocean-900 mb-1">
-                    <Link to={`/campaigns/${campaign.slug}`} className="hover:text-ocean-700 transition-colors">{t(campaign.nameKey)}</Link>
+                  <h2 className="font-lora text-xl font-semibold text-ocean-900 mb-2">
+                    <Link to={`/campaigns/${campaign.slug}`} className="hover:text-ember-700 transition-colors">
+                      {t(campaign.nameKey)}
+                    </Link>
                   </h2>
-                  <p className="text-stone-600 font-medium text-xs leading-relaxed mb-5">{t(campaign.taglineKey)}</p>
-                  <ProgressBar raised={campaign.raised} goal={campaign.goal} />
+                  <p className="text-sm text-stone-600 leading-relaxed">
+                    {t(campaign.taglineKey)}
+                  </p>
                 </div>
               </div>
               <div className="p-6 pt-0 flex gap-3">
-                <Link
-                  to={`/donate?campaign=${campaign.slug}`}
-                  className="flex-1 bg-ember-600 text-white font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-xl text-center hover:bg-ember-700 transition-colors"
-                >
+                <Button to={`/donate?campaign=${campaign.slug}`} variant="primary" size="sm" className="flex-1">
                   {t('nav.donate')}
-                </Link>
-                <Link
-                  to={`/campaigns/${campaign.slug}`}
-                  className="flex items-center justify-center gap-1 border border-ocean-700 text-eyebrow font-semibold text-ocean-700 uppercase px-4 py-3 rounded-xl hover:bg-ocean-700 hover:text-white transition-colors"
-                >
-                  {t('campaigns.detailsButton')} <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </Button>
+                <Button to={`/campaigns/${campaign.slug}`} variant="secondary" size="sm" className="flex-1 justify-center">
+                  {t('campaigns.detailsButton')}
+                </Button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>

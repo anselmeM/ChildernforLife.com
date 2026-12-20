@@ -312,7 +312,7 @@ const AfricaMap = ({ activeCountry = 'benin' }) => {
     <svg
       viewBox="100 0 850 1000"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-full drop-shadow-xl"
+      className="w-full h-full"
     >
       {/* Ocean background */}
       <rect x="100" y="0" width="850" height="1000" rx="12" style={{ fill: bgColor }} />

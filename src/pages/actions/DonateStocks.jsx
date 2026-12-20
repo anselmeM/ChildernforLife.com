@@ -1,12 +1,10 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import giftBox from '../../assets/gift_box.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Button from '../../components/ui/Button';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function DonateStocks() {
-  const navigate = useNavigate();
   const { t } = useI18n();
 
   return (
@@ -21,16 +19,16 @@ export default function DonateStocks() {
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto space-y-8">
-          <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('stocks.intro')}</p>
-          <div className="bg-sand-50 rounded-feature p-8 border border-sand-200 space-y-4">
-            <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('stocks.howTo')}</h2>
+          <p className="text-lede text-stone-600 font-medium leading-relaxed">{t('stocks.intro')}</p>
+          <div className="bg-sand-50 rounded-panel p-6 sm:p-8 border border-sand-200 space-y-4">
+            <h2 className="display text-2xl text-ocean-900">{t('stocks.howTo')}</h2>
             <ol className="list-decimal pl-6 space-y-3 text-stone-600 font-medium text-body leading-relaxed">
               <li>{t('stocks.step1')}</li>
               <li>{t('stocks.step2')}</li>
               <li>{t('stocks.step3')}</li>
             </ol>
             <div className="pt-4">
-              <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider inline-block">{t('stocks.requestForm')}</button>
+              <Button to="/contact" variant="primary">{t('stocks.requestForm')}</Button>
             </div>
           </div>
         </div>

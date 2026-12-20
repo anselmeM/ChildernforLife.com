@@ -1,4 +1,3 @@
-import React from 'react';
 import outreachHall from '../../assets/outreach_hall.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
@@ -18,26 +17,28 @@ export default function WhereWeWork() {
         back={{ to: '/', label: t('common.backToHome') }}
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-12">
-          <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('where.intro1')}</p>
-          <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('where.intro2')}</p>
-          <div className="bg-sand-50 border border-sand-200 rounded-feature p-8 space-y-6">
-            <h2 className="text-xl font-bold text-ocean-900">{t('where.presenceTitle')}</h2>
+        <div className="space-y-10">
+          <div className="space-y-4 max-w-4xl">
+            <p className="text-lede text-stone-600 font-medium leading-relaxed">{t('where.intro1')}</p>
+            <p className="text-body text-stone-600 font-medium leading-relaxed">{t('where.intro2')}</p>
+          </div>
+          <div className="bg-sand-50 border border-sand-200 rounded-panel p-6 sm:p-8 space-y-6">
+            <h2 className="display text-2xl text-ocean-900">{t('where.presenceTitle')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-card p-6 border border-sand-100 shadow-sm">
-                <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.eastAfrica')}</h3>
-                <p className="text-stone-600 font-medium text-xs leading-relaxed">{t('where.eastCountries')}</p>
-                <p className="text-stone-600 font-medium text-xs mt-2">{t('where.eastFocus')}</p>
+              <div className="bg-white rounded-panel p-6 border border-sand-200">
+                <h3 className="font-lora text-lg font-semibold text-ocean-900 mb-2">{t('where.eastAfrica')}</h3>
+                <p className="text-body-sm text-stone-600 font-medium leading-relaxed">{t('where.eastCountries')}</p>
+                <p className="text-body-sm text-stone-600 font-medium mt-2 leading-relaxed">{t('where.eastFocus')}</p>
               </div>
-              <div className="bg-white rounded-card p-6 border border-sand-100 shadow-sm">
-                <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.westAfrica')}</h3>
-                <p className="text-stone-600 font-medium text-xs leading-relaxed">{t('where.westCountries')}</p>
-                <p className="text-stone-600 font-medium text-xs mt-2">{t('where.westFocus')}</p>
+              <div className="bg-white rounded-panel p-6 border border-sand-200">
+                <h3 className="font-lora text-lg font-semibold text-ocean-900 mb-2">{t('where.westAfrica')}</h3>
+                <p className="text-body-sm text-stone-600 font-medium leading-relaxed">{t('where.westCountries')}</p>
+                <p className="text-body-sm text-stone-600 font-medium mt-2 leading-relaxed">{t('where.westFocus')}</p>
               </div>
-              <div className="bg-white rounded-card p-6 border border-sand-100 shadow-sm">
-                <h3 className="font-lora font-bold text-ocean-700 text-base mb-2">{t('where.centralAfrica')}</h3>
-                <p className="text-stone-600 font-medium text-xs leading-relaxed">{t('where.centralCountries')}</p>
-                <p className="text-stone-600 font-medium text-xs mt-2">{t('where.centralFocus')}</p>
+              <div className="bg-white rounded-panel p-6 border border-sand-200">
+                <h3 className="font-lora text-lg font-semibold text-ocean-900 mb-2">{t('where.centralAfrica')}</h3>
+                <p className="text-body-sm text-stone-600 font-medium leading-relaxed">{t('where.centralCountries')}</p>
+                <p className="text-body-sm text-stone-600 font-medium mt-2 leading-relaxed">{t('where.centralFocus')}</p>
               </div>
             </div>
           </div>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import boyGift from '../../assets/boy_gift.jpg';
 import useContentItems from '../../hooks/useContentItems';
@@ -21,24 +20,28 @@ export default function ImpactStories() {
         back={{ to: '/', label: t('common.backToHome') }}
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {stories.map((story) => (
-            <Link key={story.slug} to={`/stories/${story.slug}`} className="bg-white border border-sand-200 rounded-card overflow-hidden hover:shadow-lg transition-shadow flex flex-col justify-between group">
-              <div>
-                <picture>
-                  <source srcSet={story.imgCard} type="image/webp" />
-                  <img loading="lazy" src={story.img} className="w-full h-52 object-cover" alt={story.title} />
-                </picture>
-                <div className="p-6">
-                  <span className="text-eyebrow font-semibold text-ocean-700 uppercase bg-sand-100 px-2.5 py-1 rounded">{story.tag}</span>
-                  <h2 className="text-xl font-bold text-ocean-900 mt-4 mb-2 group-hover:text-ocean-700 transition-colors">{story.title}</h2>
-                  <p className="text-stone-600 font-medium text-xs leading-relaxed">{story.excerpt}</p>
-                </div>
-              </div>
-              <div className="p-6 pt-0">
-                <span className="text-eyebrow font-semibold text-ocean-700 uppercase group-hover:underline">{t('stories.readStory')}</span>
-              </div>
-            </Link>
+            <article key={story.slug} className="border-t border-sand-200 pt-5">
+              <Link to={`/stories/${story.slug}`} className="block group">
+                <img
+                  loading="lazy"
+                  src={story.imgCard || story.img}
+                  className="w-full aspect-[4/3] object-cover mb-4"
+                  alt=""
+                />
+                <span className="text-meta font-semibold text-ember-700">{story.tag}</span>
+                <h2 className="font-lora text-xl sm:text-2xl font-semibold text-ocean-900 mt-2 mb-3 leading-snug group-hover:text-ember-700 transition-colors">
+                  {story.title}
+                </h2>
+                {story.excerpt ? (
+                  <p className="text-body-sm text-stone-600 leading-relaxed mb-3">{story.excerpt}</p>
+                ) : null}
+                <span className="text-body-sm font-semibold text-ember-700 underline underline-offset-4">
+                  {t('stories.readStory')}
+                </span>
+              </Link>
+            </article>
           ))}
         </div>
       </section>

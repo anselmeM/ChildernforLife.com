@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import { OPENINGS, POSITION_OPTIONS } from '../data/openings';
 import { useI18n } from '../i18n/useI18n';
 import Button from './ui/Button';
@@ -63,33 +62,33 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
     }
   };
 
-  const inputClass = 'w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700';
+  const inputClass = 'w-full border border-sand-200 rounded-control px-3.5 py-2.5 text-sm font-medium bg-white focus:outline-none focus:border-ocean-900';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 rounded-feature p-8 shadow-sm" noValidate>
-      <h3 className="text-xl font-bold text-ocean-900">{t('career.title')}</h3>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-white border border-sand-200 rounded-panel p-6 sm:p-8" noValidate>
+      <h3 className="font-lora text-xl font-semibold text-ocean-900">{t('career.title')}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="career-firstname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
+          <label htmlFor="career-firstname" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('forms.firstName')}</label>
           <input id="career-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="career-lastname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
+          <label htmlFor="career-lastname" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('forms.lastName')}</label>
           <input id="career-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="career-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
+        <label htmlFor="career-email" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('forms.emailAddress')}</label>
         <input id="career-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="career-position" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('career.positionLabel')}</label>
+        <label htmlFor="career-position" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('career.positionLabel')}</label>
         <select id="career-position" name="position" value={form.position} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
           {positionOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="career-note" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('career.coverNote')}</label>
+        <label htmlFor="career-note" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('career.coverNote')}</label>
         <textarea id="career-note" name="note" rows={4} value={form.note} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
@@ -97,12 +96,8 @@ export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POS
         {status === 'submitting' ? t('forms.submitting') : t('forms.submitApplication')}
       </Button>
 
-      <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
-        {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-success-700">
-            <CheckCircle2 className="w-4 h-4" /> {t('career.success')}
-          </span>
-        )}
+      <p role="status" aria-live="polite" className="text-sm font-medium min-h-5">
+        {status === 'success' && <span className="text-success-700">{t('career.success')}</span>}
         {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}
       </p>
     </form>

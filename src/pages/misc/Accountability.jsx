@@ -1,12 +1,10 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import giftBags from '../../assets/gift_bags.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Button from '../../components/ui/Button';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function Accountability() {
-  const navigate = useNavigate();
   const { t } = useI18n();
 
   const funds = [
@@ -14,8 +12,6 @@ export default function Accountability() {
     { pct: '10%', label: t('accountability.fund2Label') },
     { pct: '15%', label: t('accountability.fund3Label') },
   ];
-
-  const docs = [t('accountability.doc1'), t('accountability.doc2'), t('accountability.doc3')];
 
   return (
     <div className="bg-white min-h-screen">
@@ -28,33 +24,24 @@ export default function Accountability() {
         back={{ to: '/', label: t('common.backToHome') }}
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('accountability.intro')}</p>
+        <p className="text-lede text-stone-600 font-medium leading-relaxed">{t('accountability.intro')}</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {funds.map((item) => (
-            <div key={item.pct} className="bg-sand-50 border border-ocean-700/15 rounded-feature p-6 text-center">
-              <p className="text-3xl font-bold text-ocean-700">{item.pct}</p>
-              <p className="text-stone-600 font-medium text-xs leading-relaxed mt-2">{item.label}</p>
+            <div key={item.pct} className="bg-sand-50 border border-sand-200 rounded-panel p-6 text-center">
+              <p className="font-lora text-3xl font-semibold text-ember-700">{item.pct}</p>
+              <p className="text-stone-600 font-medium text-body-sm leading-relaxed mt-2">{item.label}</p>
             </div>
           ))}
         </div>
-        <div className="bg-sand-50 border border-sand-200 p-8 rounded-feature space-y-4">
-          <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('accountability.accreditationTitle')}</h2>
-          <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.accreditationText')}</p>
-        </div>
-        <div className="bg-sand-50 border border-sand-200 p-8 rounded-feature space-y-4">
-          <h2 className="text-xl font-bold text-ocean-900 mb-2">{t('accountability.auditTitle')}</h2>
+        <div className="bg-sand-50 border border-sand-200 p-6 sm:p-8 rounded-panel space-y-4">
+          <h2 className="display text-2xl text-ocean-900">{t('accountability.auditTitle')}</h2>
           <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.auditText')}</p>
         </div>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-ocean-900">{t('accountability.financialTitle')}</h2>
+        <div className="bg-white border border-sand-200 p-6 sm:p-8 rounded-panel space-y-4">
+          <h2 className="display text-2xl text-ocean-900">{t('accountability.financialTitle')}</h2>
           <p className="text-stone-600 font-medium text-body leading-relaxed">{t('accountability.financialText')}</p>
-          <div className="divide-y divide-sand-200">
-            {docs.map((doc, idx) => (
-              <div key={idx} className="py-4 flex flex-wrap justify-between items-center gap-2 first:pt-0 last:pb-0">
-                <span className="font-bold text-ocean-900">{doc}</span>
-                <button onClick={() => navigate('/contact')} className="bg-ocean-700 hover:bg-ocean-800 text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">{t('accountability.requestCopy')}</button>
-              </div>
-            ))}
+          <div className="pt-2">
+            <Button to="/contact" variant="primary">{t('footer.contactUs')}</Button>
           </div>
         </div>
       </section>

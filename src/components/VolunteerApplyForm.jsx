@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import Button from './ui/Button';
 
@@ -64,32 +63,32 @@ export default function VolunteerApplyForm() {
     }
   };
 
-  const inputClass = 'w-full border border-sand-200 rounded-lg px-4 py-3 font-semibold focus:outline-none focus:border-ocean-700';
+  const inputClass = 'w-full border border-sand-200 rounded-control px-3.5 py-2.5 text-sm font-medium bg-white focus:outline-none focus:border-ocean-900';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-sand-50 border border-sand-200 p-8 rounded-feature shadow-sm" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-white border border-sand-200 p-6 sm:p-8 rounded-panel" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="vol-firstname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.firstName')}</label>
+          <label htmlFor="vol-firstname" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('forms.firstName')}</label>
           <input id="vol-firstname" name="firstName" type="text" autoComplete="given-name" value={form.firstName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="vol-lastname" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.lastName')}</label>
+          <label htmlFor="vol-lastname" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('forms.lastName')}</label>
           <input id="vol-lastname" name="lastName" type="text" autoComplete="family-name" value={form.lastName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="vol-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('forms.emailAddress')}</label>
+        <label htmlFor="vol-email" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('forms.emailAddress')}</label>
         <input id="vol-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
       <div>
-        <label htmlFor="vol-expertise" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('volunteerForm.expertiseLabel')}</label>
+        <label htmlFor="vol-expertise" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('volunteerForm.expertiseLabel')}</label>
         <select id="vol-expertise" name="expertise" value={form.expertise} onChange={handleChange} disabled={status === 'submitting'} className={`${inputClass} bg-white`}>
           {EXPERTISE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.labelKey)}</option>)}
         </select>
       </div>
       <div>
-        <label htmlFor="vol-reason" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-2">{t('volunteerForm.reasonLabel')}</label>
+        <label htmlFor="vol-reason" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('volunteerForm.reasonLabel')}</label>
         <textarea id="vol-reason" name="reason" rows={4} value={form.reason} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
       </div>
 
@@ -97,12 +96,8 @@ export default function VolunteerApplyForm() {
         {status === 'submitting' ? t('forms.submitting') : t('forms.submitApplication')}
       </Button>
 
-      <p role="status" aria-live="polite" className="text-sm font-bold min-h-5">
-        {status === 'success' && (
-          <span className="inline-flex items-center gap-1.5 text-success-700">
-            <CheckCircle2 className="w-4 h-4" /> {t('volunteerForm.success')}
-          </span>
-        )}
+      <p role="status" aria-live="polite" className="text-sm font-medium min-h-5">
+        {status === 'success' && <span className="text-success-700">{t('volunteerForm.success')}</span>}
         {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}
       </p>
     </form>

@@ -9,7 +9,7 @@ const TONES = {
 };
 
 /**
- * Flat editorial surface primitive. 10px `rounded-card` panel; depth comes
+ * Flat editorial surface primitive. 10px `rounded-panel` panel; depth comes
  * from a 1px border, never a shadow.
  */
 export default function Card({ as: Tag = 'div', tone = 'shell', padding = 'default', className = '', children, ...rest }) {
@@ -17,7 +17,7 @@ export default function Card({ as: Tag = 'div', tone = 'shell', padding = 'defau
 
   return (
     <Tag
-      className={`rounded-card border ${TONES[tone] ?? TONES.shell} ${spacing} ${className}`}
+      className={`rounded-panel border ${TONES[tone] ?? TONES.shell} ${spacing} ${className}`}
       {...rest}
     >
       {children}

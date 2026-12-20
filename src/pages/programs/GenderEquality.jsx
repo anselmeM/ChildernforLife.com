@@ -1,7 +1,7 @@
-import React from 'react';
 import girlsGifts from '../../assets/girls_gifts.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Figure from '../../components/ui/Figure';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function GenderEquality() {
@@ -19,16 +19,17 @@ export default function GenderEquality() {
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-12">
-          <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('programs.gender.intro')}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-ocean-900">{t('programs.gender.h2')}</h2>
+          <p className="text-lede text-stone-600 font-medium leading-relaxed max-w-4xl">
+            {t('programs.gender.intro')}
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <h2 className="display text-2xl sm:text-3xl text-ocean-900">{t('programs.gender.h2')}</h2>
               <p className="text-stone-600 font-medium text-body leading-relaxed">{t('programs.gender.p1')}</p>
               <p className="text-stone-600 font-medium text-body leading-relaxed">{t('programs.gender.p2')}</p>
             </div>
-            <div className="relative">
-              <div className="absolute inset-0 bg-sun-500/30 rounded-card translate-x-2 translate-y-2 -z-10"></div>
-              <img loading="lazy" src={girlsGifts} alt={t('programs.gender.imageAlt')} className="rounded-card shadow-md w-full h-auto" />
+            <div className="lg:col-span-6">
+              <Figure src={girlsGifts} alt={t('programs.gender.imageAlt')} ratio="aspect-[4/3]" />
             </div>
           </div>
         </div>

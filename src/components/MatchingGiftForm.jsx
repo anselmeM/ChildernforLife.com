@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Briefcase, CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import Button from './ui/Button';
 
@@ -60,41 +59,36 @@ export default function MatchingGiftForm() {
     }
   };
 
-  const inputClass = 'w-full border border-sand-200 rounded-xl px-3.5 py-2.5 text-xs font-bold focus:outline-none focus:border-ocean-700 bg-white';
+  const inputClass = 'w-full border border-sand-200 rounded-control px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-ocean-900 bg-white';
 
   return (
-    <div className="bg-white border border-sand-200 rounded-feature p-6 shadow-sm space-y-4">
-      <div className="flex items-start gap-2.5">
-        <span className="w-8 h-8 bg-ocean-700/10 text-ocean-700 rounded-full flex items-center justify-center shrink-0">
-          <Briefcase className="w-4 h-4" />
-        </span>
-        <div>
-          <h3 className="text-body-sm uppercase font-bold text-ocean-700 tracking-wider">{t('matching.title')}</h3>
-          <p className="text-stone-600 font-medium text-meta leading-relaxed mt-1">
-            {t('matching.intro')}
-          </p>
-        </div>
+    <div className="bg-white border border-sand-200 rounded-panel p-6 space-y-4">
+      <div>
+        <h3 className="font-lora text-lg font-semibold text-ocean-900 mb-1">{t('matching.title')}</h3>
+        <p className="text-sm text-stone-600 leading-relaxed">
+          {t('matching.intro')}
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div>
-          <label htmlFor="matching-name" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('matching.nameLabel')}</label>
+          <label htmlFor="matching-name" className="block text-eyebrow font-semibold text-stone-600 mb-1">{t('matching.nameLabel')}</label>
           <input id="matching-name" name="employeeName" type="text" autoComplete="name" value={form.employeeName} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-email" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('matching.emailLabel')}</label>
+          <label htmlFor="matching-email" className="block text-eyebrow font-semibold text-stone-600 mb-1">{t('matching.emailLabel')}</label>
           <input id="matching-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-company" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('matching.companyLabel')}</label>
+          <label htmlFor="matching-company" className="block text-eyebrow font-semibold text-stone-600 mb-1">{t('matching.companyLabel')}</label>
           <input id="matching-company" name="company" type="text" autoComplete="organization" value={form.company} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-amount" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('forms.amountOptional')}</label>
+          <label htmlFor="matching-amount" className="block text-eyebrow font-semibold text-stone-600 mb-1">{t('forms.amountOptional')}</label>
           <input id="matching-amount" name="amount" type="text" placeholder={t('forms.amountPlaceholder')} value={form.amount} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="matching-note" className="block text-eyebrow font-semibold text-stone-600 uppercase mb-1">{t('forms.noteOptional')}</label>
+          <label htmlFor="matching-note" className="block text-eyebrow font-semibold text-stone-600 mb-1">{t('forms.noteOptional')}</label>
           <textarea id="matching-note" name="note" rows={2} value={form.note} onChange={handleChange} disabled={status === 'submitting'} className={inputClass} />
         </div>
 
@@ -102,12 +96,8 @@ export default function MatchingGiftForm() {
           {status === 'submitting' ? t('forms.submitting') : t('matching.submitButton')}
         </Button>
 
-        <p role="status" aria-live="polite" className="text-xs font-bold min-h-4">
-          {status === 'success' && (
-            <span className="inline-flex items-center gap-1 text-success-700">
-              <CheckCircle2 className="w-3.5 h-3.5" /> {t('matching.success')}
-            </span>
-          )}
+        <p role="status" aria-live="polite" className="text-xs font-medium min-h-4">
+          {status === 'success' && <span className="text-success-700">{t('matching.success')}</span>}
           {status === 'error' && <span className="text-danger-600">{errorMessage}</span>}
         </p>
       </form>

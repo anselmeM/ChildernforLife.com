@@ -11,7 +11,7 @@ decorative icon badges in new work.**
 | What | Where |
 |---|---|
 | Colour values (RGB channels) | `:root` in `src/index.css` |
-| Colour/radius/shadow scales | `tailwind.config.js` |
+| Colour/radius/type scales | `tailwind.config.js` |
 | Primitives | `src/components/ui/` (`Button`, `Section`, `SectionTitle`, `Eyebrow`, `Card`, `PageHero`, `Figure`) |
 | Guardrail | `scripts/check-design-tokens.mjs` — `npm run check:design`, enforced in CI |
 
@@ -31,12 +31,12 @@ every `/70` overlay.
 | `ocean-700` | `#005c7a` | primary teal — bands, headings, links |
 | `ocean-600` | `#0e7090` | footer background |
 | `ocean-500` | `#008cb3` | lightest teal — large/decorative only; never text or solid buttons |
-| `sun-500` | `#f37021` | **decorative accent only** — borders, tints, icon fills (2.94:1) |
+| `sun-500` | `#f37021` | legacy accent (2.94:1) — retired from UI; remains only as the SVG map highlight in `AfricaMap` |
 | `ember-600` | `#b8490a` | orange for text and solid buttons on light surfaces (5.26:1 on white) |
 | `ember-700` | `#9c3d08` | hover state for ember surfaces |
-| `maize-400` | `#ffc72c` | sunny yellow — CTAs/highlights on dark ocean/photo surfaces; text on `ocean-700` bands (4.79:1) |
-| `maize-500` | `#eebb22` | hover for maize |
-| `leaf-500` | `#8bb43d` | volunteer identity only — background with `ocean-900` text; never text on light |
+| `maize-400` | `#ffc72c` | retired from UI — do not use in components |
+| `maize-500` | `#eebb22` | retired from UI — do not use in components |
+| `leaf-500` | `#8bb43d` | retired from UI — do not use in components |
 | `sand-50` | `#faf6ef` | page background |
 | `sand-100` | `#f3ece0` | subtle surface / text on dark bands |
 | `sand-200` | `#e6dccb` | borders |
@@ -44,17 +44,13 @@ every `/70` overlay.
 | `stone-400` | `#8a847c` | meta text, large text only (3.44:1) |
 | `stone-600` | `#5f5a54` | secondary body text (6.34:1 on sand-50) |
 
-### The sun/ember rule
+### The ember accent rule
 
-The brand orange `#f37021` is only 2.94:1 against white, so it cannot carry
-text. The accent is therefore split:
-
-- **`sun-500`** — decoration: borders, background tints (`bg-sun-500/15`),
-  icon fills, selected-state rings. Never `text-sun-500`, never a button
-  background behind a label.
-- **`ember-600`** — anything a person has to read or click: button
-  backgrounds (`bg-ember-600` + white text = 5.26:1), eyebrows, prices,
-  numbers. Hover: `ember-700`.
+The old brand orange `#f37021` (`sun-500`) is only 2.94:1 against white, so it
+cannot carry text and has been retired from UI components (it remains only as
+the SVG highlight in `AfricaMap`). All UI accents use **`ember-600`**:
+button backgrounds (`bg-ember-600` + white text = 5.26:1), eyebrows, prices,
+links and small labels. Hover: `ember-700`.
 
 ### Colour roles
 
@@ -63,7 +59,7 @@ text. The accent is therefore split:
 | Paper & ink structure | `sand-50`/white paper, `ocean-900/800` ink, `ocean-700` links | page backgrounds, headings, body copy, flat ink bands, footer |
 | Single accent **on light** | `ember-600` (hover `ember-700`) | Donate/form actions, text links, small labels, focus ring |
 | Paper action **on dark** | `sand-50` background + `ocean-900` text (`Button variant="accent"`) | CTA buttons on `ocean-900` or photo bands |
-| Legacy (retiring) | `maize-400`, `leaf-500`, `sun-500` | still present in un-migrated inner pages; **do not add new uses** |
+| Retired from UI | `maize-400`, `leaf-500`, `sun-500` | do not use in components; `sun-500` remains only as the SVG map highlight in `AfricaMap` |
 | Semantic status | `success` / `danger` / `warning` | form feedback and checkout notices |
 
 Rules of thumb:
@@ -123,7 +119,7 @@ usual pairing — serif body copy is hard to read at UI sizes).
 - Headings: Lora 600 (`.display`); avoid heavier than 700.
 - `font-black` (900) is forbidden everywhere in `src/`.
 - **Sentence case everywhere:** no uppercase/wide-tracked labels, buttons or
-  eyebrows in new UI. Legacy uppercase labels are removed as pages migrate.
+  eyebrows in UI.
 
 ## Shape & elevation
 
@@ -131,9 +127,8 @@ usual pairing — serif body copy is hard to read at UI sizes).
 |---|---|
 | `rounded-control` | 4px — buttons, inputs, small controls |
 | `rounded-panel` / `rounded-card` | 10px — flat bordered panels |
-| `rounded-feature` | 12px — legacy alias (being retired) |
-| `rounded-full` | status dots, avatars, progress bars only |
-| `shadow-lift` | removed — depth is a 1px border, never a shadow |
+| `rounded-full` | status dots, spinners and avatar crops (`overflow-hidden`) only |
+| shadows / blur / gradients | banned in `src/` — depth is a 1px border, surfaces are flat |
 | `max-w-content` | 1200px — standard content measure |
 
 **Photography:** sharp edges (no rounded photo cards), natural color, visible
@@ -191,11 +186,20 @@ photo with caption) — intentionally not `PageHero`.
    the semantic scale (`text-xs` / `text-meta` / `text-eyebrow`). 12px is the
    legibility floor for labels and meta.
 
-**Paper & Ink rules for new components** (enforced by the guardrail after
-the inner-page rollout completes): ban `bg-gradient-to-*`, `backdrop-blur`,
-`blur-*`, `shadow-*`, `transition-all`, `hover:scale-*`, pill radii on
-controls, and uppercase label classes. Prefer hairlines, whitespace and
-sentence-case text.
+7. **Paper & Ink utilities** — `bg-gradient-*`, `backdrop-blur` / `blur-*`,
+   `shadow-*` / `drop-shadow-*`, and `transition-all` are banned. Prefer flat
+   token surfaces, hairlines and transitions on specific properties
+   (`transition-colors`).
+8. **Hover motion** — `hover:scale-*` and `hover:translate-*` (including
+   `group-hover:`) are banned. Use flat colour/border states.
+9. **Legacy radii and pills** — `rounded-lg/xl/2xl/3xl/feature` are banned;
+   `rounded-full` is reserved for status dots, spinners and avatar crops
+   (`overflow-hidden`). Controls and panels use `rounded-control` (4px) and
+   `rounded-panel` (10px).
+10. **Uppercase labels** — the `uppercase` utility is banned; labels are
+    sentence case with no wide tracking.
+11. **Retired brand tokens** — utility classes using `sun-*`, `maize-*` or
+    `leaf-*` are banned in `src/`.
 
 ### Allowlisted exceptions
 
@@ -216,12 +220,11 @@ with the reason. Don't work around the check with string concatenation.
    needs ≥4.5:1, large text/graphics ≥3:1.
 4. Run `npm run check:design && npm run lint && npm test && npm run build`.
 
-## Known remnants
+## Known remnants and deliberate exceptions
 
-- **Inner pages are still on the legacy layer** (pills, shadows, uppercase
-  labels, maize/leaf accents) until the Paper & Ink rollout reaches them;
-  Navbar, Footer and Home are migrated.
-- `CountryPage`'s mid-page "Force For Good" banner still uses a CSS
-  background image (it's a banner, not a page hero — convert if touched).
+- **Country detail pages** (`/regions/:slug`) were left on their current
+  map/card layout by product decision; they use tokens and pass the guardrail.
+- **Photo captions** use neutral observable descriptions until event
+  name/date/location/photographer credit and consent notes are supplied.
 - Arbitrary display font sizes for headings (e.g. `text-[44px]`) are allowed;
   only arbitrary *colours* and sub-12px text are guarded.

@@ -1,4 +1,3 @@
-import React from 'react';
 import volunteersArrival from '../../assets/volunteers_arrival.jpg';
 import PageSEO from '../../components/PageSEO';
 import VolunteerApplyForm from '../../components/VolunteerApplyForm';
@@ -10,7 +9,7 @@ export default function Volunteer() {
   const { t } = useI18n();
 
   return (
-    <div>
+    <div className="bg-white">
       <PageSEO title={t('seo.volunteer.title')} description={t('seo.volunteer.description')} path="/volunteer" />
 
       <PageHero
@@ -22,7 +21,7 @@ export default function Volunteer() {
       />
 
       <Section width="narrow">
-        <p className="mb-10 text-center text-lg font-medium leading-relaxed text-stone-600">
+        <p className="mb-10 text-center text-lede font-medium leading-relaxed text-stone-600">
           {t('volunteer.intro')}
         </p>
         <VolunteerApplyForm />
