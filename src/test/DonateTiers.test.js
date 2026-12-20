@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import {
   donationTiers,
+  fixedDonationTiers,
   donationTierById,
+  quoteDonation,
+  tzsToUsd,
   tzsToUsdCents,
   validateCustomTzs,
   TZS_PER_USD,
@@ -11,29 +12,19 @@ import {
   MAX_DONATION_TZS,
   MIN_DONATION_USD,
   MAX_DONATION_USD,
-} from '../data/donationTiers';
+  MIN_AMOUNT_CENTS,
+  MAX_AMOUNT_CENTS,
+  VALIDATION_REASONS,
+} from '../../shared/catalogues.js';
 
-// The dollar figure printed on a tier card, e.g. "US$1,000 approx." -> 1000.
-function usdFromLabel(label) {
-  const match = label.match(/US\$([\d,]+)/);
-  if (!match) throw new Error(`Tier card USD label is not parseable: "${label}"`);
-  return Number(match[1].replace(/,/g, ''));
-}
-
-describe('donation tiers', () => {
-  it('charges exactly what each tier card advertises', () => {
-    for (const tier of donationTiers) {
-      expect(
-        tzsToUsdCents(tier.value),
-        `${tier.name} advertises ${tier.usd} but charges ${tzsToUsdCents(tier.value) / 100} USD`,
-      ).toBe(usdFromLabel(tier.usd) * 100);
-    }
-  });
-
-  it('prints each tier TZS amount from its authoritative value', () => {
-    for (const tier of donationTiers) {
-      expect(tier.tzs).toBe(`TZS ${tier.value.toLocaleString('en-US')}`);
-    }
+describe('DonationTier catalogue', () => {
+  it('has four fixed tiers plus a custom tier', () => {
+    expect(fixedDonationTiers).toHaveLength(4);
+    expect(fixedDonationTiers.every((tier) => Number.isInteger(tier.valueTzs) && tier.valueTzs > 0)).toBe(true);
+    const custom = donationTiers.find((tier) => tier.id === 'custom');
+    expect(custom).toMatchObject({ customAmount: true, valueTzs: null, name: 'Custom Donation' });
+    expect(fixedDonationTiers.some((tier) => tier.id === 'custom')).toBe(false);
+    expect(donationTiers).toHaveLength(fixedDonationTiers.length + 1);
   });
 
   it('has unique ids that resolve through donationTierById', () => {
@@ -45,76 +36,99 @@ describe('donation tiers', () => {
     expect(donationTierById('does-not-exist')).toBeUndefined();
   });
 
-  it('keeps the client amount bounds in lockstep with the checkout API', () => {
-    const source = readFileSync(
-      join(process.cwd(), 'api', 'create-checkout-session.js'),
-      'utf8',
-    );
-    const apiBound = (name) => {
-      const match = source.match(new RegExp(`${name} = ([\\d_]+)`));
-      if (!match) throw new Error(`Could not read ${name} from api/create-checkout-session.js`);
-      return Number(match[1].replace(/_/g, ''));
-    };
+  it('keeps one canonical numeric TZS price and converts it to cents', () => {
+    for (const tier of fixedDonationTiers) {
+      expect(tzsToUsd(tier.valueTzs)).toBe(tier.valueTzs / TZS_PER_USD);
+      expect(tzsToUsdCents(tier.valueTzs)).toBe(Math.round((tier.valueTzs / TZS_PER_USD) * 100));
+    }
+  });
 
-    // The client's TZS bounds must convert to the API's cents bounds, or a
-    // donor would pass client validation and still be rejected by the server.
-    expect(tzsToUsdCents(MIN_DONATION_TZS)).toBe(apiBound('MIN_AMOUNT_CENTS'));
-    expect(tzsToUsdCents(MAX_DONATION_TZS)).toBe(apiBound('MAX_AMOUNT_CENTS'));
+  it('derives the amount bounds consistently', () => {
+    expect(TZS_PER_USD).toBe(2500);
     expect(MIN_DONATION_TZS).toBe(MIN_DONATION_USD * TZS_PER_USD);
     expect(MAX_DONATION_TZS).toBe(MAX_DONATION_USD * TZS_PER_USD);
+    expect(tzsToUsdCents(MIN_DONATION_TZS)).toBe(MIN_AMOUNT_CENTS);
+    expect(tzsToUsdCents(MAX_DONATION_TZS)).toBe(MAX_AMOUNT_CENTS);
   });
 });
 
 describe('validateCustomTzs', () => {
-  it('accepts the minimum gift and converts it to the API minimum', () => {
+  it('accepts the minimum, maximum and normal gifts with cents conversion', () => {
     expect(validateCustomTzs(String(MIN_DONATION_TZS))).toEqual({
-      valid: true,
-      tzs: 2500,
-      amountInCents: 100,
+      ok: true,
+      tzs: MIN_DONATION_TZS,
+      amountInCents: MIN_AMOUNT_CENTS,
     });
+    expect(validateCustomTzs(String(MAX_DONATION_TZS))).toEqual({
+      ok: true,
+      tzs: MAX_DONATION_TZS,
+      amountInCents: MAX_AMOUNT_CENTS,
+    });
+    expect(validateCustomTzs('150000')).toEqual({ ok: true, tzs: 150000, amountInCents: 6000 });
+    expect(validateCustomTzs('  87500  ')).toEqual({ ok: true, tzs: 87500, amountInCents: 3500 });
   });
 
-  it('accepts the maximum gift', () => {
-    const result = validateCustomTzs(String(MAX_DONATION_TZS));
-    expect(result.valid).toBe(true);
-    expect(result.amountInCents).toBe(MAX_DONATION_USD * 100);
+  it('returns a required reason for empty input', () => {
+    for (const input of ['', '   ', null, undefined]) {
+      expect(validateCustomTzs(input)).toEqual({ ok: false, reason: VALIDATION_REASONS.REQUIRED });
+    }
   });
 
-  it('accepts a normal gift converted at the documented rate', () => {
-    expect(validateCustomTzs('150000')).toEqual({ valid: true, tzs: 150000, amountInCents: 6000 });
-    expect(validateCustomTzs('  87500  ')).toEqual({ valid: true, tzs: 87500, amountInCents: 3500 });
-  });
-
-  it('rejects empty input', () => {
-    expect(validateCustomTzs('')).toMatchObject({ valid: false });
-    expect(validateCustomTzs('   ')).toMatchObject({ valid: false });
-    expect(validateCustomTzs(null)).toMatchObject({ valid: false });
-    expect(validateCustomTzs(undefined)).toMatchObject({ valid: false });
-  });
-
-  it('rejects zero instead of silently falling back to the selected tier', () => {
-    const result = validateCustomTzs('0');
-    expect(result.valid).toBe(false);
-    expect(result.error).toMatch(/minimum gift/i);
-  });
-
-  it('rejects negative amounts', () => {
-    const result = validateCustomTzs('-5000');
-    expect(result.valid).toBe(false);
-    expect(result.error).toMatch(/minimum gift/i);
+  it('rejects zero and negative amounts below the minimum', () => {
+    expect(validateCustomTzs('0')).toEqual({ ok: false, reason: VALIDATION_REASONS.BELOW_MINIMUM });
+    expect(validateCustomTzs('-5000')).toEqual({ ok: false, reason: VALIDATION_REASONS.BELOW_MINIMUM });
   });
 
   it('rejects fractional shillings', () => {
-    expect(validateCustomTzs('1500.5')).toMatchObject({ valid: false });
+    expect(validateCustomTzs('1500.5')).toEqual({ ok: false, reason: VALIDATION_REASONS.NOT_INTEGER });
   });
 
   it('rejects non-numeric and overflowing input', () => {
-    expect(validateCustomTzs('abc')).toMatchObject({ valid: false });
-    expect(validateCustomTzs('1e999')).toMatchObject({ valid: false });
+    expect(validateCustomTzs('abc')).toEqual({ ok: false, reason: VALIDATION_REASONS.INVALID_AMOUNT });
+    expect(validateCustomTzs('1e999')).toEqual({ ok: false, reason: VALIDATION_REASONS.INVALID_AMOUNT });
   });
 
   it('rejects amounts above the maximum single gift', () => {
-    expect(validateCustomTzs('1e9').valid).toBe(false);
-    expect(validateCustomTzs(String(MAX_DONATION_TZS + TZS_PER_USD)).error).toMatch(/maximum/i);
+    expect(validateCustomTzs('1e9')).toEqual({ ok: false, reason: VALIDATION_REASONS.ABOVE_MAXIMUM });
+    expect(validateCustomTzs(String(MAX_DONATION_TZS + TZS_PER_USD))).toEqual({
+      ok: false,
+      reason: VALIDATION_REASONS.ABOVE_MAXIMUM,
+    });
+  });
+});
+
+describe('quoteDonation', () => {
+  it('resolves fixed tiers at their catalogue value', () => {
+    const quote = quoteDonation({ tierId: 'whole' });
+    expect(quote).toMatchObject({
+      ok: true,
+      tier: donationTierById('whole'),
+      tzs: 2500000,
+      amountInCents: 100000,
+    });
+  });
+
+  it('resolves and validates custom tiers', () => {
+    expect(quoteDonation({ tierId: 'custom', customTzs: '150000' })).toMatchObject({
+      ok: true,
+      tier: donationTierById('custom'),
+      tzs: 150000,
+      amountInCents: 6000,
+    });
+    expect(quoteDonation({ tierId: 'custom', customTzs: '0' })).toEqual({
+      ok: false,
+      reason: VALIDATION_REASONS.BELOW_MINIMUM,
+    });
+    expect(quoteDonation({ tierId: 'custom' })).toEqual({
+      ok: false,
+      reason: VALIDATION_REASONS.REQUIRED,
+    });
+  });
+
+  it('returns a stable reason for unknown tiers', () => {
+    expect(quoteDonation({ tierId: 'does-not-exist' })).toEqual({
+      ok: false,
+      reason: VALIDATION_REASONS.UNKNOWN_TIER,
+    });
   });
 });

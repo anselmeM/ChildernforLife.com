@@ -13,14 +13,17 @@ import familyHug from '../assets/family_hug.jpg';
 import suppliesArrival from '../assets/supplies_arrival.jpg';
 import { campaignBySlug } from '../data/campaigns';
 import {
-  donationTiers,
-  donationTierById,
-  tzsToUsdCents,
-  validateCustomTzs,
-  TZS_PER_USD,
-  MIN_DONATION_TZS,
   MAX_DONATION_TZS,
-} from '../data/donationTiers';
+  MAX_DONATION_USD,
+  MIN_DONATION_TZS,
+  MIN_DONATION_USD,
+  TZS_PER_USD,
+  VALIDATION_REASONS,
+  donationTierById,
+  fixedDonationTiers,
+  tzsToUsd,
+  validateCustomTzs,
+} from '../../shared/catalogues.js';
 
 const CUSTOM_AMOUNT_ID = 'custom-tzs-amount';
 const CUSTOM_AMOUNT_ERROR_ID = 'custom-tzs-amount-error';
@@ -30,6 +33,24 @@ const SPONSORSHIP_LABEL_KEYS = {
   'child-sponsorship': 'checkout.childSponsorship',
   'class-sponsorship': 'checkout.classSponsorship',
 };
+
+const formatTzs = (tzs) => `TZS ${tzs.toLocaleString('en-US')}`;
+const formatUsdApprox = (tzs) => `US$${tzsToUsd(tzs).toLocaleString('en-US')} approx.`;
+
+function customAmountMessage(reason) {
+  switch (reason) {
+    case VALIDATION_REASONS.REQUIRED:
+      return 'Enter an amount in TZS.';
+    case VALIDATION_REASONS.NOT_INTEGER:
+      return 'Enter a whole number of TZS — the shilling has no cents.';
+    case VALIDATION_REASONS.BELOW_MINIMUM:
+      return `The minimum gift is TZS ${MIN_DONATION_TZS.toLocaleString()} (about US$${MIN_DONATION_USD}).`;
+    case VALIDATION_REASONS.ABOVE_MAXIMUM:
+      return `The maximum single gift is TZS ${MAX_DONATION_TZS.toLocaleString()} (about US$${MAX_DONATION_USD.toLocaleString()}).`;
+    default:
+      return 'Enter a valid amount in TZS.';
+  }
+}
 
 const Donate = () => {
   const { t } = useI18n();
@@ -51,29 +72,32 @@ const Donate = () => {
   // value (including "0") must pass validation before it can be charged.
   const hasCustomAmount = customAmount.trim() !== '';
   const customCheck = hasCustomAmount ? validateCustomTzs(customAmount) : null;
-  const customError = customCheck && !customCheck.valid ? customCheck.error : '';
+  const customError = customCheck && !customCheck.ok ? customAmountMessage(customCheck.reason) : '';
   const isTierSelected = (tierId) => selectedTier === tierId && !hasCustomAmount;
 
   const selectedTierObj = donationTierById(selectedTier);
   const displayAmountText = hasCustomAmount
-    ? (customCheck.valid ? `TZS ${customCheck.tzs.toLocaleString()}` : 'TZS —')
-    : (selectedTierObj ? `${selectedTierObj.tzs} (${selectedTierObj.usd})` : 'TZS 0');
-  const submitDisabled = isProcessing || (hasCustomAmount && !customCheck.valid);
+    ? (customCheck.ok ? formatTzs(customCheck.tzs) : 'TZS —')
+    : (selectedTierObj ? `${formatTzs(selectedTierObj.valueTzs)} (${formatUsdApprox(selectedTierObj.valueTzs)})` : 'TZS 0');
+  const submitDisabled = isProcessing || (hasCustomAmount && !customCheck.ok);
 
   const handleDonation = async (e) => {
     e.preventDefault();
     setErrorMessage('');
 
-    if (hasCustomAmount && !customCheck.valid) {
+    if (hasCustomAmount && !customCheck.ok) {
       document.getElementById(CUSTOM_AMOUNT_ID)?.focus();
       return;
     }
 
-    const amountInCents = hasCustomAmount
-      ? customCheck.amountInCents
-      : tzsToUsdCents(selectedTierObj?.value ?? 0);
-    const tierName = hasCustomAmount ? 'Custom Donation' : (selectedTierObj?.name ?? 'Donation');
-    const tierDesc = hasCustomAmount ? 'Custom amount donation' : (selectedTierObj?.focus ?? '');
+    const payload = {
+      tierId: hasCustomAmount ? 'custom' : selectedTier,
+      ...(hasCustomAmount ? { customTzs: customAmount } : {}),
+      frequency,
+      campaign: campaign ? campaign.slug : '',
+      designation: designation || '',
+      tribute,
+    };
 
     setIsProcessing(true);
 
@@ -81,16 +105,7 @@ const Donate = () => {
       const res = await fetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: amountInCents,
-          currency: 'usd',
-          frequency,
-          campaign: campaign ? campaign.slug : '',
-          tribute,
-          designation: designation || '',
-          tierName,
-          tierDesc,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -209,7 +224,7 @@ const Donate = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {donationTiers.map((tier) => (
+                {fixedDonationTiers.map((tier) => (
                   <button
                     type="button"
                     key={tier.id}
@@ -237,8 +252,8 @@ const Donate = () => {
                         )}
                       </div>
                       <div className="flex flex-wrap items-baseline gap-x-1.5">
-                        <span className="text-ocean-900 font-semibold text-lg">{tier.tzs}</span>
-                        <span className="text-stone-600 font-medium text-xs">({tier.usd})</span>
+                        <span className="text-ocean-900 font-semibold text-lg">{formatTzs(tier.valueTzs)}</span>
+                        <span className="text-stone-600 font-medium text-xs">({formatUsdApprox(tier.valueTzs)})</span>
                       </div>
                       <p className="text-eyebrow font-semibold text-ember-700">{tier.focus}</p>
                     </div>

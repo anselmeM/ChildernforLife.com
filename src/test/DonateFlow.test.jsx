@@ -125,14 +125,14 @@ describe('Donation Flow', () => {
     expect(screen.getByRole('button', { name: /Request a Match/i })).toBeInTheDocument();
   });
 
-  // Every tier must charge exactly the USD figure printed on its card. The
-  // 4th tier used to advertise US$600 while charging US$1,000.
+  // Amount resolution and pricing now happen server-side from the shared
+  // DonationTier id; the page only sends the selected id.
   it.each([
-    ['Starter Support', 10000],
-    ['Core Care', 20000],
-    ['Strong Foundation', 40000],
-    ['Whole Home Sponsor', 100000],
-  ])('charges %s at the price on its card (%i cents)', async (tierName, expectedCents) => {
+    ['Starter Support', 'starter'],
+    ['Core Care', 'core'],
+    ['Strong Foundation', 'foundation'],
+    ['Whole Home Sponsor', 'whole'],
+  ])('sends the selected DonationTier id for %s', async (tierName, tierId) => {
     global.fetch.mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ url: 'https://checkout.stripe.com/test' }),
@@ -152,7 +152,7 @@ describe('Donation Flow', () => {
     });
 
     const [, options] = global.fetch.mock.calls.at(-1);
-    expect(JSON.parse(options.body)).toMatchObject({ amount: expectedCents, currency: 'usd' });
+    expect(JSON.parse(options.body)).toMatchObject({ tierId, frequency: 'monthly' });
   });
 
   it('prefills the custom amount from the monthly page state', async () => {
@@ -177,9 +177,15 @@ describe('Donation Flow', () => {
         '/api/create-checkout-session',
         expect.objectContaining({
           method: 'POST',
-          body: expect.stringContaining('"amount":3500'),
+          body: expect.stringContaining('"customTzs":"87500"'),
         }),
       );
+    });
+    const [, options] = global.fetch.mock.calls.at(-1);
+    expect(JSON.parse(options.body)).toMatchObject({
+      tierId: 'custom',
+      customTzs: '87500',
+      frequency: 'monthly',
     });
   });
 
@@ -280,7 +286,7 @@ describe('Donation Flow', () => {
     await waitFor(() => expect(global.fetch).not.toHaveBeenCalled());
   });
 
-  it('sends a valid custom amount converted at the documented rate', async () => {
+  it('sends a valid custom amount as TZS for server-side conversion', async () => {
     global.fetch.mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ url: 'https://checkout.stripe.com/test' }),
@@ -300,11 +306,11 @@ describe('Donation Flow', () => {
     await waitFor(() => expect(global.fetch).toHaveBeenCalled());
 
     const [, options] = global.fetch.mock.calls.at(-1);
-    // TZS 150,000 ÷ 2500 = US$60 = 6000 cents
+    // The server converts TZS 150,000 ÷ 2500 = US$60 = 6000 cents.
     expect(JSON.parse(options.body)).toMatchObject({
-      amount: 6000,
-      tierName: 'Custom Donation',
-      tierDesc: 'Custom amount donation',
+      tierId: 'custom',
+      customTzs: '150000',
+      frequency: 'monthly',
     });
   });
 

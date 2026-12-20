@@ -1,22 +1,21 @@
 import { useState } from 'react';
-import { OPENINGS, POSITION_OPTIONS } from '../data/openings';
+import { positions } from '../../shared/catalogues.js';
 import { useI18n } from '../i18n/useI18n';
 import Button from './ui/Button';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export default function CareerApplyForm({ initialPosition = POSITION_OPTIONS[POSITION_OPTIONS.length - 1] }) {
+export default function CareerApplyForm({ initialPosition = positions[positions.length - 1].id }) {
   const { t } = useI18n();
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', position: initialPosition, note: '' });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Option values stay the canonical English titles (they are what the API
-  // expects and what Careers' Apply buttons pass in); labels localise.
-  const positionOptions = [
-    ...OPENINGS.map((job) => ({ value: job.title, label: t(job.titleKey) })),
-    { value: 'General application', label: t('career.generalApplication') },
-  ];
+  // Option values are stable Position ids; display labels localise.
+  const positionOptions = positions.map((position) => ({
+    value: position.id,
+    label: t(position.titleKey),
+  }));
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });

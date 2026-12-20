@@ -2,16 +2,18 @@
 /**
  * Generates public/sitemap.xml from:
  *  - a static route list (below)
- *  - slugs extracted from src/data/news.js, impactStories.js, campaigns.js
+ *  - slugs imported from the shared campaign catalogue
+ *  - slugs extracted from src/data/news.js and impactStories.js
  *  - country keys from src/data/countries.js
  *
  * Run: node scripts/generate-sitemap.mjs
- * (Slugs are read with a regex from the data files so the script stays
- *  runnable without Vite resolving the image imports in those files.)
+ * (News, story and country slugs are read with a regex from the data files so
+ *  the script stays runnable without Vite resolving their image imports.)
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { campaigns as campaignCatalogue } from '../shared/catalogues.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'public', 'sitemap.xml');
@@ -56,7 +58,6 @@ const STATIC_ROUTES = [
 const SLUG_SOURCES = [
   ['src/data/news.js', '/news', 'monthly', '0.6'],
   ['src/data/impactStories.js', '/stories', 'monthly', '0.6'],
-  ['src/data/campaigns.js', '/campaigns', 'weekly', '0.7'],
 ];
 
 function extractSlugs(file, pattern) {
@@ -73,7 +74,11 @@ function collectUrls() {
     }
   }
 
-  for (const slug of extractSlugs('src/data/countries.js', /^  ([a-z_]+): \{$/gm)) {
+  for (const campaign of campaignCatalogue) {
+    urls.push({ path: `/campaigns/${campaign.slug}`, priority: '0.7', changefreq: 'weekly' });
+  }
+
+  for (const slug of extractSlugs('src/data/countries.js', /^  ([a-z_]+): \{/gm)) {
     urls.push({ path: `/regions/${slug}`, priority: '0.6', changefreq: 'monthly' });
   }
 
