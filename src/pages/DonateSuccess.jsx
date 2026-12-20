@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ShieldCheck, Settings } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import PageSEO from '../components/PageSEO';
+import Button from '../components/ui/Button';
 import { useI18n } from '../i18n/useI18n';
 
 const SESSION_ID_RE = /^cs_(test|live)_[A-Za-z0-9]+$/;
@@ -21,7 +21,6 @@ const COPY = {
 };
 
 export default function DonateSuccess() {
-  const navigate = useNavigate();
   const { t } = useI18n();
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get('session_id');
@@ -99,56 +98,42 @@ export default function DonateSuccess() {
     return (
       <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
         <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-        <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
-          <div className="w-20 h-20 bg-warning-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-warning-100">
-            <ShieldCheck className="text-warning-600 w-10 h-10" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
-          <p className="text-stone-600 mb-8 leading-relaxed font-bold">{t('success.noSessionBody')}</p>
-          <button onClick={() => navigate('/')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
-            {t('common.backToHome')}
-          </button>
+        <div className="max-w-md w-full bg-white p-10 rounded-panel text-center border border-sand-200">
+          <h2 className="display text-2xl sm:text-3xl text-ocean-900 mb-4">{t('success.noSessionTitle')}</h2>
+          <p className="text-stone-600 mb-8 leading-relaxed font-medium">{t('success.noSessionBody')}</p>
+          <Button to="/" variant="primary">{t('common.backToHome')}</Button>
         </div>
       </div>
     );
   }
 
   const copy = COPY[verification];
-  const isConfirmed = copy.tone === 'green';
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-sand-50 px-4">
       <PageSEO title={t('seo.success.title')} description={t('seo.success.description')} path="/donate/success" />
-      <div className="max-w-md w-full bg-white p-10 rounded-3xl shadow-lg text-center border border-sand-100">
-        <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border ${
-          isConfirmed ? 'bg-success-50 border-success-100' : 'bg-warning-50 border-warning-100'
-        }`}>
-          <ShieldCheck className={`w-10 h-10 ${isConfirmed ? 'text-success-600' : 'text-warning-600'}`} />
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
-        <p className="text-stone-600 mb-8 leading-relaxed font-bold" role="status" aria-live="polite">
+      <div className="max-w-md w-full bg-white p-10 rounded-panel text-center border border-sand-200">
+        <h2 className="display text-2xl sm:text-3xl text-ocean-900 mb-4">{t(copy.headingKey)}</h2>
+        <p className="text-stone-600 mb-8 leading-relaxed font-medium" role="status" aria-live="polite">
           {t(copy.bodyKey)}
         </p>
         {portal.showManage && (
-          <button
+          <Button
+            type="button"
+            variant="secondary"
             onClick={openPortal}
             disabled={portal.state === 'loading'}
-            className="mb-3 w-full flex items-center justify-center gap-2 border border-ocean-700 text-ocean-700 px-8 py-3 rounded-full font-bold hover:bg-ocean-700 hover:text-white text-xs uppercase tracking-widest transition-colors disabled:opacity-50"
+            className="mb-3 w-full"
           >
-            <Settings className="w-4 h-4" />
             {portal.state === 'loading' ? t('success.opening') : t('success.manageGift')}
-          </button>
+          </Button>
         )}
         {portal.state === 'error' && (
           <p className="text-xs text-danger-600 mb-3" role="alert">{t('success.portalError')}</p>
         )}
-        <div className="flex flex-col space-y-3">
-          <button onClick={() => navigate('/')} className="bg-ocean-700 text-white px-8 py-3 rounded-full font-bold hover:bg-ocean-800 text-xs uppercase tracking-widest">
-            {t('common.backToHome')}
-          </button>
-          <button onClick={() => navigate('/impact-stories')} className="border border-ocean-700 text-ocean-700 px-8 py-3 rounded-full font-bold hover:bg-ocean-700 hover:text-white text-xs uppercase tracking-widest transition-colors">
-            {t('success.seeImpact')}
-          </button>
+        <div className="flex flex-col gap-3">
+          <Button to="/" variant="primary">{t('common.backToHome')}</Button>
+          <Button to="/impact-stories" variant="secondary">{t('success.seeImpact')}</Button>
         </div>
       </div>
     </div>

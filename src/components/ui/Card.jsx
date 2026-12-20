@@ -1,24 +1,23 @@
 import React from 'react';
 
-// `none` leaves the surface to the caller, so a page can layer its own
-// translucent treatment without two background utilities fighting.
+// Flat paper surfaces: hairline borders, 10px panel radius, no shadow.
 const TONES = {
   shell: 'bg-white border-sand-200',
   sand: 'bg-sand-50 border-sand-200',
-  ocean: 'bg-ocean-700 border-ocean-600 text-white',
+  ocean: 'bg-ocean-900 border-ocean-800 text-sand-50',
   none: '',
 };
 
 /**
- * Surface primitive. `rounded-card` is the 16px step of the radius scale;
- * `shadow-lift` is the single elevation step the system allows.
+ * Flat editorial surface primitive. 10px `rounded-panel` panel; depth comes
+ * from a 1px border, never a shadow.
  */
 export default function Card({ as: Tag = 'div', tone = 'shell', padding = 'default', className = '', children, ...rest }) {
   const spacing = padding === 'none' ? '' : padding === 'tight' ? 'p-5' : 'p-6 md:p-8';
 
   return (
     <Tag
-      className={`rounded-card border ${TONES[tone] ?? TONES.shell} ${spacing} shadow-sm ${className}`}
+      className={`rounded-panel border ${TONES[tone] ?? TONES.shell} ${spacing} ${className}`}
       {...rest}
     >
       {children}

@@ -1,14 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import cleanEnergy from '../../assets/clean_energy.jpg';
+import suppliesArrival from '../../assets/supplies_arrival.jpg';
 import useContentItems from '../../hooks/useContentItems';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Button from '../../components/ui/Button';
+import { useI18n } from '../../i18n/useI18n';
 
 const PAGE_SIZE = 9;
 
 export default function News() {
+  const { t } = useI18n();
   const [isRefinerOpen, setIsRefinerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('All');
@@ -39,40 +42,63 @@ export default function News() {
   const pagedNews = filteredNews.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
-    <div className="bg-sand-50 min-h-screen">
-      <PageSEO title="News" description="Latest news and updates from Children for Life." path="/news" />
+    <div className="bg-white min-h-screen">
+      <PageSEO title={t('seo.news.title')} description={t('seo.news.description')} path="/news" />
       <PageHero
-        image={cleanEnergy}
-        title="LATEST NEWS"
-        lede="Updates on our work and impact from the field"
-        overlayClassName="bg-ocean-700/60"
-        back={{ to: '/', label: 'Back to Home' }}
+        image={suppliesArrival}
+        title={t('news.title')}
+        lede={t('news.lede')}
+        back={{ to: '/', label: t('common.backToHome') }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-4">
-        <div className="bg-white border border-sand-200 rounded-2xl p-5 flex justify-between items-center text-sm font-bold text-ocean-700 shadow-sm">
-          <button onClick={() => setIsRefinerOpen(!isRefinerOpen)} className="hover:underline flex items-center space-x-1.5 focus:outline-none uppercase tracking-wider text-xs font-black">
-            <span>{isRefinerOpen ? '− Hide Search Options' : '+ Refine Search'}</span>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-4">
+        <div className="border-y border-sand-200 py-4 flex justify-between items-center text-sm text-ocean-900">
+          <button
+            type="button"
+            onClick={() => setIsRefinerOpen(!isRefinerOpen)}
+            className="hover:text-ember-700 flex items-center gap-2 font-medium"
+          >
+            <span>{isRefinerOpen ? t('news.hideOptions') : t('news.refineSearch')}</span>
             {(searchQuery !== '' || selectedTag !== 'All') && (
-              <span className="w-2.5 h-2.5 rounded-full bg-ember-600"></span>
+              <span className="w-2 h-2 rounded-full bg-ember-600" aria-hidden="true" />
             )}
           </button>
-          <button onClick={handleClearAll} className="hover:underline text-stone-400 focus:outline-none uppercase tracking-wider text-xs font-black">CLEAR ALL</button>
+          <button type="button" onClick={handleClearAll} className="hover:text-ember-700 text-stone-600 font-medium">
+            {t('news.clearAll')}
+          </button>
         </div>
 
         {isRefinerOpen && (
-          <div className="bg-white border border-sand-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+          <div className="border border-sand-200 rounded-panel p-6 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end">
-              <div className="lg:col-span-1">
-                <label htmlFor="news-search" className="block text-[10.5px] font-black text-stone-600 uppercase tracking-widest mb-2">Search Keywords</label>
-                <input id="news-search" type="text" placeholder="Type to filter articles..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full border border-sand-200 rounded-xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-ocean-700 bg-sand-50/50" />
+              <div>
+                <label htmlFor="news-search" className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('news.searchLabel')}</label>
+                <input
+                  id="news-search"
+                  type="text"
+                  placeholder={t('news.searchPlaceholder')}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full border border-sand-200 rounded-control px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-ocean-900 bg-white"
+                />
               </div>
               <div className="lg:col-span-2">
                 <fieldset>
-                  <legend className="block text-[10.5px] font-black text-stone-600 uppercase tracking-widest mb-2">Filter by Category</legend>
+                  <legend className="block text-eyebrow font-semibold text-stone-600 mb-2">{t('news.filterLegend')}</legend>
                   <div role="group" className="flex flex-wrap gap-2">
-                    {newsTags.map(tag => (
-                      <button key={tag} onClick={() => setSelectedTag(tag)} className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all border ${selectedTag === tag ? 'bg-ocean-700 border-ocean-700 text-white shadow-sm' : 'bg-white border-sand-200 text-stone-400 hover:border-ocean-700 hover:text-ocean-700'}`}>{tag}</button>
+                    {newsTags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => setSelectedTag(tag)}
+                        className={`px-3 py-1.5 rounded-control text-sm font-medium border transition-colors ${
+                          selectedTag === tag
+                            ? 'bg-ocean-900 border-ocean-900 text-white'
+                            : 'bg-white border-sand-200 text-stone-600 hover:border-ocean-900 hover:text-ocean-900'
+                        }`}
+                      >
+                        {tag === 'All' ? t('news.allTag') : tag}
+                      </button>
                     ))}
                   </div>
                 </fieldset>
@@ -82,62 +108,75 @@ export default function News() {
         )}
       </div>
 
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {filteredNews.length === 0 ? (
-          <div className="bg-white border border-sand-200 rounded-3xl p-12 text-center text-stone-600 font-semibold shadow-sm max-w-md mx-auto">No articles found matching your search.</div>
+          <div className="border border-sand-200 rounded-panel p-12 text-center text-stone-600 font-medium max-w-md mx-auto">
+            {t('news.emptyState')}
+          </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="divide-y divide-sand-200 border-y border-sand-200">
             {pagedNews.map((news) => (
-              <Link key={news.slug} to={`/news/${news.slug}`} className="bg-white border border-sand-200 rounded-2xl overflow-hidden hover:shadow-md transition-all flex flex-col justify-between group">
-                <div>
-                  <picture>
-                    <source srcSet={news.imgCard} type="image/webp" />
-                    <img loading="lazy" src={news.img} className="w-full h-48 object-cover" alt={news.title} />
-                  </picture>
-                  <div className="p-6">
-                    <div className="flex justify-between items-center text-[10px] font-black uppercase text-stone-400">
-                      <span className="text-ocean-700 bg-sand-100 px-2 py-0.5 rounded">{news.tag}</span>
+              <article key={news.slug} className="py-6">
+                <Link to={`/news/${news.slug}`} className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-start group">
+                  <div className="sm:col-span-4">
+                    <img
+                      loading="lazy"
+                      src={news.imgCard || news.img}
+                      className="w-full aspect-[4/3] object-cover"
+                      alt=""
+                    />
+                  </div>
+                  <div className="sm:col-span-8">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-stone-600 mb-2">
+                      <span className="text-ember-700 font-semibold">{news.tag}</span>
                       <span>{news.date}</span>
                     </div>
-                    <h2 className="text-base font-black text-ocean-900 mt-3 leading-snug group-hover:text-ocean-700 transition-colors">{news.title}</h2>
+                    <h2 className="font-lora text-xl sm:text-2xl font-semibold text-ocean-900 mb-2 group-hover:text-ember-700 transition-colors">
+                      {news.title}
+                    </h2>
+                    {news.excerpt ? (
+                      <p className="text-sm text-stone-600 leading-relaxed mb-3">{news.excerpt}</p>
+                    ) : null}
+                    <span className="text-sm font-semibold text-ember-700 underline underline-offset-4">
+                      {t('news.readArticle')}
+                    </span>
                   </div>
-                </div>
-                <div className="p-6 pt-0">
-                  <span className="text-xs font-bold text-stone-400 group-hover:text-ocean-700 transition-colors">Read Article →</span>
-                </div>
-              </Link>
+                </Link>
+              </article>
             ))}
           </div>
         )}
-        <div className="flex items-center justify-center space-x-6 mt-12 text-sm font-black text-ocean-700">
+
+        <div className="flex items-center justify-center gap-6 mt-10 text-sm text-ocean-900">
           <button
+            type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={currentPage <= 1}
-            aria-label="Previous page"
-            className="bg-white border border-sand-200 w-10 h-10 rounded-full flex items-center justify-center shadow-sm hover:bg-sand-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            aria-label={t('news.previousPage')}
+            className="border border-sand-200 w-10 h-10 rounded-control flex items-center justify-center hover:bg-sand-50 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={16} aria-hidden="true" />
           </button>
-          <span aria-live="polite">{currentPage} of {totalPages}</span>
+          <span aria-live="polite">{t('news.pageOf').replace('{current}', currentPage).replace('{total}', totalPages)}</span>
           <button
+            type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage >= totalPages}
-            aria-label="Next page"
-            className="bg-white border border-sand-200 w-10 h-10 rounded-full flex items-center justify-center shadow-sm hover:bg-sand-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            aria-label={t('news.nextPage')}
+            className="border border-sand-200 w-10 h-10 rounded-control flex items-center justify-center hover:bg-sand-50 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>
       </section>
 
-      <section className="bg-white border-t border-sand-200 py-16 text-center">
+      <section className="bg-sand-50 border-t border-sand-200 py-14 text-center">
         <div className="max-w-xl mx-auto px-4">
-          <div className="w-16 h-16 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-4 text-ocean-700">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
-          </div>
-          <h2 className="text-2xl font-black text-ocean-900 mb-2">Share your story with us!</h2>
-          <p className="text-stone-600 font-semibold text-xs leading-relaxed mb-6">Have you volunteered or benefited from a Children for Life program? We'd love to hear your experiences and share them with our community.</p>
-          <a href="mailto:stories@childrenforlife.org" className="bg-ember-600 text-white font-extrabold px-8 py-3 rounded-full hover:bg-ember-700 uppercase text-xs tracking-wider shadow-sm transition-colors inline-block">Submit Story</a>
+          <h2 className="display text-2xl text-ocean-900 mb-3">{t('news.shareTitle')}</h2>
+          <p className="text-sm text-stone-600 leading-relaxed mb-6">{t('news.shareText')}</p>
+          <Button href="mailto:info@childrenforlife.com?subject=Story%20for%20Children%20for%20Life" variant="primary">
+            {t('news.submitStory')}
+          </Button>
         </div>
       </section>
     </div>

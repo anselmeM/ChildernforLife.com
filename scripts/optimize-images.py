@@ -1,40 +1,48 @@
 #!/usr/bin/env python3
-"""Generate display-size WebP variants for card-grid images.
+"""Generate display-size WebP variants for the site's real photography.
 
-Card images are displayed at ~320-380px wide (2x retina ≈ 640-760px), but the
-sources are 1024x1024 JPEGs. This script produces 640x640 WebP copies that are
-~3x smaller than the optimized JPEGs, saved as <name>.card.webp in src/assets/.
+Card images are displayed at ~320-460px wide (2x retina ≈ 640-920px), so cards
+get a 640px-wide WebP copy saved as <name>.card.webp. Full-bleed backgrounds
+use a 1024px WebP copy saved as <name>.full.webp. Sources are JPEGs in
+src/assets/ generated from the organization's own event photos.
 
 Only regenerate when sources change. Requires Python + Pillow.
 """
 from PIL import Image
 import os
 
-SOURCES = [
-    "sally_story",
-    "monthly_giving",
-    "hero_students",
-    "ugirls_graduation",
-    "clean_energy",
-    "clean_water",
+CARD_SOURCES = [
+    "community_group",
+    "girls_gifts",
+    "gift_bags",
+    "volunteer_water",
+    "family_hug",
+    "volunteer_team",
 ]
-CARD_SIZE = 640
-FULL_SIZE = 1024
-CARD_QUALITY = 72
-FULL_QUALITY = 72
+FULL_SOURCES = [
+    "community_group",
+    "community_gifts",
+]
+CARD_WIDTH = 640
+CARD_QUALITY = 74
+FULL_QUALITY = 78
 ASSET_DIR = os.path.join(os.path.dirname(__file__), "..", "src", "assets")
 
-for name in SOURCES:
+for name in CARD_SOURCES:
     src = os.path.join(ASSET_DIR, f"{name}.jpg")
     im = Image.open(src).convert("RGB")
-
-    # 640px WebP for card grids / story cards (displayed at ~320-460px).
+    if im.width > CARD_WIDTH:
+        height = round(im.height * CARD_WIDTH / im.width)
+        card = im.resize((CARD_WIDTH, height), Image.LANCZOS)
+    else:
+        card = im
     card_dst = os.path.join(ASSET_DIR, f"{name}.card.webp")
-    card = im if im.size[0] <= CARD_SIZE else im.resize((CARD_SIZE, CARD_SIZE), Image.LANCZOS)
     card.save(card_dst, "WEBP", quality=CARD_QUALITY, method=6)
-    print(f"{name:20s} card {os.path.getsize(card_dst) / 1024:7.1f} KB")
+    print(f"{name:20s} card {os.path.getsize(card_dst) / 1024:7.1f} KB ({card.width}x{card.height})")
 
-    # Full-size WebP for heroes / full-bleed backgrounds.
+for name in FULL_SOURCES:
+    src = os.path.join(ASSET_DIR, f"{name}.jpg")
+    im = Image.open(src).convert("RGB")
     full_dst = os.path.join(ASSET_DIR, f"{name}.full.webp")
     im.save(full_dst, "WEBP", quality=FULL_QUALITY, method=6)
-    print(f"{name:20s} full {os.path.getsize(full_dst) / 1024:7.1f} KB")
+    print(f"{name:20s} full {os.path.getsize(full_dst) / 1024:7.1f} KB ({im.width}x{im.height})")

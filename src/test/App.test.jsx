@@ -41,7 +41,7 @@ describe('App', () => {
         <AppRoutes />
       </MemoryRouter></HelmetProvider>
     );
-    expect(await screen.findByText('LATEST NEWS', {}, { timeout: 15000 })).toBeInTheDocument();
+    expect(await screen.findByText('Latest news', {}, { timeout: 15000 })).toBeInTheDocument();
   });
 
   it('renders a news article at /news/:slug', async () => {
@@ -88,7 +88,7 @@ describe('App', () => {
       </MemoryRouter></HelmetProvider>
     );
     // Wait on page-unique content (the footer also links "Wall of Support").
-    expect(await screen.findByText('Solar lighting for 40 homes', {}, { timeout: 15000 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Thank you' }, { timeout: 15000 })).toBeInTheDocument();
   });
 
   it('emits FAQPage structured data on /volunteer-faq', async () => {

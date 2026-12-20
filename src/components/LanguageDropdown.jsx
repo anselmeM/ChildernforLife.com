@@ -22,30 +22,34 @@ export default function LanguageDropdown() {
   return (
     <div className="relative" ref={ref}>
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Language"
-        className="hover:text-ocean-500 transition-colors flex items-center cursor-pointer whitespace-nowrap"
+        className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ocean-900 hover:text-ember-700 transition-colors"
       >
-        <span className="mr-1">🌐</span> {current.label}
-        <ChevronDown size={13} className={`ml-0.5 text-ocean-700 stroke-[2.5] transition-transform ${open ? 'rotate-180' : ''}`} />
+        {current.label}
+        <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
 
       <div
         role="menu"
-        className={`absolute left-0 mt-2 w-[150px] bg-white border border-ocean-700 rounded-xl shadow-xl p-2 flex-col space-y-1 z-50 text-left text-[16.94px] text-ocean-700 font-bold ${open ? 'flex' : 'hidden'}`}
+        className={`absolute right-0 mt-2 w-[150px] bg-white border border-sand-200 rounded-panel p-1.5 flex-col z-50 text-left ${open ? 'flex' : 'hidden'}`}
       >
         {LANGUAGES.map((lang) => (
           <button
             key={lang.code}
+            type="button"
             role="menuitem"
             onClick={() => {
               setLanguage(lang.code);
               setOpen(false);
             }}
-            className={`text-left px-2 py-1 rounded transition-colors ${
-              lang.code === language ? 'bg-sand-100 hover:underline' : 'hover:underline'
+            className={`w-full text-left px-3 py-2 rounded-control text-sm transition-colors ${
+              lang.code === language
+                ? 'bg-sand-50 font-semibold text-ocean-900'
+                : 'text-stone-600 hover:bg-sand-50 hover:text-ocean-900'
             }`}
           >
             {lang.label}

@@ -16,6 +16,15 @@ export default {
         cause: ['Cause', 'sans-serif'],
         lora: ['Lora', 'serif'],
       },
+      // Semantic type scale. Arbitrary text below 12px is banned by
+      // scripts/check-design-tokens.mjs — use these steps instead.
+      fontSize: {
+        eyebrow: ['0.75rem', { lineHeight: '1.25rem' }],
+        meta: ['0.75rem', { lineHeight: '1.125rem' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.55' }],
+        body: ['1rem', { lineHeight: '1.65' }],
+        lede: ['1.125rem', { lineHeight: '1.65' }],
+      },
       // Design tokens live in src/index.css as RGB channels; `<alpha-value>`
       // keeps opacity modifiers (`bg-ocean-700/10`) working.
       colors: {
@@ -78,12 +87,13 @@ export default {
           800: 'rgb(var(--warning-800) / <alpha-value>)',
         },
       },
+      // Paper & Ink geometry: 4px controls, 10–12px panels. Large pills and
+      // 24px feature radii read as template UI; avoid them.
       borderRadius: {
-        card: '16px',
-        feature: '24px',
-      },
-      boxShadow: {
-        lift: '0 18px 40px -24px rgba(4, 37, 45, 0.35)',
+        control: '4px',
+        panel: '10px',
+        card: '10px',
+        feature: '12px',
       },
       maxWidth: {
         content: '1200px',

@@ -1,8 +1,8 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import monthlyGiving from '../../assets/monthly_giving.jpg';
+import childGift from '../../assets/child_gift.jpg';
 import PageSEO from '../../components/PageSEO';
 import PageHero from '../../components/ui/PageHero';
+import Button from '../../components/ui/Button';
 import { useI18n } from '../../i18n/useI18n';
 
 export default function DonateMonthly() {
@@ -13,7 +13,7 @@ export default function DonateMonthly() {
     <div className="bg-white min-h-screen">
       <PageSEO title={t('seo.monthly.title')} description={t('seo.monthly.description')} path="/donate/monthly" />
       <PageHero
-        image={monthlyGiving}
+        image={childGift}
         eyebrow={t('monthly.eyebrow')}
         title={t('monthly.title')}
         lede={t('monthly.subtitle')}
@@ -21,9 +21,11 @@ export default function DonateMonthly() {
       />
       <section className="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-8">
-          <p className="text-stone-600 text-lg font-medium leading-relaxed">{t('monthly.intro')}</p>
-          <div className="text-left space-y-3">
-            <h2 className="text-[11px] font-black text-ocean-700 uppercase tracking-widest text-center">{t('monthly.sponsorshipHeading')}</h2>
+          <p className="text-lede text-stone-600 font-medium leading-relaxed">{t('monthly.intro')}</p>
+          <div className="text-left space-y-4">
+            <h2 className="font-lora text-xl font-semibold text-ocean-900 text-center">
+              {t('monthly.sponsorshipHeading')}
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { amt: 20, designation: 'child-sponsorship', title: t('monthly.childTitle'), text: t('monthly.childDesc') },
@@ -33,13 +35,16 @@ export default function DonateMonthly() {
                   key={s.amt}
                   type="button"
                   onClick={() => navigate('/donate', { state: { amountUsd: s.amt, frequency: 'monthly', designation: s.designation } })}
-                  className="text-left border-2 border-ocean-700/20 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all"
+                  className="text-left border border-sand-200 rounded-panel p-6 bg-sand-50 flex flex-col justify-between gap-4 hover:border-ocean-900 transition-colors"
                 >
                   <div>
-                    <div className="text-2xl font-black text-ocean-700 mb-1">${s.amt}<span className="text-xs font-bold text-stone-400">{t('monthly.perMonth')}</span></div>
-                    <div className="font-black text-sm text-ocean-900 mb-1">{s.title}</div>
+                    <div className="font-lora text-2xl font-semibold text-ocean-900 mb-1">
+                      ${s.amt}
+                      <span className="text-meta font-medium text-stone-600">{t('monthly.perMonth')}</span>
+                    </div>
+                    <div className="font-semibold text-sm text-ocean-900 mb-1">{s.title}</div>
                   </div>
-                  <div className="text-stone-600 font-bold text-xs leading-relaxed">{s.text}</div>
+                  <div className="text-stone-600 font-medium text-body-sm leading-relaxed">{s.text}</div>
                 </button>
               ))}
             </div>
@@ -48,16 +53,28 @@ export default function DonateMonthly() {
             {[
               { amt: 15, text: t('monthly.books') },
               { amt: 35, text: t('monthly.solar') },
-              { amt: 75, text: t('monthly.water') }
+              { amt: 75, text: t('monthly.water') },
             ].map((m, i) => (
-              <div key={i} className="border-2 border-sand-200 rounded-2xl p-6 bg-sand-50 flex flex-col justify-between hover:border-ocean-700 transition-all cursor-pointer" onClick={() => navigate('/donate', { state: { amountUsd: m.amt, frequency: 'monthly' } })}>
-                <div className="text-2xl font-black text-ocean-700 mb-2">${m.amt}</div>
-                <div className="text-stone-600 font-bold text-xs leading-relaxed">{m.text}</div>
-              </div>
+              <button
+                key={i}
+                type="button"
+                onClick={() => navigate('/donate', { state: { amountUsd: m.amt, frequency: 'monthly' } })}
+                className="text-left border border-sand-200 rounded-panel p-6 bg-white flex flex-col justify-between gap-3 hover:border-ocean-900 transition-colors"
+              >
+                <div className="font-lora text-2xl font-semibold text-ocean-900">${m.amt}</div>
+                <div className="text-stone-600 font-medium text-body-sm leading-relaxed">{m.text}</div>
+              </button>
             ))}
           </div>
           <div className="pt-6">
-            <button onClick={() => navigate('/donate', { state: { frequency: 'monthly' } })} className="bg-ember-600 text-white font-extrabold px-10 py-4 rounded-full hover:bg-ember-700 uppercase text-xs tracking-wider shadow-md">{t('monthly.start')}</button>
+            <Button
+              type="button"
+              variant="primary"
+              size="lg"
+              onClick={() => navigate('/donate', { state: { frequency: 'monthly' } })}
+            >
+              {t('monthly.start')}
+            </Button>
           </div>
         </div>
       </section>

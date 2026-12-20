@@ -112,6 +112,8 @@ src/
   the homepage serves these instead of the JPGs. Photographic assets are **JPEG** (`.jpg`) — keep the
   extension matching the actual encoding; do not enable the `webp` option in
   `vite-plugin-imagemin` (it writes WebP bytes into the original asset names).
+  Event photography lives in `src/assets/` and is catalogued in
+  `migration/event-photos.md`.
 - `stats.html` is a Vite bundle-analysis report generated locally by
   `npm run build:bundle` (it opens automatically); it is gitignored and not part of
   the site.

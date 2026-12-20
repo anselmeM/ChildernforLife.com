@@ -1,29 +1,13 @@
 // Governance & team content for the "Our Team & Leadership" page.
 // Display strings are translation keys (see src/i18n/translations.js);
-// the director's name/photo and the card colours stay literal here.
+// the director's name/photo stay literal here.
 import edPortrait from '../assets/ed_anselme_motcho.png';
 
 export const leadershipStructure = [
-  {
-    roleKey: 'team.structure1Role',
-    descKey: 'team.structure1Desc',
-    color: 'border-sun-500 bg-sand-50',
-  },
-  {
-    roleKey: 'team.structure2Role',
-    descKey: 'team.structure2Desc',
-    color: 'border-ocean-700 bg-sand-50',
-  },
-  {
-    roleKey: 'team.structure3Role',
-    descKey: 'team.structure3Desc',
-    color: 'border-leaf-500 bg-sand-50',
-  },
-  {
-    roleKey: 'team.structure4Role',
-    descKey: 'team.structure4Desc',
-    color: 'border-maize-400 bg-sand-50',
-  },
+  { roleKey: 'team.structure1Role', descKey: 'team.structure1Desc' },
+  { roleKey: 'team.structure2Role', descKey: 'team.structure2Desc' },
+  { roleKey: 'team.structure3Role', descKey: 'team.structure3Desc' },
+  { roleKey: 'team.structure4Role', descKey: 'team.structure4Desc' },
 ];
 
 export const executiveDirector = {

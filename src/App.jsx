@@ -56,7 +56,7 @@ function LazyPage({ children }) {
 
 function SkipLink() {
   return (
-    <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-ocean-700 focus:text-white focus:px-6 focus:py-3 focus:rounded-lg focus:font-bold focus:outline-none focus:ring-2 focus:ring-maize-400">
+    <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-ocean-900 focus:text-white focus:px-6 focus:py-3 focus:rounded-control focus:font-semibold focus:outline-none focus:ring-2 focus:ring-ember-600">
       Skip to main content
     </a>
   );
@@ -111,8 +111,8 @@ export function AppRoutes() {
       <Route path="/stories/sally" element={<Navigate to="/stories/sallys-story-lighting-futures" replace />} />
       <Route path="/impact-stories" element={<Layout><LazyPage><ImpactStories /></LazyPage></Layout>} />
       <Route path="/news" element={<Layout><LazyPage><News /></LazyPage></Layout>} />
-      <Route path="/news/:slug" element={<Layout><LazyPage><ArticleDetail kind="news" backPath="/news" backLabel="News" pathPrefix="news" /></LazyPage></Layout>} />
-      <Route path="/stories/:slug" element={<Layout><LazyPage><ArticleDetail kind="stories" backPath="/impact-stories" backLabel="Impact Stories" pathPrefix="stories" /></LazyPage></Layout>} />
+      <Route path="/news/:slug" element={<Layout><LazyPage><ArticleDetail kind="news" backPath="/news" pathPrefix="news" /></LazyPage></Layout>} />
+      <Route path="/stories/:slug" element={<Layout><LazyPage><ArticleDetail kind="stories" backPath="/impact-stories" pathPrefix="stories" /></LazyPage></Layout>} />
       <Route path="/publications" element={<Layout><LazyPage><Publications /></LazyPage></Layout>} />
       <Route path="/accountability" element={<Layout><LazyPage><Accountability /></LazyPage></Layout>} />
       <Route path="/regions/glance" element={<Layout><LazyPage><AtAGlance /></LazyPage></Layout>} />
